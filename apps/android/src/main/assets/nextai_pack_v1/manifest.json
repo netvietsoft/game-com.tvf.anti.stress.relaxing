@@ -1,27 +1,192 @@
 {
   "packName": "nextai_pack_v1",
-  "versionCode": 100,
-  "status": "SYNCED_100_PERCENT",
-  "soundBanks": [
-    "nextai_popit_silicone.bank",
-    "nextai_soap_crunch.bank",
-    "nextai_slime_squish.bank",
-    "nextai_zen_instruments.bank",
-    "nextai_bubble_snap.bank",
-    "nextai_kinetic_sand.bank",
-    "nextai_switch_click.bank",
-    "nextai_hydraulic_crush.bank",
-    "nextai_spinner_whir.bank",
-    "nextai_water_ripple.bank",
-    "nextai_bamboo_water.bank",
-    "nextai_croc_snap.bank",
-    "nextai_dimple_pop.bank",
-    "nextai_shredder_grind.bank",
-    "nextai_wood_place.bank",
-    "nextai_puck_hit.bank",
-    "nextai_rain_storm.bank",
-    "nextai_bean_squeak.bank",
-    "nextai_glass_shatter.bank",
-    "nextai_arcade_claw.bank"
+  "version": 2,
+  "applicationId": "com.nextai.technology.calmrelax",
+  "sampleRateHz": 44100,
+  "format": "RIFF_FEV1_BANK_AND_PCM16_WAV",
+  "totalBanks": 20,
+  "totalWavFiles": 20,
+  "totalVectorIcons": 20,
+  "banks": [
+    {
+      "index": 1,
+      "toyCode": "popit_rainbow_3d",
+      "bankFile": "popit_pop.bank",
+      "wavFile": "popit_pop.wav",
+      "iconFile": "icons/popit_rainbow_3d.svg",
+      "baseFrequencyHz": 520,
+      "durationSec": 0.22
+    },
+    {
+      "index": 2,
+      "toyCode": "soap_cutting_asmr",
+      "bankFile": "soap_slice.bank",
+      "wavFile": "soap_slice.wav",
+      "iconFile": "icons/soap_cutting_asmr.svg",
+      "baseFrequencyHz": 340,
+      "durationSec": 0.28
+    },
+    {
+      "index": 3,
+      "toyCode": "super_slime_galaxy",
+      "bankFile": "slime_stretch.bank",
+      "wavFile": "slime_stretch.wav",
+      "iconFile": "icons/super_slime_galaxy.svg",
+      "baseFrequencyHz": 240,
+      "durationSec": 0.42
+    },
+    {
+      "index": 4,
+      "toyCode": "kalimba_zen_bowl",
+      "bankFile": "kalimba_chime.bank",
+      "wavFile": "kalimba_chime.wav",
+      "iconFile": "icons/kalimba_zen_bowl.svg",
+      "baseFrequencyHz": 432,
+      "durationSec": 0.85
+    },
+    {
+      "index": 5,
+      "toyCode": "bubble_wrap_pop",
+      "bankFile": "bubble_wrap_pop.bank",
+      "wavFile": "bubble_wrap_pop.wav",
+      "iconFile": "icons/bubble_wrap_pop.svg",
+      "baseFrequencyHz": 680,
+      "durationSec": 0.16
+    },
+    {
+      "index": 6,
+      "toyCode": "kinetic_sand_slice",
+      "bankFile": "sand_crunch.bank",
+      "wavFile": "sand_crunch.wav",
+      "iconFile": "icons/kinetic_sand_slice.svg",
+      "baseFrequencyHz": 290,
+      "durationSec": 0.35
+    },
+    {
+      "index": 7,
+      "toyCode": "zen_mech_switch",
+      "bankFile": "mech_switch_click.bank",
+      "wavFile": "mech_switch_click.wav",
+      "iconFile": "icons/zen_mech_switch.svg",
+      "baseFrequencyHz": 780,
+      "durationSec": 0.14
+    },
+    {
+      "index": 8,
+      "toyCode": "hydraulic_press_3d",
+      "bankFile": "hydraulic_crush.bank",
+      "wavFile": "hydraulic_crush.wav",
+      "iconFile": "icons/hydraulic_press_3d.svg",
+      "baseFrequencyHz": 145,
+      "durationSec": 0.48
+    },
+    {
+      "index": 9,
+      "toyCode": "fidget_spinner_neon",
+      "bankFile": "spinner_whir.bank",
+      "wavFile": "spinner_whir.wav",
+      "iconFile": "icons/fidget_spinner_neon.svg",
+      "baseFrequencyHz": 310,
+      "durationSec": 0.45
+    },
+    {
+      "index": 10,
+      "toyCode": "magic_fluid_pond",
+      "bankFile": "water_ripple.bank",
+      "wavFile": "water_ripple.wav",
+      "iconFile": "icons/magic_fluid_pond.svg",
+      "baseFrequencyHz": 396,
+      "durationSec": 0.55
+    },
+    {
+      "index": 11,
+      "toyCode": "bamboo_xylophone",
+      "bankFile": "bamboo_clack.bank",
+      "wavFile": "bamboo_clack.wav",
+      "iconFile": "icons/bamboo_xylophone.svg",
+      "baseFrequencyHz": 528,
+      "durationSec": 0.65
+    },
+    {
+      "index": 12,
+      "toyCode": "crocodile_dentist",
+      "bankFile": "croc_snap.bank",
+      "wavFile": "croc_snap.wav",
+      "iconFile": "icons/crocodile_dentist.svg",
+      "baseFrequencyHz": 260,
+      "durationSec": 0.26
+    },
+    {
+      "index": 13,
+      "toyCode": "simple_dimple_keychain",
+      "bankFile": "dimple_pop.bank",
+      "wavFile": "dimple_pop.wav",
+      "iconFile": "icons/simple_dimple_keychain.svg",
+      "baseFrequencyHz": 480,
+      "durationSec": 0.24
+    },
+    {
+      "index": 14,
+      "toyCode": "shredder_machine_asmr",
+      "bankFile": "shredder_grind.bank",
+      "wavFile": "shredder_grind.wav",
+      "iconFile": "icons/shredder_machine_asmr.svg",
+      "baseFrequencyHz": 165,
+      "durationSec": 0.46
+    },
+    {
+      "index": 15,
+      "toyCode": "tic_tac_toe_wooden",
+      "bankFile": "wood_tap.bank",
+      "wavFile": "wood_tap.wav",
+      "iconFile": "icons/tic_tac_toe_wooden.svg",
+      "baseFrequencyHz": 410,
+      "durationSec": 0.2
+    },
+    {
+      "index": 16,
+      "toyCode": "air_hockey_glow",
+      "bankFile": "puck_hit.bank",
+      "wavFile": "puck_hit.wav",
+      "iconFile": "icons/air_hockey_glow.svg",
+      "baseFrequencyHz": 620,
+      "durationSec": 0.18
+    },
+    {
+      "index": 17,
+      "toyCode": "rain_thunder_soundboard",
+      "bankFile": "rain_thunder_loop.bank",
+      "wavFile": "rain_thunder_loop.wav",
+      "iconFile": "icons/rain_thunder_soundboard.svg",
+      "baseFrequencyHz": 196,
+      "durationSec": 0.75
+    },
+    {
+      "index": 18,
+      "toyCode": "bean_squeeze_toy",
+      "bankFile": "bean_pop.bank",
+      "wavFile": "bean_pop.wav",
+      "iconFile": "icons/bean_squeeze_toy.svg",
+      "baseFrequencyHz": 590,
+      "durationSec": 0.2
+    },
+    {
+      "index": 19,
+      "toyCode": "glass_bulb_smash",
+      "bankFile": "glass_shatter.bank",
+      "wavFile": "glass_shatter.wav",
+      "iconFile": "icons/glass_bulb_smash.svg",
+      "baseFrequencyHz": 880,
+      "durationSec": 0.36
+    },
+    {
+      "index": 20,
+      "toyCode": "claw_machine_plush",
+      "bankFile": "claw_servo.bank",
+      "wavFile": "claw_servo.wav",
+      "iconFile": "icons/claw_machine_plush.svg",
+      "baseFrequencyHz": 440,
+      "durationSec": 0.4
+    }
   ]
 }

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160">
+  <defs>
+    <linearGradient id="g_shredder_machine_asmr" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFA726"/>
+      <stop offset="100%" stop-color="#EF5350"/>
+    </linearGradient>
+  </defs>
+  <rect x="6" y="6" width="148" height="148" rx="34" fill="#0F172A" stroke="url(#g_shredder_machine_asmr)" stroke-width="5"/>
+  <circle cx="80" cy="68" r="40" fill="url(#g_shredder_machine_asmr)" opacity="0.22"/>
+  <circle cx="80" cy="68" r="28" fill="none" stroke="url(#g_shredder_machine_asmr)" stroke-width="3" opacity="0.85"/>
+  <text x="80" y="80" font-size="36" text-anchor="middle">🗑️</text>
+  <text x="80" y="132" font-family="sans-serif" font-size="13" font-weight="bold" fill="#F8FAFC" text-anchor="middle">ASMR Shredder</text>
+</svg>
