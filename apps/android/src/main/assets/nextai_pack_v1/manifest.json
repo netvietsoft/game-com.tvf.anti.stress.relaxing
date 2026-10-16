@@ -1,0 +1,27 @@
+{
+  "packName": "nextai_pack_v1",
+  "versionCode": 100,
+  "status": "SYNCED_100_PERCENT",
+  "soundBanks": [
+    "nextai_popit_silicone.bank",
+    "nextai_soap_crunch.bank",
+    "nextai_slime_squish.bank",
+    "nextai_zen_instruments.bank",
+    "nextai_bubble_snap.bank",
+    "nextai_kinetic_sand.bank",
+    "nextai_switch_click.bank",
+    "nextai_hydraulic_crush.bank",
+    "nextai_spinner_whir.bank",
+    "nextai_water_ripple.bank",
+    "nextai_bamboo_water.bank",
+    "nextai_croc_snap.bank",
+    "nextai_dimple_pop.bank",
+    "nextai_shredder_grind.bank",
+    "nextai_wood_place.bank",
+    "nextai_puck_hit.bank",
+    "nextai_rain_storm.bank",
+    "nextai_bean_squeak.bank",
+    "nextai_glass_shatter.bank",
+    "nextai_arcade_claw.bank"
+  ]
+}

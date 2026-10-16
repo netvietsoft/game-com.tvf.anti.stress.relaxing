@@ -1,0 +1,27 @@
+﻿{
+    "schema_version":  "2.1.2",
+    "package_name":  "com.nextai.technology.calmrelax",
+    "asset_pack":  "nextai_pack_v1",
+    "brand":  "NextAI Technology (nextai.technology | nextai.solution | nextai.global)",
+    "index":  6,
+    "folder":  "06_kinetic_sand_slice",
+    "id":  "kinetic_sand_slice",
+    "title_vi":  "Cắt Cát Động Lực",
+    "title_en":  "Kinetic Sand ASMR Slicing",
+    "category":  "SLICING",
+    "icon":  "⏳",
+    "accent_color":  "#FF9F43",
+    "physics_mode":  "Granular Cross-Section Parting + 400+ Sand Particles",
+    "asmr_profile":  "Filtered Pink-Noise Granular Shimmer \u0026 Slice",
+    "haptic_ms":  12,
+    "avg_session_sec":  195,
+    "unlock_type":  "FREE",
+    "controls_hint":  "Kéo lưỡi dao cắt dọc hoặc ngang qua khối cát động lực để tách đôi từng lát cát óng ánh.",
+    "admob_test_ids":  {
+                           "banner":  "ca-app-pub-3940256099942544/6300978111",
+                           "interstitial":  "ca-app-pub-3940256099942544/1033173712",
+                           "rewarded":  "ca-app-pub-3940256099942544/5224354917",
+                           "native_advanced":  "ca-app-pub-3940256099942544/2247696110",
+                           "app_open":  "ca-app-pub-3940256099942544/9257395921"
+                       }
+}

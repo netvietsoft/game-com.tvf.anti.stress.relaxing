@@ -1,0 +1,16 @@
+{
+  "name": "@nextai/calm-relax-backend",
+  "version": "1.0.0",
+  "description": "NextAI Internal Backend, Dynamic Bid Floor Engine, Relational/OLAP Database, Web CMS & Asset Pack Server",
+  "main": "dist/server.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/server.js",
+    "test": "node dist/tests/backend.test.js"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "typescript": "^5.4.0"
+  }
+}

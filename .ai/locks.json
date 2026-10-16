@@ -1,0 +1,48 @@
+{
+  "schema_version": "2.1.2",
+  "revision": 15,
+  "updated_at": "2026-10-16T17:15:00+07:00",
+  "active_locks": {},
+  "lock_history": [
+    {
+      "scope": "Docs/**",
+      "agent": "Agent 1 - ARCHITECT & Agent 12 - DOCUMENTATION",
+      "task": "TASK-001 / TASK-013",
+      "lease_id": "LEASE-20261016-001",
+      "fencing_token": 101,
+      "acquired_at": "2026-10-16T09:15:00Z",
+      "released_at": "2026-10-16T13:15:00Z",
+      "status": "RELEASED"
+    },
+    {
+      "scope": "Backend/**",
+      "agent": "Agent 2 - BACKEND",
+      "task": "TASK-003",
+      "lease_id": "LEASE-20261016-002",
+      "fencing_token": 102,
+      "acquired_at": "2026-10-16T09:50:00Z",
+      "released_at": "2026-10-16T11:20:00Z",
+      "status": "RELEASED"
+    },
+    {
+      "scope": "apps/android/**",
+      "agent": "Agent 3 - FRONTEND & Agent 7 - FIXER",
+      "task": "TASK-006 / TASK-008",
+      "lease_id": "LEASE-20261016-003",
+      "fencing_token": 103,
+      "acquired_at": "2026-10-16T10:30:00Z",
+      "released_at": "2026-10-16T12:30:00Z",
+      "status": "RELEASED"
+    },
+    {
+      "scope": "MiniGames_Collection/**, WebGames_Hub/**",
+      "agent": "Agent 3 - FRONTEND",
+      "task": "TASK-007",
+      "lease_id": "LEASE-20261016-004",
+      "fencing_token": 104,
+      "acquired_at": "2026-10-16T11:00:00Z",
+      "released_at": "2026-10-16T12:15:00Z",
+      "status": "RELEASED"
+    }
+  ]
+}

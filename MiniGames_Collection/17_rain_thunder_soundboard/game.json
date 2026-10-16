@@ -1,0 +1,27 @@
+﻿{
+    "schema_version":  "2.1.2",
+    "package_name":  "com.nextai.technology.calmrelax",
+    "asset_pack":  "nextai_pack_v1",
+    "brand":  "NextAI Technology (nextai.technology | nextai.solution | nextai.global)",
+    "index":  17,
+    "folder":  "17_rain_thunder_soundboard",
+    "id":  "rain_thunder_soundboard",
+    "title_vi":  "Bàn Trộn Mưa \u0026 Sấm Thiền",
+    "title_en":  "Rain, Thunder \u0026 Fireplace Zen Mixer",
+    "category":  "ZEN",
+    "icon":  "🌧️",
+    "accent_color":  "#6952F5",
+    "physics_mode":  "4-Channel Procedural Audio Synthesizer + Rain Window Scene",
+    "asmr_profile":  "Continuous Pink-Noise Rain, Brown-Noise Thunder \u0026 Fire Crackle",
+    "haptic_ms":  30,
+    "avg_session_sec":  360,
+    "unlock_type":  "FREE",
+    "controls_hint":  "Kéo 4 thanh trượt âm lượng (Mưa rơi, Sấm xa, Lửa trại, Gió đêm) hoặc bấm nút gọi Tia Chớp \u0026 Sấm Rền.",
+    "admob_test_ids":  {
+                           "banner":  "ca-app-pub-3940256099942544/6300978111",
+                           "interstitial":  "ca-app-pub-3940256099942544/1033173712",
+                           "rewarded":  "ca-app-pub-3940256099942544/5224354917",
+                           "native_advanced":  "ca-app-pub-3940256099942544/2247696110",
+                           "app_open":  "ca-app-pub-3940256099942544/9257395921"
+                       }
+}

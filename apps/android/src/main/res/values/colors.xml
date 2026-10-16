@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="nextai_bg_deep_zen">#FF0F142C</color>
+    <color name="nextai_bg_surface_card">#FF1A2142</color>
+    <color name="nextai_bg_surface_elevated">#FF242D57</color>
+    <color name="nextai_primary_indigo">#FF6952F5</color>
+    <color name="nextai_secondary_teal">#FF00D2B8</color>
+    <color name="nextai_accent_amber">#FFFFCC00</color>
+    <color name="nextai_success_emerald">#FF24CA62</color>
+    <color name="nextai_danger_coral">#FFFF4D6D</color>
+    <color name="nextai_text_primary">#FFF8FAFC</color>
+    <color name="nextai_text_secondary">#FF94A3B8</color>
+    <color name="nextai_popit_pink">#FFFF5E97</color>
+    <color name="nextai_popit_orange">#FFFF9F43</color>
+    <color name="nextai_popit_yellow">#FFFECA57</color>
+    <color name="nextai_popit_green">#FF1DD1A1</color>
+    <color name="nextai_popit_cyan">#FF48DBFB</color>
+    <color name="nextai_popit_purple">#FF9B59B6</color>
+</resources>

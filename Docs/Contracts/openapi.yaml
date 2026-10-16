@@ -1,0 +1,346 @@
+openapi: 3.0.3
+info:
+  title: NextAI Calm & Relax Internal Backend & OLAP API
+  description: |
+    Canonical OpenAPI 3.0 contract for the NextAI Calm & Relax ecosystem (`com.nextai.technology.calmrelax`).
+    Runs on an automatically detected free port in the range `1000..10000` (default preferred `4580`).
+  version: "1.0.0"
+  contact:
+    name: NextAI Technology Architecture Team
+    url: https://nextai.technology
+servers:
+  - url: http://localhost:4580
+    description: Local NextAI Internal Server (Auto-selected port in 1000..10000)
+  - url: http://127.0.0.1:4580
+    description: Android Real Device ADB Reverse Loopback Endpoint
+
+security:
+  - NextAiApiKeyAuth: []
+
+paths:
+  /health:
+    get:
+      summary: Server & SQLite OLTP/OLAP Health Check
+      operationId: getHealth
+      security: []
+      responses:
+        "200":
+          description: Healthy server status with active port and DB counts
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status: { type: string, example: "ok" }
+                  service: { type: string, example: "nextai-calm-relax-backend" }
+                  brand: { type: string, example: "nextai.technology" }
+                  port: { type: integer, example: 4580 }
+                  database: { type: string, example: "connected" }
+                  toysCount: { type: integer, example: 20 }
+
+  /configs/v1/apps/{appId}:
+    post:
+      summary: Fetch NextAI Dynamic eCPM Floor AdUnits or Sliding-Window Ad Configuration
+      operationId: postAppConfigs
+      parameters:
+        - name: appId
+          in: path
+          required: true
+          schema:
+            type: string
+            example: nextai-calm-relax-mini-games
+        - name: keys
+          in: query
+          required: false
+          schema:
+            type: string
+            enum: [adunits_nextai, ads_configuration]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/NextAiConfigRequest"
+      responses:
+        "200":
+          description: Dynamic ad waterfall units and rate-limiting rules
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/NextAiConfigResponse"
+
+  /ingest/v1/events:
+    post:
+      summary: Ingest Batched Telemetry & Estimated Ad Revenue Events
+      operationId: postIngestEvents
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/NextAiEventBatchRequest"
+      responses:
+        "200":
+          description: Batch ingested into SQLite OLTP/OLAP store
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status: { type: string, example: "accepted" }
+                  ingestedCount: { type: integer, example: 3 }
+
+  /api/v1/categories:
+    get:
+      summary: List all 5 Sensory ASMR Categories
+      operationId: getCategories
+      responses:
+        "200":
+          description: List of categories ordered by sort_order
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  categories:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/ToyCategory"
+
+  /api/v1/toys:
+    get:
+      summary: List all 20 Relaxing Toys & Mini-Games
+      operationId: getToys
+      parameters:
+        - name: category
+          in: query
+          required: false
+          schema:
+            type: string
+            enum: [FIDGET, SLICING, SLIME, ZEN, MINI_2P]
+      responses:
+        "200":
+          description: Catalog of 20 ASMR toys & mini-games
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  toys:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/RelaxingToy"
+
+  /api/v1/toys/{toyCode}/unlock:
+    post:
+      summary: Unlock a toy via Rewarded Ad completion or VIP Pass
+      operationId: unlockToy
+      parameters:
+        - name: toyCode
+          in: path
+          required: true
+          schema:
+            type: string
+            example: hydraulic_press_3d
+      responses:
+        "200":
+          description: Toy unlocked state updated
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status: { type: string, example: "unlocked" }
+                  toyCode: { type: string, example: "hydraulic_press_3d" }
+
+  /api/v1/asset-packs/{packName}:
+    get:
+      summary: Retrieve Dynamic Asset Pack manifest (nextai_pack_v1)
+      operationId: getAssetPack
+      parameters:
+        - name: packName
+          in: path
+          required: true
+          schema:
+            type: string
+            example: nextai_pack_v1
+      responses:
+        "200":
+          description: Complete asset pack manifest for all 20 toys
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  packName: { type: string, example: "nextai_pack_v1" }
+                  status: { type: string, example: "COMPLETED" }
+                  totalToys: { type: integer, example: 20 }
+
+  /api/v1/in-game-ads/billboard:
+    get:
+      summary: Fetch Non-Intrusive Ambient Frame Ad Creative
+      operationId: getInGameBillboard
+      responses:
+        "200":
+          description: Validated native billboard payload
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  placementId: { type: string, example: "nextai_3d_billboard_01" }
+                  testAdUnitId: { type: string, example: "ca-app-pub-3940256099942544/6300978111" }
+                  headline: { type: string, example: "NextAI Calm Soundscapes VIP" }
+
+  /api/v1/iap/verify:
+    post:
+      summary: Verify Google Play Billing Purchase (nextai.calm.remove_ads / vip_all_toys)
+      operationId: verifyIapPurchase
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [userId, productSku]
+              properties:
+                userId: { type: string, example: "usr-nextai-001" }
+                productSku:
+                  type: string
+                  enum: [nextai.calm.remove_ads, nextai.calm.vip_all_toys]
+                purchaseToken: { type: string }
+      responses:
+        "200":
+          description: Verified purchase receipt and granted entitlements
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  verified: { type: boolean, example: true }
+                  adFreeGranted: { type: boolean, example: true }
+                  vipAllToysGranted: { type: boolean, example: true }
+
+  /api/v1/olap/summary:
+    get:
+      summary: Query Real-Time OLAP Analytical Views
+      operationId: getOlapSummary
+      responses:
+        "200":
+          description: Multi-dimensional OLAP metrics for Ad Revenue, Category Engagement, Hourly Cube and Funnel
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  revenueByTier: { type: array, items: { type: object } }
+                  categoryEngagement: { type: array, items: { type: object } }
+                  hourlyCube: { type: array, items: { type: object } }
+                  funnelStats: { type: array, items: { type: object } }
+
+components:
+  securitySchemes:
+    NextAiApiKeyAuth:
+      type: apiKey
+      in: header
+      name: X-API-KEY
+
+  schemas:
+    NextAiConfigRequest:
+      type: object
+      required: [userId]
+      properties:
+        userId: { type: string, example: "usr-nextai-98a1" }
+        deviceInfo:
+          type: object
+          properties:
+            store: { type: string, example: "GooglePlay" }
+            timezone: { type: string, example: "Asia/Ho_Chi_Minh" }
+            locale: { type: string, example: "vi_VN" }
+            appVersion: { type: string, example: "1.0.0" }
+            gpuModel: { type: string, example: "Mali-G72 MP3" }
+
+    NextAiConfigResponse:
+      type: object
+      properties:
+        configs:
+          type: object
+          properties:
+            adunits_nextai:
+              type: object
+              properties:
+                value:
+                  type: object
+                  properties:
+                    inHoldout: { type: boolean, example: false }
+                    adUnits:
+                      type: array
+                      items:
+                        type: object
+                        properties:
+                          adUnitId: { type: string }
+                          googleTestAdUnitId: { type: string }
+                          timeoutSecs: { type: integer }
+                          targetEcpmUsd: { type: number }
+            ads_configuration:
+              type: object
+              properties:
+                value:
+                  type: object
+                  properties:
+                    adFormats: { type: object }
+                    featureFlags:
+                      type: object
+                      properties:
+                        rewardedInterstitialFallbackEnabled: { type: boolean, example: true }
+                        calmBreakWarningSeconds: { type: integer, example: 3 }
+
+    NextAiEventBatchRequest:
+      type: object
+      required: [events]
+      properties:
+        events:
+          type: array
+          items:
+            type: object
+            required: [eventId, eventType, appId, userId, sessionId, eventTimeEpoch]
+            properties:
+              eventId: { type: string }
+              eventType: { type: string }
+              appId: { type: string }
+              userId: { type: string }
+              sessionId: { type: string }
+              placementTag: { type: string }
+              adFormat: { type: string }
+              cpmFloorAdUnitId: { type: string }
+              isFilled: { type: boolean }
+              winningBidValue: { type: number }
+              totalAmountUsd: { type: number }
+              latencyMillis: { type: integer }
+              eventTimeEpoch: { type: integer }
+
+    ToyCategory:
+      type: object
+      properties:
+        category_id: { type: integer }
+        category_code: { type: string }
+        display_name_vi: { type: string }
+        display_name_en: { type: string }
+        icon_name: { type: string }
+        sort_order: { type: integer }
+
+    RelaxingToy:
+      type: object
+      properties:
+        toy_id: { type: integer }
+        toy_code: { type: string }
+        title_vi: { type: string }
+        title_en: { type: string }
+        category_code: { type: string }
+        asset_pack_name: { type: string, example: "nextai_pack_v1" }
+        physics_mode: { type: string }
+        asmr_sound_bank: { type: string }
+        haptic_supported: { type: integer }
+        unlock_type: { type: string }
+        reward_ads_required: { type: integer }
+        avg_session_sec: { type: number }

@@ -1,0 +1,184 @@
+schema_version: "2.1.2"
+
+agents:
+  orchestrator:
+    id: "Agent 0"
+    name: "CEO - ORCHESTRATOR"
+    role: coordinator
+    can_code: false
+    writable:
+      - .ai/state.json
+      - .ai/locks.json
+      - .ai/reconstruction/ledger.json
+      - UPDATETODOS.md
+      - Tasksrequiring.md
+
+  architect:
+    id: "Agent 1"
+    name: "ARCHITECT"
+    role: architecture
+    can_code: false
+    skills:
+      - class-module-classification
+      - call-graph-recovery
+      - api-knowledge-graph
+      - domain-recovery
+      - backend-architecture
+      - android-kotlin-architecture
+    writable:
+      - Docs/Architecture/**
+      - Docs/ADR/**
+      - Docs/Contracts/**
+      - Docs/Reconstruction/**
+
+  backend:
+    id: "Agent 2"
+    name: "BACKEND"
+    role: backend
+    can_code: true
+    skills:
+      - domain-recovery
+      - database-reconstruction
+      - backend-architecture
+      - cms-admin-reconstruction
+    writable:
+      - Backend/**
+
+  frontend:
+    id: "Agent 3"
+    name: "FRONTEND"
+    role: frontend
+    can_code: true
+    skills:
+      - resource-ui-discovery
+      - navigation-screen-recovery
+      - behavior-extraction
+      - local-data-storage-recovery
+      - android-kotlin-architecture
+    writable:
+      - apps/android/**
+      - apps/web/**
+      - MiniGames_Collection/**
+      - WebGames_Hub/**
+
+  integration-api:
+    id: "Agent 4"
+    name: "INTEGRATION/API"
+    role: integration
+    can_code: true
+    skills:
+      - api-intelligence
+      - api-knowledge-graph
+    writable:
+      - apps/android/src/main/java/com/nextai/technology/calmrelax/network/**
+      - Docs/Contracts/openapi.yaml
+
+  payment:
+    id: "Agent 5"
+    name: "PAYMENT & ADS"
+    role: payment
+    can_code: true
+    writable:
+      - apps/android/src/main/java/com/nextai/technology/calmrelax/ads/**
+      - apps/android/src/main/java/com/nextai/technology/calmrelax/billing/**
+
+  tester:
+    id: "Agent 6"
+    name: "TESTER"
+    role: testing
+    can_code: true
+    skills:
+      - build-static-qa
+      - functional-integration-testing
+    writable:
+      - apps/android/src/test/**
+      - Backend/tests/**
+      - .ai/bugs/**
+    forbidden:
+      - apps/android/src/main/**
+      - Backend/src/**
+
+  fixer:
+    id: "Agent 7"
+    name: "FIXER"
+    role: bugfix
+    can_code: true
+    writable:
+      - apps/android/src/main/**
+      - Backend/src/**
+      - PROJECT_ERROR.md
+      - ACQUIREMENTS.md
+
+  reviewer:
+    id: "Agent 8"
+    name: "REVIEWER"
+    role: review
+    can_code: false
+    skills:
+      - original-app-parity
+
+  security:
+    id: "Agent 9"
+    name: "SECURITY"
+    role: security
+    can_code: false
+    skills:
+      - security-performance-validation
+
+  devops:
+    id: "Agent 10"
+    name: "DEVOPS"
+    role: devops
+    can_code: true
+    skills:
+      - security-performance-validation
+      - infrastructure-release
+    writable:
+      - build.gradle
+      - settings.gradle
+      - gradle.properties
+
+  designer:
+    id: "Agent 11"
+    name: "DESIGNER"
+    role: design
+    can_code: false
+    can_create_prototype: true
+    writable:
+      - design/**
+      - .ai/design/**
+      - Docs/Design/**
+      - Docs/Workflows/design.md
+    forbidden:
+      - apps/android/src/main/**
+      - Backend/src/**
+    requires_human_approval_before_handoff: true
+
+  documentation:
+    id: "Agent 12"
+    name: "DOCUMENTATION"
+    role: documentation
+    can_code: false
+    writable:
+      - README.md
+      - AGENTS.md
+      - CLAUDE.md
+      - .clinerules
+      - LIBRARY.MD
+      - PROJECT_ERROR.md
+      - ACQUIREMENTS.md
+      - PROJECT_MEMORY.md
+      - TASK_LOG.md
+      - UPDATETODOS.md
+      - Tasksrequiring.md
+      - Docs/**
+      - .ai/handoffs/**
+
+  adversary-auditor:
+    id: "Agent 13"
+    name: "ADVERSARY AUDITOR / RED TEAM CRITIC"
+    role: red-team-critic
+    can_code: false
+    skills:
+      - original-app-parity
+      - security-performance-validation

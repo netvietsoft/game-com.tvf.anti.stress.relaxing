@@ -1,0 +1,27 @@
+﻿{
+    "schema_version":  "2.1.2",
+    "package_name":  "com.nextai.technology.calmrelax",
+    "asset_pack":  "nextai_pack_v1",
+    "brand":  "NextAI Technology (nextai.technology | nextai.solution | nextai.global)",
+    "index":  12,
+    "folder":  "12_crocodile_dentist",
+    "id":  "crocodile_dentist",
+    "title_vi":  "Khám Răng Cá Sấu",
+    "title_en":  "Crocodile Dentist Roulette (1P/2P)",
+    "category":  "MINI_2P",
+    "icon":  "🐊",
+    "accent_color":  "#24CA62",
+    "physics_mode":  "14-Tooth Suspense State Machine + Jaw Snap Animation",
+    "asmr_profile":  "Hollow Tooth Click + Dramatic Jaw Chomp",
+    "haptic_ms":  35,
+    "avg_session_sec":  200,
+    "unlock_type":  "FREE",
+    "controls_hint":  "Lần lượt bấm từng chiếc răng cá sấu. Cẩn thận chiếc răng sâu sẽ làm cá sấuập hàm bất ngờ!",
+    "admob_test_ids":  {
+                           "banner":  "ca-app-pub-3940256099942544/6300978111",
+                           "interstitial":  "ca-app-pub-3940256099942544/1033173712",
+                           "rewarded":  "ca-app-pub-3940256099942544/5224354917",
+                           "native_advanced":  "ca-app-pub-3940256099942544/2247696110",
+                           "app_open":  "ca-app-pub-3940256099942544/9257395921"
+                       }
+}

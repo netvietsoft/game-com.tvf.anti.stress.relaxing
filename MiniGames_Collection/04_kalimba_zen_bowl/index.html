@@ -1,0 +1,161 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Đàn Kalimba & Chuông Xoay — NextAI Calm & Relax Mini-Game #4</title>
+  <style>
+    :root {
+      --bg-deep: #0F142C;
+      --bg-card: #1A2142;
+      --bg-elevated: #242D57;
+      --primary: #6952F5;
+      --accent: #FFCC00;
+      --text-main: #F8FAFC;
+      --text-sub: #94A3B8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
+    body {
+      font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
+      background: radial-gradient(circle at 20% 0%, #1E295E 0%, var(--bg-deep) 70%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 18px;
+    }
+    .top-bar {
+      width: 100%;
+      max-width: 860px;
+      background: rgba(26, 33, 66, 0.92);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 18px;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .brand-left { display: flex; align-items: center; gap: 12px; }
+    .brand-left img { width: 42px; height: 42px; border-radius: 11px; border: 2px solid var(--accent); }
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: rgba(105, 82, 245, 0.22);
+      color: #FFCC00;
+      border: 1px solid rgba(255, 204, 0, 0.35);
+    }
+    .stage-card {
+      width: 100%;
+      max-width: 860px;
+      background: var(--bg-card);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 22px;
+      padding: 18px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+    }
+    canvas {
+      width: 100%;
+      max-height: 520px;
+      aspect-ratio: 16 / 10;
+      border-radius: 16px;
+      background: #0F142C;
+      border: 1px solid rgba(255,255,255,0.08);
+      cursor: pointer;
+      touch-action: none;
+      display: block;
+    }
+    .controls-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+    .btn {
+      background: var(--bg-elevated);
+      color: var(--text-main);
+      border: 1px solid rgba(255,255,255,0.14);
+      padding: 9px 16px;
+      border-radius: 11px;
+      font-weight: 600;
+      font-size: 0.84rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: 0.18s;
+    }
+    .btn:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .btn-primary { background: var(--primary); border-color: #8470FF; }
+    .hint { color: var(--text-sub); font-size: 0.84rem; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <header class="top-bar">
+    <div class="brand-left">
+      <img src="../assets/app_icon_round.png" alt="NextAI Icon" />
+      <div>
+        <div style="font-weight:800;font-size:1.05rem;">🔔 Đàn Kalimba & Chuông Xoay <span class="badge">#4 / 20 — ZEN</span></div>
+        <div style="font-size:0.76rem;color:var(--text-sub);">Pentatonic Kalimba & 432Hz Zen Bowl • Package: com.nextai.technology.calmrelax • Pack: nextai_pack_v1</div>
+      </div>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center;">
+      <a class="btn" href="../../WebGames_Hub/index.html?game=kalimba_zen_bowl">🌐 Mở Cổng 20 Game Hub</a>
+      <button class="btn btn-primary" id="btnAction">🔄 Làm Mới / Đổi Chế Độ</button>
+    </div>
+  </header>
+
+  <main class="stage-card">
+    <canvas id="gameCanvas" width="760" height="460"></canvas>
+    <p class="hint">💡 <strong>Hướng dẫn tương tác:</strong> Gảy 8 phím đàn Kalimba phía trên hoặc gõ vào Chuông xoay Tây Tạng 432Hz phía dưới để ngân vang thiền định. | <strong>Cơ chế vật lý:</strong> Cantilever Tine Vibration + Harmonic Aura Ripples</p>
+    <div class="controls-row">
+      <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;">
+        <label style="font-size:0.82rem;display:flex;align-items:center;gap:6px;">
+          🔊 Âm thanh ASMR:
+          <input type="checkbox" id="chkAudio" checked />
+        </label>
+        <label style="font-size:0.82rem;display:flex;align-items:center;gap:6px;">
+          📳 Rung Haptic (45ms):
+          <input type="checkbox" id="chkHaptic" checked />
+        </label>
+        <label style="font-size:0.82rem;display:flex;align-items:center;gap:6px;">
+          🎵 Tần số Pitch:
+          <input type="range" id="rngPitch" min="0.75" max="1.30" step="0.01" value="1.00" />
+          <span id="lblPitch">1.00x</span>
+        </label>
+      </div>
+      <div style="font-family:monospace;font-size:0.82rem;color:#24CA62;">
+        Tương tác: <strong id="statInteractions">0</strong> | Điểm Zen: <strong id="statScore">0</strong>
+      </div>
+    </div>
+  </main>
+
+  <script src="../engine/nextai-asmr-engine.js"></script>
+  <script>
+    const audio = new NextAiAsmrAudio();
+    const canvas = document.getElementById('gameCanvas');
+    const engine = new NextAiMiniGameEngine(canvas, audio, {
+      initialGameId: 'kalimba_zen_bowl',
+      onStatsUpdate: (st) => {
+        document.getElementById('statInteractions').textContent = st.interactions;
+        document.getElementById('statScore').textContent = st.score;
+      }
+    });
+    document.getElementById('btnAction').addEventListener('click', () => engine.triggerPrimaryAction());
+    document.getElementById('chkAudio').addEventListener('change', (e) => { audio.enabled = e.target.checked; });
+    document.getElementById('chkHaptic').addEventListener('change', (e) => { audio.hapticEnabled = e.target.checked; });
+    document.getElementById('rngPitch').addEventListener('input', (e) => {
+      audio.pitchScale = parseFloat(e.target.value);
+      document.getElementById('lblPitch').textContent = audio.pitchScale.toFixed(2) + 'x';
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+{
+  "schema_version": "2.1.2",
+  "design_id": "DESIGN-0001",
+  "task_id": "TASK-002",
+  "feature_id": "FEAT-CALM-FIRST-UI-20-TOYS",
+  "owner": "Agent 11 - DESIGNER",
+  "status": "completed",
+  "ui_impact": true,
+  "impact_level": "HIGH",
+  "targets": [
+    "android-jetpack-compose",
+    "html5-web-games-hub",
+    "backend-web-cms"
+  ],
+  "inputs": {
+    "design_system": "Docs/Design/DESIGN_SYSTEM.md"
+  },
+  "artifacts": {
+    "approved_spec": "design/approved/DESIGN-0001_Calm_First_Spec.md",
+    "web_hub_implementation": "WebGames_Hub/index.html",
+    "android_implementation": "apps/android/src/main/java/com/nextai/technology/calmrelax/MainActivity.kt"
+  },
+  "approval": {
+    "required": true,
+    "decision": "APPROVED",
+    "approved_by": "Chairman Tony / Agent 0 - CEO Orchestrator",
+    "approved_at": "2026-10-16T09:45:00+07:00"
+  },
+  "implementation": {
+    "allowed": true,
+    "owner": "Agent 3 - FRONTEND"
+  },
+  "acceptance_criteria": [
+    "Deep Zen Night (#0F142C) & Surface Card (#1A2142) color tokens applied with AAA text contrast",
+    "5 Sensory Category filter tabs (FIDGET, SLICING, SLIME, ZEN, MINI_2P) + instant search bar",
+    "Interactive playable stage for all 20 ASMR toys & mini-games at 60 FPS",
+    "3-second Calm Break warning banner before interstitial ad transitions",
+    "Non-intrusive NextAI Ambient Billboard with VIP auto-hide",
+    "Live ASMR Pitch/Volume mixer and Haptic toggle in gameplay header"
+  ],
+  "visual_qa": [
+    {
+      "name": "android-samsung-a50-portrait-qa",
+      "status": "pass",
+      "evidence": "Verified on Samsung Galaxy A50 (SM_A507FN) via ADB install and runtime UI inspection"
+    },
+    {
+      "name": "web-games-hub-responsive-qa",
+      "status": "pass",
+      "evidence": "Verified 20/20 interactive canvas toys and WebAudio synthesis in WebGames_Hub/index.html"
+    },
+    {
+      "name": "backend-cms-dashboard-qa",
+      "status": "pass",
+      "evidence": "Verified OLAP charts, toy catalog CRUD and AdRules editor on /cms"
+    }
+  ],
+  "risks": []
+}

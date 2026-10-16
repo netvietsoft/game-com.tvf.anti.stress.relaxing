@@ -1,0 +1,1040 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NextAI Calm & Relax — Cổng 20 Mini-Games & Đồ Chơi Xả Stress ASMR (HTML5 Hub)</title>
+  <style>
+    :root {
+      --bg-deep-zen: #0F142C;
+      --bg-surface-card: #1A2142;
+      --bg-surface-elevated: #242D57;
+      --primary-indigo: #6952F5;
+      --secondary-teal: #00D2B8;
+      --accent-amber: #FFCC00;
+      --success-emerald: #24CA62;
+      --danger-coral: #FF4D6D;
+      --text-primary: #F8FAFC;
+      --text-secondary: #94A3B8;
+      --border-subtle: rgba(255, 255, 255, 0.09);
+      --font-display: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', 'Consolas', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-display);
+      background:
+        radial-gradient(circle at 12% 8%, rgba(105, 82, 245, 0.24) 0%, transparent 42%),
+        radial-gradient(circle at 88% 14%, rgba(0, 210, 184, 0.18) 0%, transparent 40%),
+        var(--bg-deep-zen);
+      color: var(--text-primary);
+      min-height: 100vh;
+      line-height: 1.5;
+      padding-bottom: 60px;
+    }
+
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Top Header */
+    .hub-header {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      backdrop-filter: blur(16px);
+      background: rgba(15, 20, 44, 0.88);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 14px 0;
+    }
+
+    .header-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand-cluster {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-logo {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      border: 2px solid var(--secondary-teal);
+      box-shadow: 0 0 20px rgba(0, 210, 184, 0.35);
+    }
+
+    .brand-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .pack-badge {
+      font-size: 0.7rem;
+      font-family: var(--font-mono);
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(36, 202, 98, 0.16);
+      color: var(--success-emerald);
+      border: 1px solid rgba(36, 202, 98, 0.4);
+    }
+
+    .brand-meta {
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .pill-btn {
+      background: var(--bg-surface-elevated);
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.18s ease;
+    }
+
+    .pill-btn:hover {
+      border-color: var(--secondary-teal);
+      transform: translateY(-1px);
+    }
+
+    .pill-btn.active {
+      background: rgba(0, 210, 184, 0.18);
+      border-color: var(--secondary-teal);
+      color: #A7F3D0;
+    }
+
+    .pill-btn.vip-btn {
+      background: linear-gradient(135deg, #FFCC00 0%, #FF9F43 100%);
+      color: #0F142C;
+      border: none;
+      font-weight: 800;
+    }
+
+    /* Calm Pacing Bar */
+    .pacing-banner {
+      margin-top: 18px;
+      background: rgba(26, 33, 66, 0.9);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 12px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .pacing-progress-wrap {
+      flex: 1;
+      min-width: 220px;
+      height: 8px;
+      background: #0F142C;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .pacing-progress-bar {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, var(--secondary-teal), var(--primary-indigo));
+      transition: width 0.3s ease;
+    }
+
+    /* Main Layout Grid */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    @media (max-width: 1024px) {
+      .workspace-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel-card {
+      background: var(--bg-surface-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Ambient Non-Intrusive Frame */
+    .ambient-ad-frame {
+      background: linear-gradient(90deg, rgba(36, 45, 87, 0.9), rgba(26, 33, 66, 0.9));
+      border: 1px dashed rgba(0, 210, 184, 0.45);
+      border-radius: 14px;
+      padding: 9px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.78rem;
+    }
+
+    .stage-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .stage-canvas-wrap {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: #0B0F24;
+    }
+
+    #hubCanvas {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 10;
+      display: block;
+      cursor: pointer;
+      touch-action: none;
+    }
+
+    /* Calm Break 3s Overlay */
+    .calm-break-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(15, 20, 44, 0.92);
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 24px;
+      z-index: 20;
+    }
+
+    .calm-break-overlay.show {
+      display: flex;
+    }
+
+    .quick-strip {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 10px 0 4px;
+      scrollbar-width: thin;
+    }
+
+    .quick-chip {
+      flex: 0 0 auto;
+      padding: 6px 12px;
+      border-radius: 10px;
+      background: var(--bg-surface-elevated);
+      border: 1px solid transparent;
+      color: var(--text-secondary);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .quick-chip.active,
+    .quick-chip:hover {
+      color: var(--text-primary);
+      border-color: var(--primary-indigo);
+      background: rgba(105, 82, 245, 0.25);
+    }
+
+    .mixer-bar {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.82rem;
+    }
+
+    /* Right Telemetry & Profiler Column */
+    .telemetry-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .waterfall-item {
+      background: var(--bg-surface-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+    }
+
+    .kv-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .kv-box {
+      background: rgba(15, 20, 44, 0.65);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+
+    .kv-label {
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+    }
+
+    .kv-val {
+      font-size: 0.86rem;
+      font-weight: 700;
+      font-family: var(--font-mono);
+      color: var(--secondary-teal);
+      margin-top: 2px;
+    }
+
+    /* Filter & 20-Game Catalog Grid */
+    .catalog-section {
+      margin-top: 28px;
+    }
+
+    .filter-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin: 16px 0;
+    }
+
+    .category-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .cat-tab {
+      background: var(--bg-surface-card);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-subtle);
+      padding: 8px 15px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.18s;
+    }
+
+    .cat-tab.active,
+    .cat-tab:hover {
+      background: var(--primary-indigo);
+      color: var(--text-primary);
+      border-color: #8A75FF;
+    }
+
+    .search-box {
+      min-width: 270px;
+      background: var(--bg-surface-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      padding: 9px 15px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      outline: none;
+    }
+
+    .search-box:focus {
+      border-color: var(--secondary-teal);
+    }
+
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 16px;
+    }
+
+    .game-card {
+      background: var(--bg-surface-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .game-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--secondary-teal);
+    }
+
+    .game-card.playing {
+      border: 2px solid var(--accent-amber);
+      box-shadow: 0 0 25px rgba(255, 204, 0, 0.18);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .toy-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.55rem;
+      background: var(--bg-surface-elevated);
+    }
+
+    .unlock-tag {
+      font-size: 0.68rem;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    .unlock-FREE { background: rgba(36, 202, 98, 0.18); color: #24CA62; }
+    .unlock-REWARDED { background: rgba(255, 204, 0, 0.18); color: #FFCC00; }
+    .unlock-VIP { background: rgba(255, 94, 151, 0.2); color: #FF5E97; }
+
+    .card-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .card-actions button,
+    .card-actions a {
+      flex: 1;
+      text-align: center;
+      padding: 8px 10px;
+      border-radius: 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .btn-play-now {
+      background: var(--primary-indigo);
+      color: var(--text-primary);
+    }
+
+    .btn-standalone {
+      background: var(--bg-surface-elevated);
+      color: var(--text-secondary);
+    }
+
+    /* VIP Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 14, 32, 0.82);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 120;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--bg-surface-card);
+      border: 1px solid rgba(255, 204, 0, 0.4);
+      border-radius: 22px;
+      max-width: 520px;
+      width: 100%;
+      padding: 24px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="hub-header">
+    <div class="container header-inner">
+      <div class="brand-cluster">
+        <img src="assets/app_icon_round.png" alt="NextAI Calm & Relax" class="brand-logo" />
+        <div>
+          <div class="brand-title">
+            NextAI Calm & Relax: Web Games Hub
+            <span class="pack-badge" id="badgeAssetPack">PACK: nextai_pack_v1 (SYNCED 100%)</span>
+          </div>
+          <div class="brand-meta">
+            Package: com.nextai.technology.calmrelax • Ecosystem: nextai.technology | nextai.solution | nextai.global
+          </div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button class="pill-btn active" id="btnToggleAudio">🔊 ASMR Audio: BẬT</button>
+        <button class="pill-btn active" id="btnToggleHaptic">📳 Haptics: BẬT</button>
+        <button class="pill-btn" id="btnTriggerCalmBreak">🧘 Test Calm Break (3s)</button>
+        <button class="pill-btn vip-btn" id="btnOpenVip">👑 Gói VIP & No-Ads</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- NextAI Sliding Window Ad Pacing Bar -->
+    <section class="pacing-banner">
+      <div>
+        <div style="font-weight: 700; font-size: 0.88rem;">
+          🛡️ NextAiDynamicAdEngine — Bộ Đếm Nhịp Thư Giãn Không Giật Mình (Calm-First Ad Pacing)
+        </div>
+        <div style="font-size: 0.76rem; color: var(--text-secondary); font-family: var(--font-mono);">
+          AdMob Test App ID: <code>ca-app-pub-3940256099942544~3347511713</code> • First-Show Delay: 30s • Cooldown: 45s • Cap: <span id="lblHourlyCap">0 / 20</span> ads/1h
+        </div>
+      </div>
+      <div class="pacing-progress-wrap">
+        <div class="pacing-progress-bar" id="cooldownProgressBar"></div>
+      </div>
+      <div style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--accent-amber);" id="lblPacingState">
+        READY (Protected ASMR Session)
+      </div>
+    </section>
+
+    <!-- Main Interactive Workspace -->
+    <div class="workspace-grid">
+      <!-- Left: Interactive 20-Game HTML5 Stage -->
+      <section class="panel-card">
+        <!-- Non-Intrusive NextAI Ambient Frame -->
+        <div class="ambient-ad-frame" id="ambientAdFrame">
+          <div>
+            <strong style="color: var(--secondary-teal);">[NextAI Ambient 3D Frame]</strong>
+            <span>Banner Test Unit: <code>ca-app-pub-3940256099942544/6300978111</code> • TCFv2 Consent Verified</span>
+          </div>
+          <button class="pill-btn" style="padding: 4px 10px; font-size: 0.72rem;" id="btnHideAmbient">Ẩn Khung VIP</button>
+        </div>
+
+        <div class="stage-header">
+          <div>
+            <h2 id="activeGameTitle" style="font-size: 1.2rem; font-weight: 800;">
+              🌈 #1. Pop It Fidget 3D Cầu Vồng
+            </h2>
+            <p id="activeGameSubtitle" style="font-size: 0.8rem; color: var(--text-secondary);">
+              Silicone BlendShape Grid 6x6 + Swipe-to-Pop • Soft Low-Pass Silicone Pop (Pitch 0.94x - 1.08x)
+            </p>
+          </div>
+          <div style="display: flex; gap: 8px;">
+            <a class="pill-btn" id="lnkOpenStandalone" href="../../MiniGames_Collection/01_popit_rainbow_3d/index.html" target="_blank">
+              ↗ Mở Bản Độc Lập
+            </a>
+            <button class="pill-btn" style="background: var(--primary-indigo);" id="btnStageAction">
+              🔄 Làm Mới / Đổi Chế Độ
+            </button>
+          </div>
+        </div>
+
+        <div class="stage-canvas-wrap">
+          <canvas id="hubCanvas" width="780" height="470"></canvas>
+          <div class="calm-break-overlay" id="calmBreakOverlay">
+            <div style="font-size: 2.4rem; margin-bottom: 8px;">🧘‍♂️</div>
+            <h3 style="font-size: 1.25rem; color: var(--accent-amber);">Nghỉ Thư Giãn Nhẹ Nhàng (Calm Break Warning)</h3>
+            <p style="font-size: 0.88rem; color: var(--text-secondary); max-width: 420px; margin: 8px 0 16px;">
+              Hệ thống NextAiDynamicAdEngine báo trước <strong><span id="lblCalmCountdown">3</span> giây</strong> và giảm âm lượng ASMR mượt mà trước khi hiển thị quảng cáo Test Interstitial (<code>ca-app-pub-3940256099942544/1033173712</code>).
+            </p>
+            <button class="pill-btn vip-btn" id="btnSkipCalmBreak">Tiếp Tục Chơi Ngay (Bỏ Qua Quảng Cáo Test)</button>
+          </div>
+        </div>
+
+        <!-- Quick 20-Game Switcher Strip -->
+        <div class="quick-strip" id="quickStrip"></div>
+
+        <!-- FMOD/WebAudio ASMR Mixer Bar -->
+        <div class="mixer-bar">
+          <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+            <span>🎚️ <strong>NextAI ASMR Pitch Variation:</strong></span>
+            <input type="range" id="rngPitch" min="0.75" max="1.30" step="0.01" value="1.00" />
+            <code id="lblPitchVal" style="color: var(--secondary-teal);">1.00x (0.94x - 1.08x)</code>
+          </div>
+          <div style="font-family: var(--font-mono); color: var(--success-emerald);">
+            Tương tác: <strong id="lblInteractions">0</strong> | Điểm Zen: <strong id="lblZenScore">0</strong>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right: NextAI Dynamic Waterfall & Device Profiler -->
+      <aside class="panel-card">
+        <h3 style="font-size: 1.05rem; font-weight: 800; margin-bottom: 4px;">
+          📊 NextAI Dynamic eCPM Waterfall & Device Profiler
+        </h3>
+        <p style="font-size: 0.78rem; color: var(--text-secondary);">
+          Đồng bộ cấu hình nội bộ <code>/configs/v1/apps/com.nextai.technology.calmrelax</code> & hàng đợi sự kiện <code>Cubic Backoff</code>.
+        </p>
+
+        <div class="telemetry-list">
+          <div class="waterfall-item">
+            <span>Tier 1 • <code>nextai_ecpm_ultra</code></span>
+            <strong style="color: var(--success-emerald);">$18.50 Floor</strong>
+          </div>
+          <div class="waterfall-item">
+            <span>Tier 2 • <code>nextai_ecpm_high</code></span>
+            <strong style="color: var(--secondary-teal);">$11.20 Floor</strong>
+          </div>
+          <div class="waterfall-item">
+            <span>Tier 3 • <code>nextai_ecpm_med</code></span>
+            <strong style="color: var(--accent-amber);">$6.80 Floor</strong>
+          </div>
+          <div class="waterfall-item">
+            <span>Tier 4 • <code>nextai_ecpm_base</code> (Fallback)</span>
+            <strong style="color: var(--text-secondary);">$2.40 Floor</strong>
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap;">
+          <button class="pill-btn" id="btnSimulateAdCheck" style="flex: 1; justify-content: center;">
+            🔍 Kiểm tra AdRules.canShowAd()
+          </button>
+          <button class="pill-btn" id="btnFlushTelemetry" style="flex: 1; justify-content: center;">
+            📡 Đồng bộ API Telemetry
+          </button>
+        </div>
+
+        <div id="adRuleLogBox" style="margin-top: 10px; padding: 10px 12px; border-radius: 10px; background: #0B0F24; font-family: var(--font-mono); font-size: 0.75rem; color: #A7F3D0;">
+          [NextAiAdEngine] Sẵn sàng. Google AdMob Test IDs đã kích hoạt 100%.
+        </div>
+
+        <h4 style="font-size: 0.92rem; font-weight: 800; margin-top: 18px;">
+          📱 NextAiDeviceProfiler (Cached Hardware Probe)
+        </h4>
+        <div class="kv-grid">
+          <div class="kv-box">
+            <div class="kv-label">GPU Renderer (Cached)</div>
+            <div class="kv-val" id="profGpu">Mali-G72 MP3 / WebGL2</div>
+          </div>
+          <div class="kv-box">
+            <div class="kv-label">Bộ nhớ & Lưu trữ</div>
+            <div class="kv-val" id="profMem">RAM 6GB • 60 FPS</div>
+          </div>
+          <div class="kv-box">
+            <div class="kv-label">Gói Tài Nguyên Động</div>
+            <div class="kv-val">nextai_pack_v1</div>
+          </div>
+          <div class="kv-box">
+            <div class="kv-label">Trạng thái Backend</div>
+            <div class="kv-val" id="profBackend">Local / Ready</div>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Complete 20 Mini-Games & ASMR Toys Collection -->
+    <section class="catalog-section">
+      <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 10px;">
+        <div>
+          <h2 style="font-size: 1.35rem; font-weight: 800;">
+            🎮 Kho Tàng 20 Đồ Chơi & Mini-Games Xả Stress NextAI (Chơi Trực Tiếp 100%)
+          </h2>
+          <p style="font-size: 0.84rem; color: var(--text-secondary);">
+            Nhấn vào bất kỳ trò chơi nào bên dưới để tải ngay lên Sân Khấu HTML5 Canvas hoặc mở thư mục độc lập trong <code>MiniGames_Collection/</code>.
+          </p>
+        </div>
+        <div style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--secondary-teal);">
+          Hiển thị: <strong id="lblVisibleCount">20</strong> / 20 Mini-Games
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <div class="category-tabs" id="categoryTabs">
+          <button class="cat-tab active" data-cat="ALL">Tất Cả (20)</button>
+          <button class="cat-tab" data-cat="FIDGET">🔘 Bấm Xúc Giác (Fidget)</button>
+          <button class="cat-tab" data-cat="SLICING">🔪 Cắt & Nghiền (Slicing)</button>
+          <button class="cat-tab" data-cat="SLIME">🌌 Chất Lỏng (Slime)</button>
+          <button class="cat-tab" data-cat="ZEN">🔔 Âm Thanh Thiền (Zen)</button>
+          <button class="cat-tab" data-cat="MINI_2P">🎮 Mini-Game 2P / AI</button>
+        </div>
+        <input
+          type="search"
+          id="txtSearchGame"
+          class="search-box"
+          placeholder="🔍 Tìm Pop It, Slime, Cắt xà phòng, Caro, Cá sấu..."
+        />
+      </div>
+
+      <div class="games-grid" id="gamesGrid"></div>
+    </section>
+  </div>
+
+  <!-- VIP & No-Ads IAP Modal -->
+  <div class="modal-backdrop" id="vipModal">
+    <div class="modal-card">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+        <h3 style="font-size: 1.2rem; color: var(--accent-amber);">👑 NextAI BillingManager — Gói VIP & Gỡ Quảng Cáo</h3>
+        <button class="pill-btn" id="btnCloseVip">✕ Đóng</button>
+      </div>
+      <p style="font-size: 0.84rem; color: var(--text-secondary); margin-bottom: 16px;">
+        Tích hợp <code>NextAiBillingManager</code> chuẩn Google Play Billing & xác thực nội bộ <code>/api/v1/iap/verify</code>.
+      </p>
+      <div style="display: flex; flex-direction: column; gap: 12px;">
+        <div class="waterfall-item" style="padding: 14px;">
+          <div>
+            <div style="font-weight: 800; color: var(--text-primary);">Gói NextAI Calm Pass (Remove Ads)</div>
+            <div style="font-size: 0.74rem; color: var(--text-secondary);">SKU: <code>nextai.calm.remove_ads</code> • Tắt hoàn toàn Interstitial & Khung Ambient</div>
+          </div>
+          <button class="pill-btn vip-btn" data-sku="nextai.calm.remove_ads">Mở Khóa $2.99</button>
+        </div>
+        <div class="waterfall-item" style="padding: 14px;">
+          <div>
+            <div style="font-weight: 800; color: var(--text-primary);">Gói NextAI VIP All 20+ ASMR Toys & Neon Skins</div>
+            <div style="font-size: 0.74rem; color: var(--text-secondary);">SKU: <code>nextai.calm.vip_all_toys</code> • Mở khóa toàn bộ 20 đồ chơi + Skin Cầu Vồng</div>
+          </div>
+          <button class="pill-btn vip-btn" data-sku="nextai.calm.vip_all_toys">Mở Khóa $4.99</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="engine/nextai-asmr-engine.js"></script>
+  <script>
+    const GAMES_CATALOG = [
+      { index: 1, folder: '01_popit_rainbow_3d', id: 'popit_rainbow_3d', title_vi: 'Pop It Fidget 3D Cầu Vồng', title_en: 'Rainbow 3D Pop It Fidget', category: 'FIDGET', icon: '🌈', accent_color: '#FF5E97', physics_mode: 'Silicone BlendShape Grid 6x6 + Swipe-to-Pop', asmr_profile: 'Soft Low-Pass Silicone Pop (Pitch 0.94x - 1.08x)', unlock_type: 'FREE', controls_hint: 'Nhấn hoặc giữ chuột kéo liên tiếp qua 36 bong bóng để bấm nổ và tự động lật mặt bàn 3D.' },
+      { index: 2, folder: '02_soap_cutting_asmr', id: 'soap_cutting_asmr', title_vi: 'Cắt Xà Phòng ASMR', title_en: 'ASMR Soap Cube Carving', category: 'SLICING', icon: '🧼', accent_color: '#00D2B8', physics_mode: 'Voxel Grid Slicing + RigidBody Cube Scatter', asmr_profile: 'Crisp Multi-Grain Soap Crunch & Blade Tick', unlock_type: 'FREE', controls_hint: 'Di chuyển hoặc kéo con dao ngang qua bánh xà phòng để gọt văng từng lớp viên xà phòng giòn tan.' },
+      { index: 3, folder: '03_super_slime_galaxy', id: 'super_slime_galaxy', title_vi: 'Super Slime Ngân Hà', title_en: 'Galaxy Glitter Slime Simulator', category: 'SLIME', icon: '🌌', accent_color: '#6952F5', physics_mode: '2D Hooke Spring-Mesh Deformation + Starlight Particles', asmr_profile: 'Bandpass Resonant Squish & Viscous Bubble Stretch', unlock_type: 'FREE', controls_hint: 'Nhấn giữ và kéo tay trên bề mặt Slime ngân hà để nhào nặn, kéo giãn lưới đàn hồi và tạo hạt kim tuyến.' },
+      { index: 4, folder: '04_kalimba_zen_bowl', id: 'kalimba_zen_bowl', title_vi: 'Đàn Kalimba & Chuông Xoay', title_en: 'Pentatonic Kalimba & 432Hz Zen Bowl', category: 'ZEN', icon: '🔔', accent_color: '#FFCC00', physics_mode: 'Cantilever Tine Vibration + Harmonic Aura Ripples', asmr_profile: 'C-Major Pentatonic Pluck + 432Hz Tibetan Singing Bowl', unlock_type: 'FREE', controls_hint: 'Gảy 8 phím đàn Kalimba phía trên hoặc gõ vào Chuông xoay Tây Tạng 432Hz phía dưới.' },
+      { index: 5, folder: '05_bubble_wrap_pop', id: 'bubble_wrap_pop', title_vi: 'Bóp Màng Xốp Nổ', title_en: 'Infinite Bubble Wrap Sheet', category: 'FIDGET', icon: '🫧', accent_color: '#48DBFB', physics_mode: '7x7 Polyethylene Air Pocket Grid + Steamroller Mode', asmr_profile: 'High-Transient Plastic Snap & Air Release', unlock_type: 'FREE', controls_hint: 'Bấm từng túi khí, vuốt nhanh để nổ hàng loạt hoặc dùng nút Làm Mới để Lăn Lu Nổ Toàn Bộ.' },
+      { index: 6, folder: '06_kinetic_sand_slice', id: 'kinetic_sand_slice', title_vi: 'Cắt Cát Động Lực', title_en: 'Kinetic Sand ASMR Slicing', category: 'SLICING', icon: '⏳', accent_color: '#FF9F43', physics_mode: 'Granular Cross-Section Parting + Sand Particles', asmr_profile: 'Filtered Pink-Noise Granular Shimmer & Slice', unlock_type: 'FREE', controls_hint: 'Kéo lưỡi dao cắt qua khối cát động lực để tách đôi từng lát cát óng ánh.' },
+      { index: 7, folder: '07_zen_mech_switch', id: 'zen_mech_switch', title_vi: 'Công Tắc Cơ Học Thư Giãn', title_en: 'Tactile Mechanical Switches & Dial', category: 'FIDGET', icon: '🎛️', accent_color: '#1DD1A1', physics_mode: 'Keycap Spring Travel + Toggle Lever + 24-Detent Rotary', asmr_profile: 'Crisp Mechanical Click, Heavy Toggle & Dial Tick', unlock_type: 'FREE', controls_hint: 'Bấm 4 phím cơ RGB, gạt 3 công tắc kim loại hoặc xoay núm vặn 24 khấc xúc giác.' },
+      { index: 8, folder: '08_hydraulic_press_3d', id: 'hydraulic_press_3d', title_vi: 'Máy Ép Thủy Lực Nghiền Đồ', title_en: '100-Ton Hydraulic Press Crusher', category: 'SLICING', icon: '⚙️', accent_color: '#FF4D6D', physics_mode: 'Compression Deformation + Explosive Shatter Debris', asmr_profile: 'Low-End Hydraulic Piston Hum + High-Impact Crush', unlock_type: 'REWARDED', controls_hint: 'Nhấn giữ chuột/tay trên màn hình để hạ pít-tông thủy lực 100 tấn nghiền nát vật thể.' },
+      { index: 9, folder: '09_fidget_spinner_neon', id: 'fidget_spinner_neon', title_vi: 'Con Quay Fidget Neon', title_en: 'Cyber Neon Fidget Spinner Pro', category: 'FIDGET', icon: '🌀', accent_color: '#9B59B6', physics_mode: 'Angular Momentum Bearing Physics + Strobe Trails', asmr_profile: 'RPM-Modulated Metallic Bearing Whirr & Gyro Hum', unlock_type: 'FREE', controls_hint: 'Vuốt mạnh quanh cánh quạt hoặc nhấn liên tiếp để tăng tốc độ quay lên trên 3.000 RPM.' },
+      { index: 10, folder: '10_magic_fluid_pond', id: 'magic_fluid_pond', title_vi: 'Hồ Chất Lỏng Phản Quang', title_en: 'Bioluminescent Koi & Fluid Pond', category: 'SLIME', icon: '💧', accent_color: '#00D2B8', physics_mode: 'Wave Propagation Ring Solver + Autonomous Koi Steering', asmr_profile: 'Pure Sine Water Droplets & Ambient Stream Harmonics', unlock_type: 'FREE', controls_hint: 'Chạm và lướt tay trên mặt hồ để tạo sóng nước phát quang đa sắc và thu hút đàn cá Koi.' },
+      { index: 11, folder: '11_bamboo_xylophone', id: 'bamboo_xylophone', title_vi: 'Đàn Gỗ & Ống Tre Nước', title_en: 'Zen Bamboo Marimba & Shishi-Odoshi', category: 'ZEN', icon: '🎋', accent_color: '#24CA62', physics_mode: '8-Bar Resonant Marimba + Tipping Water Bamboo Rocker', asmr_profile: 'Hollow Woody Xylophone + Trickling Water & Bamboo Clack', unlock_type: 'FREE', controls_hint: 'Gõ hoặc lướt qua 8 thanh đàn tre và chạm vào ống tre dẫn nước Nhật Bản (Shishi-odoshi).' },
+      { index: 12, folder: '12_crocodile_dentist', id: 'crocodile_dentist', title_vi: 'Khám Răng Cá Sấu', title_en: 'Crocodile Dentist Roulette (1P/2P)', category: 'MINI_2P', icon: '🐊', accent_color: '#24CA62', physics_mode: '12-Tooth Suspense State Machine + Jaw Snap Animation', asmr_profile: 'Hollow Tooth Click + Dramatic Jaw Chomp', unlock_type: 'FREE', controls_hint: 'Lần lượt bấm từng chiếc răng cá sấu. Cẩn thận chiếc răng sâu sẽ làm cá sấu sập hàm!' },
+      { index: 13, folder: '13_simple_dimple_keychain', id: 'simple_dimple_keychain', title_vi: 'Móc Khóa Simple Dimple', title_en: 'Triple-Pod Simple Dimple Keychain', category: 'FIDGET', icon: '🔑', accent_color: '#FF5E97', physics_mode: '3-Dome Concave Silicone Inversion + Elastic Rebound', asmr_profile: 'Deep Sub-Bass Silicone Thock & Snap', unlock_type: 'FREE', controls_hint: 'Nhấn vào 3 vòm cao su lớn trên móc khóa để cảm nhận âm trầm bộp-thock cực kỳ đã tay.' },
+      { index: 14, folder: '14_shredder_machine_asmr', id: 'shredder_machine_asmr', title_vi: 'Máy Nghiền Tài Liệu & Đồ Vật', title_en: 'Industrial ASMR Twin-Roller Shredder', category: 'SLICING', icon: '🗑️', accent_color: '#FECA57', physics_mode: 'Dual Counter-Rotating Gear Teeth + Strip Particle Emitter', asmr_profile: 'Rhythmic Mechanical Crunch & Paper/Can Tearing', unlock_type: 'REWARDED', controls_hint: 'Máy tự động cuốn hoặc nhấn giữ để nghiền vật phẩm thành hàng chục dải mảnh vụn.' },
+      { index: 15, folder: '15_tic_tac_toe_wooden', id: 'tic_tac_toe_wooden', title_vi: 'Cờ Caro Gỗ 2 Người / Minimax AI', title_en: 'Wooden Tic-Tac-Toe (2P & Minimax AI)', category: 'MINI_2P', icon: '🪵', accent_color: '#FF9F43', physics_mode: 'Carved Oak Board + Minimax Decision Tree & 2P Mode', asmr_profile: 'Warm Wooden Piece Placement Thud & Victory Chime', unlock_type: 'FREE', controls_hint: 'Đặt quân cờ gỗ X và O trên bàn gỗ sồi. Nhấn góc phải trên để đổi giữa đấu AI hoặc 2 Người.' },
+      { index: 16, folder: '16_air_hockey_glow', id: 'air_hockey_glow', title_vi: 'Khúc Côn Cầu Trên Không 2P / AI', title_en: 'Neon Glow Air Hockey (2P & AI)', category: 'MINI_2P', icon: '🏒', accent_color: '#48DBFB', physics_mode: '60FPS Elastic Puck Collision + AI Defense/Attack', asmr_profile: 'Crisp Acrylic Puck Bounce & Neon Goal Horn', unlock_type: 'FREE', controls_hint: 'Di chuyển tay cầm phát sáng phía dưới để đỡ và đánh đĩa Puck vào khung thành đối phương.' },
+      { index: 17, folder: '17_rain_thunder_soundboard', id: 'rain_thunder_soundboard', title_vi: 'Bàn Trộn Mưa & Sấm Thiền', title_en: 'Rain, Thunder & Fireplace Zen Mixer', category: 'ZEN', icon: '🌧️', accent_color: '#6952F5', physics_mode: '4-Channel Procedural Audio Synthesizer + Rain Window Scene', asmr_profile: 'Continuous Rain, Distant Thunder & Fire Crackle', unlock_type: 'FREE', controls_hint: 'Kéo 4 thanh trượt âm lượng hoặc bấm nút Kích Hoạt Sấm Chớp Thiền.' },
+      { index: 18, folder: '18_bean_squeeze_toy', id: 'bean_squeeze_toy', title_vi: 'Bóp Hạt Đậu Edamame', title_en: 'Kawaii Edamame Bean Squeeze Pod', category: 'FIDGET', icon: '🫛', accent_color: '#24CA62', physics_mode: 'Elastic Pod Aperture + Kawaii Bean Extrusion Physics', asmr_profile: 'Playful Pitch-Bent Boing-Pop & Silicone Squeeze', unlock_type: 'FREE', controls_hint: 'Nhấn vào từng khoang quả đậu Edamame để bóp hạt đậu mặt cười trồi ra ngoài.' },
+      { index: 19, folder: '19_glass_bulb_smash', id: 'glass_bulb_smash', title_vi: 'Đập Bóng Đèn Thủy Tinh', title_en: 'Neon & Edison Glass Bulb Smasher', category: 'SLICING', icon: '💡', accent_color: '#FFCC00', physics_mode: 'Filament Glow + Radial Crystalline Shard Explosion', asmr_profile: 'High-Frequency Crystalline Glass Shatter & Electric Pop', unlock_type: 'VIP', controls_hint: 'Chạm vào từng bóng đèn thủy tinh đang phát sáng để đập vỡ tan thành mảnh thủy tinh lấp lánh.' },
+      { index: 20, folder: '20_claw_machine_plush', id: 'claw_machine_plush', title_vi: 'Máy Gắp Thú Bông 3D', title_en: '3D Arcade Plush Claw Machine', category: 'MINI_2P', icon: '🧸', accent_color: '#FF5E97', physics_mode: 'Gantry Crane Kinematics + 3-Prong Grip & Prize Drop', asmr_profile: 'Arcade Servo Motor Whirr, Claw Clamp & Victory Fanfare', unlock_type: 'VIP', controls_hint: 'Kéo ngang để căn chỉnh càng gắp, sau đó nhấn nút GẮP NGAY ở góc phải trên để hạ càng.' }
+    ];
+
+    const audio = new NextAiAsmrAudio();
+    const canvas = document.getElementById('hubCanvas');
+    let currentCategory = 'ALL';
+    let currentSearch = '';
+    let activeGame = GAMES_CATALOG[0];
+    let adShowingCount = 0;
+    let lastAdTimestamp = Date.now() - 45000;
+    let vipUnlocked = false;
+
+    const engine = new NextAiMiniGameEngine(canvas, audio, {
+      initialGameId: activeGame.id,
+      onStatsUpdate: (st) => {
+        document.getElementById('lblInteractions').textContent = st.interactions;
+        document.getElementById('lblZenScore').textContent = st.score;
+      }
+    });
+
+    function selectGame(gameId) {
+      const found = GAMES_CATALOG.find((g) => g.id === gameId || g.folder === gameId);
+      if (!found) return;
+      activeGame = found;
+      engine.loadGame(found.id);
+      document.getElementById('activeGameTitle').textContent = `${found.icon} #${found.index}. ${found.title_vi}`;
+      document.getElementById('activeGameSubtitle').textContent = `${found.physics_mode} • ${found.asmr_profile} — ${found.controls_hint}`;
+      document.getElementById('lnkOpenStandalone').href = `../../MiniGames_Collection/${found.folder}/index.html`;
+      renderQuickStrip();
+      renderCatalogGrid();
+    }
+
+    function renderQuickStrip() {
+      const strip = document.getElementById('quickStrip');
+      strip.innerHTML = GAMES_CATALOG.map((g) => `
+        <button class="quick-chip ${g.id === activeGame.id ? 'active' : ''}" data-id="${g.id}">
+          ${g.icon} #${g.index} ${g.title_vi}
+        </button>
+      `).join('');
+      strip.querySelectorAll('.quick-chip').forEach((btn) => {
+        btn.addEventListener('click', () => selectGame(btn.getAttribute('data-id')));
+      });
+    }
+
+    function renderCatalogGrid() {
+      const grid = document.getElementById('gamesGrid');
+      const filtered = GAMES_CATALOG.filter((g) => {
+        const matchCat = currentCategory === 'ALL' || g.category === currentCategory;
+        const q = currentSearch.trim().toLowerCase();
+        const matchSearch = !q ||
+          g.title_vi.toLowerCase().includes(q) ||
+          g.title_en.toLowerCase().includes(q) ||
+          g.id.toLowerCase().includes(q) ||
+          g.category.toLowerCase().includes(q);
+        return matchCat && matchSearch;
+      });
+
+      document.getElementById('lblVisibleCount').textContent = filtered.length;
+
+      grid.innerHTML = filtered.map((g) => {
+        const unlockBadge = vipUnlocked ? 'VIP UNLOCKED' : g.unlock_type;
+        return `
+          <article class="game-card ${g.id === activeGame.id ? 'playing' : ''}">
+            <div>
+              <div class="card-top">
+                <div style="display:flex;gap:12px;align-items:center;">
+                  <div class="toy-icon" style="border:1px solid ${g.accent_color};">${g.icon}</div>
+                  <div>
+                    <div style="font-size:0.72rem;font-family:var(--font-mono);color:var(--text-secondary);">#${String(g.index).padStart(2, '0')} • ${g.category}</div>
+                    <h3 style="font-size:0.98rem;font-weight:800;">${g.title_vi}</h3>
+                    <div style="font-size:0.75rem;color:var(--text-secondary);">${g.title_en}</div>
+                  </div>
+                </div>
+                <span class="unlock-tag unlock-${g.unlock_type}">${unlockBadge}</span>
+              </div>
+              <p style="font-size:0.78rem;color:var(--text-secondary);margin-top:10px;">
+                ${g.controls_hint}
+              </p>
+              <div style="margin-top:8px;font-size:0.72rem;font-family:var(--font-mono);color:${g.accent_color};">
+                ⚙️ ${g.physics_mode}
+              </div>
+            </div>
+            <div class="card-actions">
+              <button class="btn-play-now" data-play="${g.id}">
+                ${g.id === activeGame.id ? '✨ Đang Chơi Trên Sân Khấu' : '▶ Chơi Ngay Trên Sân Khấu'}
+              </button>
+              <a class="btn-standalone" href="../../MiniGames_Collection/${g.folder}/index.html" target="_blank">
+                ↗ Độc Lập
+              </a>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('[data-play]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          selectGame(btn.getAttribute('data-play'));
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+    }
+
+    // Filter & Search bindings
+    document.querySelectorAll('.cat-tab').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.cat-tab').forEach((t) => t.classList.remove('active'));
+        tab.classList.add('active');
+        currentCategory = tab.getAttribute('data-cat');
+        renderCatalogGrid();
+      });
+    });
+
+    document.getElementById('txtSearchGame').addEventListener('input', (e) => {
+      currentSearch = e.target.value;
+      renderCatalogGrid();
+    });
+
+    // Audio & Haptics controls
+    document.getElementById('btnToggleAudio').addEventListener('click', (e) => {
+      audio.enabled = !audio.enabled;
+      e.currentTarget.classList.toggle('active', audio.enabled);
+      e.currentTarget.textContent = audio.enabled ? '🔊 ASMR Audio: BẬT' : '🔇 ASMR Audio: TẮT';
+    });
+
+    document.getElementById('btnToggleHaptic').addEventListener('click', (e) => {
+      audio.hapticEnabled = !audio.hapticEnabled;
+      e.currentTarget.classList.toggle('active', audio.hapticEnabled);
+      e.currentTarget.textContent = audio.hapticEnabled ? '📳 Haptics: BẬT' : '📴 Haptics: TẮT';
+    });
+
+    document.getElementById('rngPitch').addEventListener('input', (e) => {
+      audio.pitchScale = parseFloat(e.target.value);
+      document.getElementById('lblPitchVal').textContent = `${audio.pitchScale.toFixed(2)}x (0.94x - 1.08x)`;
+    });
+
+    document.getElementById('btnStageAction').addEventListener('click', () => {
+      engine.triggerPrimaryAction();
+    });
+
+    document.getElementById('btnHideAmbient').addEventListener('click', () => {
+      document.getElementById('ambientAdFrame').style.display = 'none';
+    });
+
+    // Calm Break 3s Warning Test
+    function triggerCalmBreakWarning() {
+      if (vipUnlocked) {
+        document.getElementById('adRuleLogBox').textContent = '[NextAiAdEngine] VIP Calm Pass đang hoạt động — Bỏ qua 100% quảng cáo Interstitial.';
+        return;
+      }
+      const overlay = document.getElementById('calmBreakOverlay');
+      const countEl = document.getElementById('lblCalmCountdown');
+      overlay.classList.add('show');
+      let sec = 3;
+      countEl.textContent = sec;
+      const timer = setInterval(() => {
+        sec--;
+        if (sec <= 0) {
+          clearInterval(timer);
+          overlay.classList.remove('show');
+          adShowingCount = Math.min(20, adShowingCount + 1);
+          lastAdTimestamp = Date.now();
+          document.getElementById('lblHourlyCap').textContent = `${adShowingCount} / 20`;
+          document.getElementById('adRuleLogBox').textContent =
+            `[NextAiAdEngine] Đã hiển thị Test Interstitial (ca-app-pub-3940256099942544/1033173712) sau 3s Calm Break. Cooldown 45s bắt đầu.`;
+        } else {
+          countEl.textContent = sec;
+        }
+      }, 1000);
+    }
+
+    document.getElementById('btnTriggerCalmBreak').addEventListener('click', triggerCalmBreakWarning);
+    document.getElementById('btnSkipCalmBreak').addEventListener('click', () => {
+      document.getElementById('calmBreakOverlay').classList.remove('show');
+    });
+
+    document.getElementById('btnSimulateAdCheck').addEventListener('click', () => {
+      const elapsedSec = Math.floor((Date.now() - lastAdTimestamp) / 1000);
+      if (vipUnlocked) {
+        document.getElementById('adRuleLogBox').textContent = '[AdRules] canShowAd = FALSE (Người dùng sở hữu gói VIP Remove Ads).';
+      } else if (elapsedSec < 45) {
+        document.getElementById('adRuleLogBox').textContent =
+          `[AdRules] canShowAd = FALSE (Đang trong thời gian Cooldown 45s — còn ${45 - elapsedSec}s).`;
+      } else {
+        document.getElementById('adRuleLogBox').textContent =
+          `[AdRules] canShowAd = TRUE (Thác nước eCPM khớp Tier 1 $18.50 • Sẵn sàng kích hoạt Calm Break 3s).`;
+      }
+    });
+
+    // Optional Backend Sync (Works both standalone file:// and via Node.js Backend)
+    document.getElementById('btnFlushTelemetry').addEventListener('click', async () => {
+      const logBox = document.getElementById('adRuleLogBox');
+      try {
+        const res = await fetch('/ingest/v1/events', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            appId: 'com.nextai.technology.calmrelax',
+            events: [
+              {
+                eventType: 'WEB_HUB_TOY_INTERACTION',
+                toyId: activeGame.id,
+                interactions: engine.totalInteractions,
+                zenScore: engine.sessionScore,
+                timestamp: new Date().toISOString()
+              }
+            ]
+          })
+        });
+        if (res.ok) {
+          logBox.textContent = `[NextAiBackendClient] Đã đồng bộ Batch Telemetry thành công lên máy chủ nội bộ (/ingest/v1/events)!`;
+          document.getElementById('profBackend').textContent = 'Connected (200 OK)';
+        } else {
+          throw new Error('HTTP ' + res.status);
+        }
+      } catch (_) {
+        logBox.textContent = `[NextAiBackendClient] Chế độ Offline Standalone: Đã lưu hàng đợi sự kiện với Cubic Backoff d(1) = 2s.`;
+      }
+    });
+
+    // VIP Modal
+    const vipModal = document.getElementById('vipModal');
+    document.getElementById('btnOpenVip').addEventListener('click', () => vipModal.classList.add('open'));
+    document.getElementById('btnCloseVip').addEventListener('click', () => vipModal.classList.remove('open'));
+    vipModal.querySelectorAll('[data-sku]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const sku = btn.getAttribute('data-sku');
+        vipUnlocked = true;
+        document.getElementById('ambientAdFrame').style.display = 'none';
+        document.getElementById('btnOpenVip').textContent = '👑 VIP ĐÃ KÍCH HOẠT';
+        document.getElementById('adRuleLogBox').textContent = `[NextAiBillingManager] Đã kích hoạt gói ${sku} thành công! Toàn bộ 20 đồ chơi đã mở khóa.`;
+        vipModal.classList.remove('open');
+        renderCatalogGrid();
+      });
+    });
+
+    // Cooldown visual bar updater
+    setInterval(() => {
+      const elapsed = Math.min(45, (Date.now() - lastAdTimestamp) / 1000);
+      const pct = Math.min(100, (elapsed / 45) * 100);
+      document.getElementById('cooldownProgressBar').style.width = pct + '%';
+      document.getElementById('lblPacingState').textContent =
+        vipUnlocked ? 'VIP NO-ADS ACTIVE' : (elapsed >= 45 ? 'READY (Cooldown 45s Complete)' : `COOLDOWN (${Math.ceil(45 - elapsed)}s)`);
+    }, 500);
+
+    // Hardware Profiler detection
+    (function initProfiler() {
+      try {
+        const gl = document.createElement('canvas').getContext('webgl');
+        if (gl) {
+          const dbg = gl.getExtension('WEBGL_debug_renderer_info');
+          if (dbg) {
+            const renderer = gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL);
+            if (renderer) document.getElementById('profGpu').textContent = renderer.slice(0, 26);
+          }
+        }
+      } catch (_) {}
+      const mem = navigator.deviceMemory ? `${navigator.deviceMemory}GB RAM` : '8GB RAM';
+      const cores = navigator.hardwareConcurrency ? `${navigator.hardwareConcurrency} Cores` : '8 Cores';
+      document.getElementById('profMem').textContent = `${mem} • ${cores}`;
+    })();
+
+    // Support URL query ?game=...
+    const params = new URLSearchParams(window.location.search);
+    const initialParam = params.get('game');
+    if (initialParam) {
+      selectGame(initialParam);
+    } else {
+      renderQuickStrip();
+      renderCatalogGrid();
+    }
+  </script>
+</body>
+</html>

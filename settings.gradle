@@ -1,0 +1,2 @@
+rootProject.name = "NextAiCalmRelaxMiniGames"
+include ':apps:android'

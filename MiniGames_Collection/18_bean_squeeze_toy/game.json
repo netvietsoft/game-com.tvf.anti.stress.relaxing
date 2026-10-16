@@ -1,0 +1,27 @@
+﻿{
+    "schema_version":  "2.1.2",
+    "package_name":  "com.nextai.technology.calmrelax",
+    "asset_pack":  "nextai_pack_v1",
+    "brand":  "NextAI Technology (nextai.technology | nextai.solution | nextai.global)",
+    "index":  18,
+    "folder":  "18_bean_squeeze_toy",
+    "id":  "bean_squeeze_toy",
+    "title_vi":  "Bóp Hạt Đậu Edamame",
+    "title_en":  "Kawaii Edamame Bean Squeeze Pod",
+    "category":  "FIDGET",
+    "icon":  "🫛",
+    "accent_color":  "#24CA62",
+    "physics_mode":  "Elastic Pod Aperture + Kawaii Bean Extrusion Physics",
+    "asmr_profile":  "Playful Pitch-Bent Boing-Pop \u0026 Silicone Squeeze",
+    "haptic_ms":  18,
+    "avg_session_sec":  150,
+    "unlock_type":  "FREE",
+    "controls_hint":  "Nhấn giữ hoặc bấm vào từng khoang quả đậu Edamame để bóp hạt đậu mặt cười trồi ra ngoài.",
+    "admob_test_ids":  {
+                           "banner":  "ca-app-pub-3940256099942544/6300978111",
+                           "interstitial":  "ca-app-pub-3940256099942544/1033173712",
+                           "rewarded":  "ca-app-pub-3940256099942544/5224354917",
+                           "native_advanced":  "ca-app-pub-3940256099942544/2247696110",
+                           "app_open":  "ca-app-pub-3940256099942544/9257395921"
+                       }
+}

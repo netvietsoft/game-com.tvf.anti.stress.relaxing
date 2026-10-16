@@ -1,0 +1,27 @@
+﻿{
+    "schema_version":  "2.1.2",
+    "package_name":  "com.nextai.technology.calmrelax",
+    "asset_pack":  "nextai_pack_v1",
+    "brand":  "NextAI Technology (nextai.technology | nextai.solution | nextai.global)",
+    "index":  13,
+    "folder":  "13_simple_dimple_keychain",
+    "id":  "simple_dimple_keychain",
+    "title_vi":  "Móc Khóa Simple Dimple",
+    "title_en":  "Triple-Pod Simple Dimple Keychain",
+    "category":  "FIDGET",
+    "icon":  "🔑",
+    "accent_color":  "#FF5E97",
+    "physics_mode":  "3-Dome Concave Silicone Inversion + Elastic Rebound",
+    "asmr_profile":  "Deep Sub-Bass Silicone Thock \u0026 Snap",
+    "haptic_ms":  28,
+    "avg_session_sec":  160,
+    "unlock_type":  "FREE",
+    "controls_hint":  "Nhấn vào 3 vòm cao su lớn trên móc khóa để cảm nhận âm trầm \u0027bộp-thock\u0027 cực kỳ đã tay.",
+    "admob_test_ids":  {
+                           "banner":  "ca-app-pub-3940256099942544/6300978111",
+                           "interstitial":  "ca-app-pub-3940256099942544/1033173712",
+                           "rewarded":  "ca-app-pub-3940256099942544/5224354917",
+                           "native_advanced":  "ca-app-pub-3940256099942544/2247696110",
+                           "app_open":  "ca-app-pub-3940256099942544/9257395921"
+                       }
+}

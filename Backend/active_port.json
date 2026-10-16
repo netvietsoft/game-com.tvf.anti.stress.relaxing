@@ -1,0 +1,7 @@
+{
+  "port": 4585,
+  "url": "http://127.0.0.1:4585",
+  "cmsUrl": "http://127.0.0.1:4585/cms",
+  "webGamesUrl": "http://127.0.0.1:4585/web-games",
+  "startedAt": "2026-10-16T10:10:02.677Z"
+}

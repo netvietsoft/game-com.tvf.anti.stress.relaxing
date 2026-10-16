@@ -1,0 +1,27 @@
+﻿{
+    "schema_version":  "2.1.2",
+    "package_name":  "com.nextai.technology.calmrelax",
+    "asset_pack":  "nextai_pack_v1",
+    "brand":  "NextAI Technology (nextai.technology | nextai.solution | nextai.global)",
+    "index":  10,
+    "folder":  "10_magic_fluid_pond",
+    "id":  "magic_fluid_pond",
+    "title_vi":  "Hồ Chất Lỏng Phản Quang",
+    "title_en":  "Bioluminescent Koi \u0026 Fluid Pond",
+    "category":  "SLIME",
+    "icon":  "💧",
+    "accent_color":  "#00D2B8",
+    "physics_mode":  "Wave Propagation Ring Solver + Autonomous Koi Steering",
+    "asmr_profile":  "Pure Sine Water Droplets \u0026 Ambient Stream Harmonics",
+    "haptic_ms":  12,
+    "avg_session_sec":  260,
+    "unlock_type":  "FREE",
+    "controls_hint":  "Chạm và lướt tay trên mặt hồ để tạo sóng nước phát quang đa sắc và thu hút đàn cá Koi bơi lội.",
+    "admob_test_ids":  {
+                           "banner":  "ca-app-pub-3940256099942544/6300978111",
+                           "interstitial":  "ca-app-pub-3940256099942544/1033173712",
+                           "rewarded":  "ca-app-pub-3940256099942544/5224354917",
+                           "native_advanced":  "ca-app-pub-3940256099942544/2247696110",
+                           "app_open":  "ca-app-pub-3940256099942544/9257395921"
+                       }
+}

@@ -1,0 +1,27 @@
+﻿{
+    "schema_version":  "2.1.2",
+    "package_name":  "com.nextai.technology.calmrelax",
+    "asset_pack":  "nextai_pack_v1",
+    "brand":  "NextAI Technology (nextai.technology | nextai.solution | nextai.global)",
+    "index":  20,
+    "folder":  "20_claw_machine_plush",
+    "id":  "claw_machine_plush",
+    "title_vi":  "Máy Gắp Thú Bông 3D",
+    "title_en":  "3D Arcade Plush Claw Machine",
+    "category":  "MINI_2P",
+    "icon":  "🧸",
+    "accent_color":  "#FF5E97",
+    "physics_mode":  "Gantry Crane Kinematics + 3-Prong Grip \u0026 Prize Drop",
+    "asmr_profile":  "Arcade Servo Motor Whirr, Claw Clamp \u0026 Victory Fanfare",
+    "haptic_ms":  28,
+    "avg_session_sec":  280,
+    "unlock_type":  "VIP",
+    "controls_hint":  "Kéo ngang để căn chỉnh càng gắp, sau đó nhấn vào nút GẮP NGAY (hoặc chạm vào thú bông) để hạ càng gắp quà.",
+    "admob_test_ids":  {
+                           "banner":  "ca-app-pub-3940256099942544/6300978111",
+                           "interstitial":  "ca-app-pub-3940256099942544/1033173712",
+                           "rewarded":  "ca-app-pub-3940256099942544/5224354917",
+                           "native_advanced":  "ca-app-pub-3940256099942544/2247696110",
+                           "app_open":  "ca-app-pub-3940256099942544/9257395921"
+                       }
+}

@@ -1,0 +1,27 @@
+﻿{
+    "schema_version":  "2.1.2",
+    "package_name":  "com.nextai.technology.calmrelax",
+    "asset_pack":  "nextai_pack_v1",
+    "brand":  "NextAI Technology (nextai.technology | nextai.solution | nextai.global)",
+    "index":  1,
+    "folder":  "01_popit_rainbow_3d",
+    "id":  "popit_rainbow_3d",
+    "title_vi":  "Pop It Fidget 3D Cầu Vồng",
+    "title_en":  "Rainbow 3D Pop It Fidget",
+    "category":  "FIDGET",
+    "icon":  "🌈",
+    "accent_color":  "#FF5E97",
+    "physics_mode":  "Silicone BlendShape Grid 6x6 + Swipe-to-Pop",
+    "asmr_profile":  "Soft Low-Pass Silicone Pop (Pitch 0.94x - 1.08x)",
+    "haptic_ms":  18,
+    "avg_session_sec":  180,
+    "unlock_type":  "FREE",
+    "controls_hint":  "Nhấn hoặc giữ chuột kéo liên tiếp qua 36 bong bóng để bấm nổ và tự động lật mặt bàn 3D.",
+    "admob_test_ids":  {
+                           "banner":  "ca-app-pub-3940256099942544/6300978111",
+                           "interstitial":  "ca-app-pub-3940256099942544/1033173712",
+                           "rewarded":  "ca-app-pub-3940256099942544/5224354917",
+                           "native_advanced":  "ca-app-pub-3940256099942544/2247696110",
+                           "app_open":  "ca-app-pub-3940256099942544/9257395921"
+                       }
+}

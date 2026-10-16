@@ -1,0 +1,27 @@
+﻿{
+    "schema_version":  "2.1.2",
+    "package_name":  "com.nextai.technology.calmrelax",
+    "asset_pack":  "nextai_pack_v1",
+    "brand":  "NextAI Technology (nextai.technology | nextai.solution | nextai.global)",
+    "index":  4,
+    "folder":  "04_kalimba_zen_bowl",
+    "id":  "kalimba_zen_bowl",
+    "title_vi":  "Đàn Kalimba \u0026 Chuông Xoay",
+    "title_en":  "Pentatonic Kalimba \u0026 432Hz Zen Bowl",
+    "category":  "ZEN",
+    "icon":  "🔔",
+    "accent_color":  "#FFCC00",
+    "physics_mode":  "Cantilever Tine Vibration + Harmonic Aura Ripples",
+    "asmr_profile":  "C-Major Pentatonic Pluck + 432Hz Tibetan Singing Bowl",
+    "haptic_ms":  45,
+    "avg_session_sec":  300,
+    "unlock_type":  "FREE",
+    "controls_hint":  "Gảy 8 phím đàn Kalimba phía trên hoặc gõ vào Chuông xoay Tây Tạng 432Hz phía dưới để ngân vang thiền định.",
+    "admob_test_ids":  {
+                           "banner":  "ca-app-pub-3940256099942544/6300978111",
+                           "interstitial":  "ca-app-pub-3940256099942544/1033173712",
+                           "rewarded":  "ca-app-pub-3940256099942544/5224354917",
+                           "native_advanced":  "ca-app-pub-3940256099942544/2247696110",
+                           "app_open":  "ca-app-pub-3940256099942544/9257395921"
+                       }
+}

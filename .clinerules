@@ -1,0 +1,22 @@
+# .clinerules — Adapter Rules for Cline / Roo Code
+# Project: NextAI Calm & Relax: Mini Games & ASMR Toys (com.nextai.technology.calmrelax)
+# Standard: Development Workspace Standard V2.1.2
+
+canonical_references:
+  - AGENTS.md
+  - Docs/rules.md
+  - PROJECT_ERROR.md
+  - ACQUIREMENTS.md
+  - Docs/Architecture/overview.md
+  - Docs/Contracts/openapi.yaml
+  - Docs/Contracts/database-schema.md
+  - Docs/Design/DESIGN_SYSTEM.md
+  - .ai/project.yaml
+  - .ai/state.json
+  - .ai/locks.json
+  - .ai/reconstruction/ledger.json
+
+instructions:
+  - Always load Tier 0 context (AGENTS.md, Docs/rules.md, PROJECT_ERROR.md, ACQUIREMENTS.md, .ai/project.yaml, .ai/locks.json) before modifying any file.
+  - Enforce 100% NextAI branding (com.nextai.technology.calmrelax, nextai.solution, nextai.global) and Google AdMob Official Test IDs.
+  - Never modify tests to make them pass or bypass Design Gate / Security Gate.
