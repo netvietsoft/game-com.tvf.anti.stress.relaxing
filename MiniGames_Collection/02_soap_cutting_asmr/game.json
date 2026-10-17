@@ -1,27 +1,17 @@
-﻿{
-    "schema_version":  "2.1.2",
-    "package_name":  "com.nextai.technology.calmrelax",
-    "asset_pack":  "nextai_pack_v1",
-    "brand":  "NextAI Technology (nextai.technology | nextai.solution | nextai.global)",
-    "index":  2,
-    "folder":  "02_soap_cutting_asmr",
-    "id":  "soap_cutting_asmr",
-    "title_vi":  "Cắt Xà Phòng ASMR",
-    "title_en":  "ASMR Soap Cube Carving",
-    "category":  "SLICING",
-    "icon":  "🧼",
-    "accent_color":  "#00D2B8",
-    "physics_mode":  "Voxel Grid Slicing + RigidBody Cube Scatter",
-    "asmr_profile":  "Crisp Multi-Grain Soap Crunch \u0026 Blade Tick",
-    "haptic_ms":  10,
-    "avg_session_sec":  210,
-    "unlock_type":  "FREE",
-    "controls_hint":  "Di chuyển hoặc kéo con dao ngang qua bánh xà phòng để gọt văng từng lớp viên xà phòng giòn tan.",
-    "admob_test_ids":  {
-                           "banner":  "ca-app-pub-3940256099942544/6300978111",
-                           "interstitial":  "ca-app-pub-3940256099942544/1033173712",
-                           "rewarded":  "ca-app-pub-3940256099942544/5224354917",
-                           "native_advanced":  "ca-app-pub-3940256099942544/2247696110",
-                           "app_open":  "ca-app-pub-3940256099942544/9257395921"
-                       }
+{
+  "toyId": 2,
+  "folder": "02_soap_cutting_asmr",
+  "toyCode": "soap_cutting_asmr",
+  "titleVi": "Cắt Xà Phòng ASMR",
+  "titleEn": "ASMR Soap Cutting 3D",
+  "categoryCode": "SLICING",
+  "assetPack": "nextai_pack_v1",
+  "applicationId": "com.nextai.technology.calmrelax",
+  "physicsMode": "Voxel_Cube_Fracture",
+  "asmrSoundBank": "soap_slice.bank",
+  "wavFile": "soap_slice.wav",
+  "thumbFile": "thumb.png",
+  "iconFile": "icon.svg",
+  "unlockType": "FREE",
+  "avgSessionSec": 182
 }

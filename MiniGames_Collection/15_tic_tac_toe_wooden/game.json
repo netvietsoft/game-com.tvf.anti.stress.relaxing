@@ -1,27 +1,17 @@
-﻿{
-    "schema_version":  "2.1.2",
-    "package_name":  "com.nextai.technology.calmrelax",
-    "asset_pack":  "nextai_pack_v1",
-    "brand":  "NextAI Technology (nextai.technology | nextai.solution | nextai.global)",
-    "index":  15,
-    "folder":  "15_tic_tac_toe_wooden",
-    "id":  "tic_tac_toe_wooden",
-    "title_vi":  "Cờ Caro Gỗ 2 Người / Minimax AI",
-    "title_en":  "Wooden Tic-Tac-Toe (2P \u0026 Minimax AI)",
-    "category":  "MINI_2P",
-    "icon":  "🪵",
-    "accent_color":  "#FF9F43",
-    "physics_mode":  "Carved Oak Board + Minimax Decision Tree \u0026 2P Mode",
-    "asmr_profile":  "Warm Wooden Piece Placement Thud \u0026 Victory Chime",
-    "haptic_ms":  20,
-    "avg_session_sec":  230,
-    "unlock_type":  "FREE",
-    "controls_hint":  "Đặt quân cờ gỗ X và O trên bàn gỗ sồi. Chuyển đổi linh hoạt giữa đấu AI thông minh hoặc 2 người chơi.",
-    "admob_test_ids":  {
-                           "banner":  "ca-app-pub-3940256099942544/6300978111",
-                           "interstitial":  "ca-app-pub-3940256099942544/1033173712",
-                           "rewarded":  "ca-app-pub-3940256099942544/5224354917",
-                           "native_advanced":  "ca-app-pub-3940256099942544/2247696110",
-                           "app_open":  "ca-app-pub-3940256099942544/9257395921"
-                       }
+{
+  "toyId": 15,
+  "folder": "15_tic_tac_toe_wooden",
+  "toyCode": "tic_tac_toe_wooden",
+  "titleVi": "Cờ Caro Gỗ 2 Người",
+  "titleEn": "Wooden Tic Tac Toe 2P",
+  "categoryCode": "MINI_2P",
+  "assetPack": "nextai_pack_v1",
+  "applicationId": "com.nextai.technology.calmrelax",
+  "physicsMode": "Minimax_AI_Or_2P",
+  "asmrSoundBank": "wood_tap.bank",
+  "wavFile": "wood_tap.wav",
+  "thumbFile": "thumb.png",
+  "iconFile": "icon.svg",
+  "unlockType": "FREE",
+  "avgSessionSec": 140.2
 }

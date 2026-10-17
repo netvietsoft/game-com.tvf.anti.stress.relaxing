@@ -1,0 +1,17 @@
+{
+  "toyId": 39,
+  "folder": "39_money_gun_shooter",
+  "toyCode": "money_gun_shooter",
+  "titleVi": "Súng Bắn Tiền Đô La",
+  "titleEn": "Rapid Fire Cash Money Rain Gun",
+  "categoryCode": "FIDGET",
+  "assetPack": "nextai_pack_v1",
+  "applicationId": "com.nextai.technology.calmrelax",
+  "physicsMode": "Aerodynamic_Bill_Flutter_Emitter",
+  "asmrSoundBank": "cash_flutter.bank",
+  "wavFile": "cash_flutter.wav",
+  "thumbFile": "thumb.png",
+  "iconFile": "icon.svg",
+  "unlockType": "REWARDED_AD",
+  "avgSessionSec": 126
+}

@@ -1,27 +1,17 @@
-﻿{
-    "schema_version":  "2.1.2",
-    "package_name":  "com.nextai.technology.calmrelax",
-    "asset_pack":  "nextai_pack_v1",
-    "brand":  "NextAI Technology (nextai.technology | nextai.solution | nextai.global)",
-    "index":  8,
-    "folder":  "08_hydraulic_press_3d",
-    "id":  "hydraulic_press_3d",
-    "title_vi":  "Máy Ép Thủy Lực Nghiền Đồ",
-    "title_en":  "100-Ton Hydraulic Press Crusher",
-    "category":  "SLICING",
-    "icon":  "⚙️",
-    "accent_color":  "#FF4D6D",
-    "physics_mode":  "Compression Deformation + Explosive Shatter Debris",
-    "asmr_profile":  "Low-End Hydraulic Piston Hum + High-Impact Crush",
-    "haptic_ms":  40,
-    "avg_session_sec":  220,
-    "unlock_type":  "REWARDED",
-    "controls_hint":  "Nhấn giữ trên màn hình để hạ pít-tông thủy lực 100 tấn nghiền nát Vịt cao su, Pha lê, Đồng hồ...",
-    "admob_test_ids":  {
-                           "banner":  "ca-app-pub-3940256099942544/6300978111",
-                           "interstitial":  "ca-app-pub-3940256099942544/1033173712",
-                           "rewarded":  "ca-app-pub-3940256099942544/5224354917",
-                           "native_advanced":  "ca-app-pub-3940256099942544/2247696110",
-                           "app_open":  "ca-app-pub-3940256099942544/9257395921"
-                       }
+{
+  "toyId": 8,
+  "folder": "08_hydraulic_press_3d",
+  "toyCode": "hydraulic_press_3d",
+  "titleVi": "Máy Ép Thủy Lực Nghiền Đồ",
+  "titleEn": "Hydraulic Press Crusher",
+  "categoryCode": "SLICING",
+  "assetPack": "nextai_pack_v1",
+  "applicationId": "com.nextai.technology.calmrelax",
+  "physicsMode": "SoftBody_Deform_Mesh",
+  "asmrSoundBank": "hydraulic_crush.bank",
+  "wavFile": "hydraulic_crush.wav",
+  "thumbFile": "thumb.png",
+  "iconFile": "icon.svg",
+  "unlockType": "REWARDED_AD",
+  "avgSessionSec": 156.3
 }

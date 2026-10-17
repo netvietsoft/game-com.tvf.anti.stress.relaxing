@@ -1,27 +1,17 @@
-﻿{
-    "schema_version":  "2.1.2",
-    "package_name":  "com.nextai.technology.calmrelax",
-    "asset_pack":  "nextai_pack_v1",
-    "brand":  "NextAI Technology (nextai.technology | nextai.solution | nextai.global)",
-    "index":  11,
-    "folder":  "11_bamboo_xylophone",
-    "id":  "bamboo_xylophone",
-    "title_vi":  "Đàn Gỗ \u0026 Ống Tre Nước",
-    "title_en":  "Zen Bamboo Marimba \u0026 Shishi-Odoshi",
-    "category":  "ZEN",
-    "icon":  "🎋",
-    "accent_color":  "#24CA62",
-    "physics_mode":  "8-Bar Resonant Marimba + Tipping Water Bamboo Rocker",
-    "asmr_profile":  "Hollow Woody Xylophone + Trickling Water \u0026 Bamboo Clack",
-    "haptic_ms":  22,
-    "avg_session_sec":  250,
-    "unlock_type":  "FREE",
-    "controls_hint":  "Gõ hoặc lướt qua 8 thanh đàn tre và chạm vào ống tre dẫn nước Nhật Bản (Shishi-odoshi).",
-    "admob_test_ids":  {
-                           "banner":  "ca-app-pub-3940256099942544/6300978111",
-                           "interstitial":  "ca-app-pub-3940256099942544/1033173712",
-                           "rewarded":  "ca-app-pub-3940256099942544/5224354917",
-                           "native_advanced":  "ca-app-pub-3940256099942544/2247696110",
-                           "app_open":  "ca-app-pub-3940256099942544/9257395921"
-                       }
+{
+  "toyId": 11,
+  "folder": "11_bamboo_xylophone",
+  "toyCode": "bamboo_xylophone",
+  "titleVi": "Đàn Gỗ & Ống Tre Nước",
+  "titleEn": "Bamboo Xylophone & Shishi-Odoshi",
+  "categoryCode": "ZEN",
+  "assetPack": "nextai_pack_v1",
+  "applicationId": "com.nextai.technology.calmrelax",
+  "physicsMode": "MultiTrack_Acoustic_Stream",
+  "asmrSoundBank": "bamboo_clack.bank",
+  "wavFile": "bamboo_clack.wav",
+  "thumbFile": "thumb.png",
+  "iconFile": "icon.svg",
+  "unlockType": "REWARDED_AD",
+  "avgSessionSec": 205.1
 }

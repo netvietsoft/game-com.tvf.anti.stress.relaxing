@@ -1,0 +1,17 @@
+{
+  "toyId": 23,
+  "folder": "23_watermelon_sword_slice",
+  "toyCode": "watermelon_sword_slice",
+  "titleVi": "Chém Dưa Hấu & Hoa Quả",
+  "titleEn": "Watermelon & Fruit Katana Slice",
+  "categoryCode": "SLICING",
+  "assetPack": "nextai_pack_v1",
+  "applicationId": "com.nextai.technology.calmrelax",
+  "physicsMode": "Ballistic_Arc_Blade_Cut",
+  "asmrSoundBank": "fruit_slash.bank",
+  "wavFile": "fruit_slash.wav",
+  "thumbFile": "thumb.png",
+  "iconFile": "icon.svg",
+  "unlockType": "FREE",
+  "avgSessionSec": 152
+}

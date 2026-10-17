@@ -5,9 +5,9 @@
       <stop offset="100%" stop-color="#651FFF"/>
     </linearGradient>
   </defs>
-  <rect x="6" y="6" width="148" height="148" rx="34" fill="#0F172A" stroke="url(#g_magic_fluid_pond)" stroke-width="5"/>
+  <rect x="6" y="6" width="148" height="148" rx="34" fill="#5D3A1A" stroke="url(#g_magic_fluid_pond)" stroke-width="5"/>
   <circle cx="80" cy="68" r="40" fill="url(#g_magic_fluid_pond)" opacity="0.22"/>
   <circle cx="80" cy="68" r="28" fill="none" stroke="url(#g_magic_fluid_pond)" stroke-width="3" opacity="0.85"/>
   <text x="80" y="80" font-size="36" text-anchor="middle">💧</text>
-  <text x="80" y="132" font-family="sans-serif" font-size="13" font-weight="bold" fill="#F8FAFC" text-anchor="middle">Magic Fluid</text>
+  <text x="80" y="132" font-family="sans-serif" font-size="13" font-weight="bold" fill="#FFF8E7" text-anchor="middle">Magic Fluid</text>
 </svg>

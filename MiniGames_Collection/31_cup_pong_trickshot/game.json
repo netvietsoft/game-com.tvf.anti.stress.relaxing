@@ -1,0 +1,17 @@
+{
+  "toyId": 31,
+  "folder": "31_cup_pong_trickshot",
+  "toyCode": "cup_pong_trickshot",
+  "titleVi": "Ném Bóng Bàn Vào Cốc",
+  "titleEn": "Cup Pong Parabola Trickshot",
+  "categoryCode": "MINI_2P",
+  "assetPack": "nextai_pack_v1",
+  "applicationId": "com.nextai.technology.calmrelax",
+  "physicsMode": "Parabolic_Projectile_Cup_Rim",
+  "asmrSoundBank": "pingpong_bounce.bank",
+  "wavFile": "pingpong_bounce.wav",
+  "thumbFile": "thumb.png",
+  "iconFile": "icon.svg",
+  "unlockType": "FREE",
+  "avgSessionSec": 128.4
+}

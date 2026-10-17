@@ -1,0 +1,17 @@
+{
+  "toyId": 26,
+  "folder": "26_mr_bullet_ricochet",
+  "toyCode": "mr_bullet_ricochet",
+  "titleVi": "Đạn Phản Xạ Siêu Anh Hùng",
+  "titleEn": "Laser Ricochet Target Puzzle",
+  "categoryCode": "MINI_2P",
+  "assetPack": "nextai_pack_v1",
+  "applicationId": "com.nextai.technology.calmrelax",
+  "physicsMode": "Ray_Reflection_Bounce_2D",
+  "asmrSoundBank": "laser_ricochet.bank",
+  "wavFile": "laser_ricochet.wav",
+  "thumbFile": "thumb.png",
+  "iconFile": "icon.svg",
+  "unlockType": "FREE",
+  "avgSessionSec": 138.5
+}

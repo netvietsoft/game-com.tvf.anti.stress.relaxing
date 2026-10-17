@@ -1,0 +1,17 @@
+{
+  "toyId": 27,
+  "folder": "27_block_puzzle_jewel",
+  "toyCode": "block_puzzle_jewel",
+  "titleVi": "Xếp Gạch Khối Màu",
+  "titleEn": "Color Block Jewel Board",
+  "categoryCode": "MINI_2P",
+  "assetPack": "nextai_pack_v1",
+  "applicationId": "com.nextai.technology.calmrelax",
+  "physicsMode": "Grid_Tetromino_Clear_8x8",
+  "asmrSoundBank": "block_snap.bank",
+  "wavFile": "block_snap.wav",
+  "thumbFile": "thumb.png",
+  "iconFile": "icon.svg",
+  "unlockType": "FREE",
+  "avgSessionSec": 192
+}

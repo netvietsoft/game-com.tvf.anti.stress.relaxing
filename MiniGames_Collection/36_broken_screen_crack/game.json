@@ -1,0 +1,17 @@
+{
+  "toyId": 36,
+  "folder": "36_broken_screen_crack",
+  "toyCode": "broken_screen_crack",
+  "titleVi": "Đập Nứt Màn Hình Điện Thoại",
+  "titleEn": "Realistic Screen Crack & Lightning",
+  "categoryCode": "SLICING",
+  "assetPack": "nextai_pack_v1",
+  "applicationId": "com.nextai.technology.calmrelax",
+  "physicsMode": "Radial_Spiderweb_Glass_Crack",
+  "asmrSoundBank": "screen_zap.bank",
+  "wavFile": "screen_zap.wav",
+  "thumbFile": "thumb.png",
+  "iconFile": "icon.svg",
+  "unlockType": "FREE",
+  "avgSessionSec": 119.5
+}

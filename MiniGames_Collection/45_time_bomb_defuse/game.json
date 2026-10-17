@@ -1,0 +1,17 @@
+{
+  "toyId": 45,
+  "folder": "45_time_bomb_defuse",
+  "toyCode": "time_bomb_defuse",
+  "titleVi": "Gỡ Bom Hẹn Giờ & Bàn Phím Cơ",
+  "titleEn": "Wire Cut Time Bomb & Mech Keys",
+  "categoryCode": "FIDGET",
+  "assetPack": "nextai_pack_v1",
+  "applicationId": "com.nextai.technology.calmrelax",
+  "physicsMode": "Logic_Wire_Circuit_Countdown",
+  "asmrSoundBank": "bomb_tick.bank",
+  "wavFile": "bomb_tick.wav",
+  "thumbFile": "thumb.png",
+  "iconFile": "icon.svg",
+  "unlockType": "FREE",
+  "avgSessionSec": 146.5
+}

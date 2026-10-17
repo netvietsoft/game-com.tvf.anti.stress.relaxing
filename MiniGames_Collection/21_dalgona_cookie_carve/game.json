@@ -1,0 +1,17 @@
+{
+  "toyId": 21,
+  "folder": "21_dalgona_cookie_carve",
+  "toyCode": "dalgona_cookie_carve",
+  "titleVi": "Tách Kẹo Đường Dalgona",
+  "titleEn": "Dalgona Candy Honeycomb Carve",
+  "categoryCode": "SLICING",
+  "assetPack": "nextai_pack_v1",
+  "applicationId": "com.nextai.technology.calmrelax",
+  "physicsMode": "Contour_Fracture_Needle",
+  "asmrSoundBank": "dalgona_crack.bank",
+  "wavFile": "dalgona_crack.wav",
+  "thumbFile": "thumb.png",
+  "iconFile": "icon.svg",
+  "unlockType": "FREE",
+  "avgSessionSec": 178
+}

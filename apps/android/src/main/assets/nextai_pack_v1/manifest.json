@@ -1,12 +1,14 @@
 {
   "packName": "nextai_pack_v1",
-  "version": 2,
+  "version": 3,
   "applicationId": "com.nextai.technology.calmrelax",
   "sampleRateHz": 44100,
-  "format": "RIFF_FEV1_BANK_AND_PCM16_WAV",
-  "totalBanks": 20,
-  "totalWavFiles": 20,
-  "totalVectorIcons": 20,
+  "format": "RIFF_FEV1_BANK_AND_PCM16_WAV_WITH_3D_CDN_THUMBS",
+  "totalGames": 45,
+  "totalBanks": 45,
+  "totalWavFiles": 45,
+  "totalVectorIcons": 45,
+  "total3dCdnThumbs": 45,
   "banks": [
     {
       "index": 1,
@@ -14,6 +16,7 @@
       "bankFile": "popit_pop.bank",
       "wavFile": "popit_pop.wav",
       "iconFile": "icons/popit_rainbow_3d.svg",
+      "thumbFile": "thumbs/thumb_01.png",
       "baseFrequencyHz": 520,
       "durationSec": 0.22
     },
@@ -23,6 +26,7 @@
       "bankFile": "soap_slice.bank",
       "wavFile": "soap_slice.wav",
       "iconFile": "icons/soap_cutting_asmr.svg",
+      "thumbFile": "thumbs/thumb_02.png",
       "baseFrequencyHz": 340,
       "durationSec": 0.28
     },
@@ -32,6 +36,7 @@
       "bankFile": "slime_stretch.bank",
       "wavFile": "slime_stretch.wav",
       "iconFile": "icons/super_slime_galaxy.svg",
+      "thumbFile": "thumbs/thumb_03.png",
       "baseFrequencyHz": 240,
       "durationSec": 0.42
     },
@@ -41,6 +46,7 @@
       "bankFile": "kalimba_chime.bank",
       "wavFile": "kalimba_chime.wav",
       "iconFile": "icons/kalimba_zen_bowl.svg",
+      "thumbFile": "thumbs/thumb_04.png",
       "baseFrequencyHz": 432,
       "durationSec": 0.85
     },
@@ -50,6 +56,7 @@
       "bankFile": "bubble_wrap_pop.bank",
       "wavFile": "bubble_wrap_pop.wav",
       "iconFile": "icons/bubble_wrap_pop.svg",
+      "thumbFile": "thumbs/thumb_05.png",
       "baseFrequencyHz": 680,
       "durationSec": 0.16
     },
@@ -59,6 +66,7 @@
       "bankFile": "sand_crunch.bank",
       "wavFile": "sand_crunch.wav",
       "iconFile": "icons/kinetic_sand_slice.svg",
+      "thumbFile": "thumbs/thumb_06.png",
       "baseFrequencyHz": 290,
       "durationSec": 0.35
     },
@@ -68,6 +76,7 @@
       "bankFile": "mech_switch_click.bank",
       "wavFile": "mech_switch_click.wav",
       "iconFile": "icons/zen_mech_switch.svg",
+      "thumbFile": "thumbs/thumb_07.png",
       "baseFrequencyHz": 780,
       "durationSec": 0.14
     },
@@ -77,6 +86,7 @@
       "bankFile": "hydraulic_crush.bank",
       "wavFile": "hydraulic_crush.wav",
       "iconFile": "icons/hydraulic_press_3d.svg",
+      "thumbFile": "thumbs/thumb_08.png",
       "baseFrequencyHz": 145,
       "durationSec": 0.48
     },
@@ -86,6 +96,7 @@
       "bankFile": "spinner_whir.bank",
       "wavFile": "spinner_whir.wav",
       "iconFile": "icons/fidget_spinner_neon.svg",
+      "thumbFile": "thumbs/thumb_09.png",
       "baseFrequencyHz": 310,
       "durationSec": 0.45
     },
@@ -95,6 +106,7 @@
       "bankFile": "water_ripple.bank",
       "wavFile": "water_ripple.wav",
       "iconFile": "icons/magic_fluid_pond.svg",
+      "thumbFile": "thumbs/thumb_10.png",
       "baseFrequencyHz": 396,
       "durationSec": 0.55
     },
@@ -104,6 +116,7 @@
       "bankFile": "bamboo_clack.bank",
       "wavFile": "bamboo_clack.wav",
       "iconFile": "icons/bamboo_xylophone.svg",
+      "thumbFile": "thumbs/thumb_11.png",
       "baseFrequencyHz": 528,
       "durationSec": 0.65
     },
@@ -113,6 +126,7 @@
       "bankFile": "croc_snap.bank",
       "wavFile": "croc_snap.wav",
       "iconFile": "icons/crocodile_dentist.svg",
+      "thumbFile": "thumbs/thumb_12.png",
       "baseFrequencyHz": 260,
       "durationSec": 0.26
     },
@@ -122,6 +136,7 @@
       "bankFile": "dimple_pop.bank",
       "wavFile": "dimple_pop.wav",
       "iconFile": "icons/simple_dimple_keychain.svg",
+      "thumbFile": "thumbs/thumb_13.png",
       "baseFrequencyHz": 480,
       "durationSec": 0.24
     },
@@ -131,6 +146,7 @@
       "bankFile": "shredder_grind.bank",
       "wavFile": "shredder_grind.wav",
       "iconFile": "icons/shredder_machine_asmr.svg",
+      "thumbFile": "thumbs/thumb_14.png",
       "baseFrequencyHz": 165,
       "durationSec": 0.46
     },
@@ -140,6 +156,7 @@
       "bankFile": "wood_tap.bank",
       "wavFile": "wood_tap.wav",
       "iconFile": "icons/tic_tac_toe_wooden.svg",
+      "thumbFile": "thumbs/thumb_15.png",
       "baseFrequencyHz": 410,
       "durationSec": 0.2
     },
@@ -149,6 +166,7 @@
       "bankFile": "puck_hit.bank",
       "wavFile": "puck_hit.wav",
       "iconFile": "icons/air_hockey_glow.svg",
+      "thumbFile": "thumbs/thumb_16.png",
       "baseFrequencyHz": 620,
       "durationSec": 0.18
     },
@@ -158,6 +176,7 @@
       "bankFile": "rain_thunder_loop.bank",
       "wavFile": "rain_thunder_loop.wav",
       "iconFile": "icons/rain_thunder_soundboard.svg",
+      "thumbFile": "thumbs/thumb_17.png",
       "baseFrequencyHz": 196,
       "durationSec": 0.75
     },
@@ -167,6 +186,7 @@
       "bankFile": "bean_pop.bank",
       "wavFile": "bean_pop.wav",
       "iconFile": "icons/bean_squeeze_toy.svg",
+      "thumbFile": "thumbs/thumb_18.png",
       "baseFrequencyHz": 590,
       "durationSec": 0.2
     },
@@ -176,6 +196,7 @@
       "bankFile": "glass_shatter.bank",
       "wavFile": "glass_shatter.wav",
       "iconFile": "icons/glass_bulb_smash.svg",
+      "thumbFile": "thumbs/thumb_19.png",
       "baseFrequencyHz": 880,
       "durationSec": 0.36
     },
@@ -185,8 +206,259 @@
       "bankFile": "claw_servo.bank",
       "wavFile": "claw_servo.wav",
       "iconFile": "icons/claw_machine_plush.svg",
+      "thumbFile": "thumbs/thumb_20.png",
       "baseFrequencyHz": 440,
       "durationSec": 0.4
+    },
+    {
+      "index": 21,
+      "toyCode": "dalgona_cookie_carve",
+      "bankFile": "dalgona_crack.bank",
+      "wavFile": "dalgona_crack.wav",
+      "iconFile": "icons/dalgona_cookie_carve.svg",
+      "thumbFile": "thumbs/thumb_21.png",
+      "baseFrequencyHz": 720,
+      "durationSec": 0.22
+    },
+    {
+      "index": 22,
+      "toyCode": "wood_bark_peeler",
+      "bankFile": "wood_scrape.bank",
+      "wavFile": "wood_scrape.wav",
+      "iconFile": "icons/wood_bark_peeler.svg",
+      "thumbFile": "thumbs/thumb_22.png",
+      "baseFrequencyHz": 310,
+      "durationSec": 0.34
+    },
+    {
+      "index": 23,
+      "toyCode": "watermelon_sword_slice",
+      "bankFile": "fruit_slash.bank",
+      "wavFile": "fruit_slash.wav",
+      "iconFile": "icons/watermelon_sword_slice.svg",
+      "thumbFile": "thumbs/thumb_23.png",
+      "baseFrequencyHz": 540,
+      "durationSec": 0.25
+    },
+    {
+      "index": 24,
+      "toyCode": "knife_hit_wood_target",
+      "bankFile": "knife_thud.bank",
+      "wavFile": "knife_thud.wav",
+      "iconFile": "icons/knife_hit_wood_target.svg",
+      "thumbFile": "thumbs/thumb_24.png",
+      "baseFrequencyHz": 280,
+      "durationSec": 0.2
+    },
+    {
+      "index": 25,
+      "toyCode": "mini_piano_keyboard",
+      "bankFile": "piano_chord.bank",
+      "wavFile": "piano_chord.wav",
+      "iconFile": "icons/mini_piano_keyboard.svg",
+      "thumbFile": "thumbs/thumb_25.png",
+      "baseFrequencyHz": 523,
+      "durationSec": 0.7
+    },
+    {
+      "index": 26,
+      "toyCode": "mr_bullet_ricochet",
+      "bankFile": "laser_ricochet.bank",
+      "wavFile": "laser_ricochet.wav",
+      "iconFile": "icons/mr_bullet_ricochet.svg",
+      "thumbFile": "thumbs/thumb_26.png",
+      "baseFrequencyHz": 660,
+      "durationSec": 0.26
+    },
+    {
+      "index": 27,
+      "toyCode": "block_puzzle_jewel",
+      "bankFile": "block_snap.bank",
+      "wavFile": "block_snap.wav",
+      "iconFile": "icons/block_puzzle_jewel.svg",
+      "thumbFile": "thumbs/thumb_27.png",
+      "baseFrequencyHz": 490,
+      "durationSec": 0.2
+    },
+    {
+      "index": 28,
+      "toyCode": "draw_save_stickman",
+      "bankFile": "pencil_sketch.bank",
+      "wavFile": "pencil_sketch.wav",
+      "iconFile": "icons/draw_save_stickman.svg",
+      "thumbFile": "thumbs/thumb_28.png",
+      "baseFrequencyHz": 380,
+      "durationSec": 0.3
+    },
+    {
+      "index": 29,
+      "toyCode": "ice_cream_swirl_diy",
+      "bankFile": "cream_swirl.bank",
+      "wavFile": "cream_swirl.wav",
+      "iconFile": "icons/ice_cream_swirl_diy.svg",
+      "thumbFile": "thumbs/thumb_29.png",
+      "baseFrequencyHz": 270,
+      "durationSec": 0.4
+    },
+    {
+      "index": 30,
+      "toyCode": "one_line_glow_puzzle",
+      "bankFile": "glow_node.bank",
+      "wavFile": "glow_node.wav",
+      "iconFile": "icons/one_line_glow_puzzle.svg",
+      "thumbFile": "thumbs/thumb_30.png",
+      "baseFrequencyHz": 587,
+      "durationSec": 0.45
+    },
+    {
+      "index": 31,
+      "toyCode": "cup_pong_trickshot",
+      "bankFile": "pingpong_bounce.bank",
+      "wavFile": "pingpong_bounce.wav",
+      "iconFile": "icons/cup_pong_trickshot.svg",
+      "thumbFile": "thumbs/thumb_31.png",
+      "baseFrequencyHz": 640,
+      "durationSec": 0.18
+    },
+    {
+      "index": 32,
+      "toyCode": "merge_2048_cubes",
+      "bankFile": "cube_merge.bank",
+      "wavFile": "cube_merge.wav",
+      "iconFile": "icons/merge_2048_cubes.svg",
+      "thumbFile": "thumbs/thumb_32.png",
+      "baseFrequencyHz": 554,
+      "durationSec": 0.24
+    },
+    {
+      "index": 33,
+      "toyCode": "newtons_cradle_balls",
+      "bankFile": "steel_clack.bank",
+      "wavFile": "steel_clack.wav",
+      "iconFile": "icons/newtons_cradle_balls.svg",
+      "thumbFile": "thumbs/thumb_33.png",
+      "baseFrequencyHz": 820,
+      "durationSec": 0.22
+    },
+    {
+      "index": 34,
+      "toyCode": "carrot_veggie_chop",
+      "bankFile": "veggie_chop.bank",
+      "wavFile": "veggie_chop.wav",
+      "iconFile": "icons/carrot_veggie_chop.svg",
+      "thumbFile": "thumbs/thumb_34.png",
+      "baseFrequencyHz": 420,
+      "durationSec": 0.19
+    },
+    {
+      "index": 35,
+      "toyCode": "draw_one_part_puzzle",
+      "bankFile": "magic_chime.bank",
+      "wavFile": "magic_chime.wav",
+      "iconFile": "icons/draw_one_part_puzzle.svg",
+      "thumbFile": "thumbs/thumb_35.png",
+      "baseFrequencyHz": 659,
+      "durationSec": 0.5
+    },
+    {
+      "index": 36,
+      "toyCode": "broken_screen_crack",
+      "bankFile": "screen_zap.bank",
+      "wavFile": "screen_zap.wav",
+      "iconFile": "icons/broken_screen_crack.svg",
+      "thumbFile": "thumbs/thumb_36.png",
+      "baseFrequencyHz": 920,
+      "durationSec": 0.32
+    },
+    {
+      "index": 37,
+      "toyCode": "bowling_3d_strike",
+      "bankFile": "bowling_strike.bank",
+      "wavFile": "bowling_strike.wav",
+      "iconFile": "icons/bowling_3d_strike.svg",
+      "thumbFile": "thumbs/thumb_37.png",
+      "baseFrequencyHz": 210,
+      "durationSec": 0.44
+    },
+    {
+      "index": 38,
+      "toyCode": "sequin_heart_flip",
+      "bankFile": "sequin_shimmer.bank",
+      "wavFile": "sequin_shimmer.wav",
+      "iconFile": "icons/sequin_heart_flip.svg",
+      "thumbFile": "thumbs/thumb_38.png",
+      "baseFrequencyHz": 760,
+      "durationSec": 0.28
+    },
+    {
+      "index": 39,
+      "toyCode": "money_gun_shooter",
+      "bankFile": "cash_flutter.bank",
+      "wavFile": "cash_flutter.wav",
+      "iconFile": "icons/money_gun_shooter.svg",
+      "thumbFile": "thumbs/thumb_39.png",
+      "baseFrequencyHz": 610,
+      "durationSec": 0.16
+    },
+    {
+      "index": 40,
+      "toyCode": "water_sort_tubes",
+      "bankFile": "water_pour.bank",
+      "wavFile": "water_pour.wav",
+      "iconFile": "icons/water_sort_tubes.svg",
+      "thumbFile": "thumbs/thumb_40.png",
+      "baseFrequencyHz": 360,
+      "durationSec": 0.48
+    },
+    {
+      "index": 41,
+      "toyCode": "chalkboard_neon_draw",
+      "bankFile": "chalk_stroke.bank",
+      "wavFile": "chalk_stroke.wav",
+      "iconFile": "icons/chalkboard_neon_draw.svg",
+      "thumbFile": "thumbs/thumb_41.png",
+      "baseFrequencyHz": 470,
+      "durationSec": 0.3
+    },
+    {
+      "index": 42,
+      "toyCode": "billiards_8ball_pool",
+      "bankFile": "billiard_clack.bank",
+      "wavFile": "billiard_clack.wav",
+      "iconFile": "icons/billiards_8ball_pool.svg",
+      "thumbFile": "thumbs/thumb_42.png",
+      "baseFrequencyHz": 740,
+      "durationSec": 0.18
+    },
+    {
+      "index": 43,
+      "toyCode": "pottery_clay_wheel",
+      "bankFile": "clay_spin.bank",
+      "wavFile": "clay_spin.wav",
+      "iconFile": "icons/pottery_clay_wheel.svg",
+      "thumbFile": "thumbs/thumb_43.png",
+      "baseFrequencyHz": 250,
+      "durationSec": 0.46
+    },
+    {
+      "index": 44,
+      "toyCode": "dunk_basketball_shot",
+      "bankFile": "net_swish.bank",
+      "wavFile": "net_swish.wav",
+      "iconFile": "icons/dunk_basketball_shot.svg",
+      "thumbFile": "thumbs/thumb_44.png",
+      "baseFrequencyHz": 330,
+      "durationSec": 0.26
+    },
+    {
+      "index": 45,
+      "toyCode": "time_bomb_defuse",
+      "bankFile": "bomb_tick.bank",
+      "wavFile": "bomb_tick.wav",
+      "iconFile": "icons/time_bomb_defuse.svg",
+      "thumbFile": "thumbs/thumb_45.png",
+      "baseFrequencyHz": 840,
+      "durationSec": 0.22
     }
   ]
 }

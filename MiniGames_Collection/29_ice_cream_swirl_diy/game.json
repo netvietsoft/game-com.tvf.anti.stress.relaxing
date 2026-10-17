@@ -1,0 +1,17 @@
+{
+  "toyId": 29,
+  "folder": "29_ice_cream_swirl_diy",
+  "toyCode": "ice_cream_swirl_diy",
+  "titleVi": "Làm Kem Xoắn Cầu Vồng",
+  "titleEn": "DIY Soft Serve Ice Cream Swirl",
+  "categoryCode": "SLIME",
+  "assetPack": "nextai_pack_v1",
+  "applicationId": "com.nextai.technology.calmrelax",
+  "physicsMode": "Helical_Ribbon_Extrusion",
+  "asmrSoundBank": "cream_swirl.bank",
+  "wavFile": "cream_swirl.wav",
+  "thumbFile": "thumb.png",
+  "iconFile": "icon.svg",
+  "unlockType": "FREE",
+  "avgSessionSec": 162.5
+}

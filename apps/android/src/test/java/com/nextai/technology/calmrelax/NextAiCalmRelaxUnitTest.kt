@@ -10,10 +10,12 @@ import org.junit.Test
 class NextAiCalmRelaxUnitTest {
 
     @Test
-    fun testCatalogHasAll20ToysAnd5Categories() {
+    fun testCatalogHasAll45ToysAnd5Categories() {
         assertEquals(6, NextAiToyCatalog.categories.size) // ALL + 5 sensory categories
-        assertEquals(20, NextAiToyCatalog.toys.size)
+        assertEquals(45, NextAiToyCatalog.toys.size)
         assertTrue(NextAiToyCatalog.toys.all { it.assetPackName == "nextai_pack_v1" })
+        assertTrue(NextAiToyCatalog.toys.all { it.thumbAsset.startsWith("nextai_pack_v1/thumbs/thumb_") })
+        assertTrue(NextAiToyCatalog.toys.all { it.wavAsset.endsWith(".wav") })
     }
 
     @Test
@@ -60,7 +62,6 @@ class NextAiCalmRelaxUnitTest {
 
     @Test
     fun testMinimaxTicTacToeBlocksAndWins() {
-        // AI (2) has two in a row at 0 and 1 -> should pick 2 to win immediately
         val boardWin = intArrayOf(
             2, 2, 0,
             1, 1, 0,
@@ -68,7 +69,6 @@ class NextAiCalmRelaxUnitTest {
         )
         assertEquals(2, NextAiMiniGameAlgorithms.computeBestMinimaxMove(boardWin, 2))
 
-        // Human (1) has two in a row at 0 and 1 -> AI (2) must block at 2
         val boardBlock = intArrayOf(
             1, 1, 0,
             0, 2, 0,
@@ -78,9 +78,13 @@ class NextAiCalmRelaxUnitTest {
     }
 
     @Test
-    fun testCrocodileDentistSnapProbability() {
+    fun testCrocodileDentistAnd2048AndDalgonaAlgorithms() {
         assertEquals(1.0 / 12.0, NextAiMiniGameAlgorithms.crocodileSnapProbability(12, 0), 1e-6)
         assertEquals(1.0 / 6.0, NextAiMiniGameAlgorithms.crocodileSnapProbability(12, 6), 1e-6)
         assertEquals(1.0, NextAiMiniGameAlgorithms.crocodileSnapProbability(12, 11), 1e-6)
+
+        assertArrayEquals(intArrayOf(4, 8, 0, 0), NextAiMiniGameAlgorithms.merge2048Row(intArrayOf(2, 2, 4, 4)))
+        assertEquals(50, NextAiMiniGameAlgorithms.dalgonaCarveCompletionPercent(8, 16))
+        assertEquals(100, NextAiMiniGameAlgorithms.dalgonaCarveCompletionPercent(16, 16))
     }
 }

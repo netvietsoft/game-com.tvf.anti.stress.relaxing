@@ -1,27 +1,17 @@
-﻿{
-    "schema_version":  "2.1.2",
-    "package_name":  "com.nextai.technology.calmrelax",
-    "asset_pack":  "nextai_pack_v1",
-    "brand":  "NextAI Technology (nextai.technology | nextai.solution | nextai.global)",
-    "index":  19,
-    "folder":  "19_glass_bulb_smash",
-    "id":  "glass_bulb_smash",
-    "title_vi":  "Đập Bóng Đèn Thủy Tinh",
-    "title_en":  "Neon \u0026 Edison Glass Bulb Smasher",
-    "category":  "SLICING",
-    "icon":  "💡",
-    "accent_color":  "#FFCC00",
-    "physics_mode":  "Filament Glow + Radial Crystalline Shard Explosion",
-    "asmr_profile":  "High-Frequency Crystalline Glass Shatter \u0026 Electric Pop",
-    "haptic_ms":  32,
-    "avg_session_sec":  185,
-    "unlock_type":  "VIP",
-    "controls_hint":  "Chạm vào bóng đèn thủy tinh đang phát sáng để ném bi thép đập vỡ tan thành hàng chục mảnh thủy tinh lấp lánh.",
-    "admob_test_ids":  {
-                           "banner":  "ca-app-pub-3940256099942544/6300978111",
-                           "interstitial":  "ca-app-pub-3940256099942544/1033173712",
-                           "rewarded":  "ca-app-pub-3940256099942544/5224354917",
-                           "native_advanced":  "ca-app-pub-3940256099942544/2247696110",
-                           "app_open":  "ca-app-pub-3940256099942544/9257395921"
-                       }
+{
+  "toyId": 19,
+  "folder": "19_glass_bulb_smash",
+  "toyCode": "glass_bulb_smash",
+  "titleVi": "Đập Bóng Đèn Thủy Tinh",
+  "titleEn": "Glass Bulb Smash ASMR",
+  "categoryCode": "SLICING",
+  "assetPack": "nextai_pack_v1",
+  "applicationId": "com.nextai.technology.calmrelax",
+  "physicsMode": "PreFractured_Voronoi_Cells",
+  "asmrSoundBank": "glass_shatter.bank",
+  "wavFile": "glass_shatter.wav",
+  "thumbFile": "thumb.png",
+  "iconFile": "icon.svg",
+  "unlockType": "REWARDED_AD",
+  "avgSessionSec": 122.7
 }

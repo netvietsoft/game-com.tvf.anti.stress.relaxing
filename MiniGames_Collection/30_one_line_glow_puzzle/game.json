@@ -1,0 +1,17 @@
+{
+  "toyId": 30,
+  "folder": "30_one_line_glow_puzzle",
+  "toyCode": "one_line_glow_puzzle",
+  "titleVi": "Nối Ô Một Nét Phát Sáng",
+  "titleEn": "Eulerian One-Stroke Glow Graph",
+  "categoryCode": "ZEN",
+  "assetPack": "nextai_pack_v1",
+  "applicationId": "com.nextai.technology.calmrelax",
+  "physicsMode": "Graph_Edge_Traversal_Check",
+  "asmrSoundBank": "glow_node.bank",
+  "wavFile": "glow_node.wav",
+  "thumbFile": "thumb.png",
+  "iconFile": "icon.svg",
+  "unlockType": "FREE",
+  "avgSessionSec": 149
+}

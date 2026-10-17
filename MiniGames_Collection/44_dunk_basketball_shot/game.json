@@ -1,0 +1,17 @@
+{
+  "toyId": 44,
+  "folder": "44_dunk_basketball_shot",
+  "toyCode": "dunk_basketball_shot",
+  "titleVi": "Ném Bóng Rổ Lửa Dunk",
+  "titleEn": "Flaming Basketball Swish Hoop",
+  "categoryCode": "MINI_2P",
+  "assetPack": "nextai_pack_v1",
+  "applicationId": "com.nextai.technology.calmrelax",
+  "physicsMode": "Slingshot_Rim_Backboard_Physics",
+  "asmrSoundBank": "net_swish.bank",
+  "wavFile": "net_swish.wav",
+  "thumbFile": "thumb.png",
+  "iconFile": "icon.svg",
+  "unlockType": "FREE",
+  "avgSessionSec": 154
+}

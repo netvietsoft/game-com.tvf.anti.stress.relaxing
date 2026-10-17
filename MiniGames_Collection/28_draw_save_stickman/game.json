@@ -1,0 +1,17 @@
+{
+  "toyId": 28,
+  "folder": "28_draw_save_stickman",
+  "toyCode": "draw_save_stickman",
+  "titleVi": "Vẽ Đường Cứu Người",
+  "titleEn": "Draw Line Shield Stickman",
+  "categoryCode": "MINI_2P",
+  "assetPack": "nextai_pack_v1",
+  "applicationId": "com.nextai.technology.calmrelax",
+  "physicsMode": "Ink_Barrier_Particle_Shield",
+  "asmrSoundBank": "pencil_sketch.bank",
+  "wavFile": "pencil_sketch.wav",
+  "thumbFile": "thumb.png",
+  "iconFile": "icon.svg",
+  "unlockType": "FREE",
+  "avgSessionSec": 134
+}

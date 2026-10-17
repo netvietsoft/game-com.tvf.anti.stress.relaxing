@@ -1,27 +1,17 @@
-﻿{
-    "schema_version":  "2.1.2",
-    "package_name":  "com.nextai.technology.calmrelax",
-    "asset_pack":  "nextai_pack_v1",
-    "brand":  "NextAI Technology (nextai.technology | nextai.solution | nextai.global)",
-    "index":  7,
-    "folder":  "07_zen_mech_switch",
-    "id":  "zen_mech_switch",
-    "title_vi":  "Công Tắc Cơ Học Thư Giãn",
-    "title_en":  "Tactile Mechanical Switches \u0026 Dial",
-    "category":  "FIDGET",
-    "icon":  "🎛️",
-    "accent_color":  "#1DD1A1",
-    "physics_mode":  "Keycap Spring Travel + Toggle Lever + 24-Detent Rotary",
-    "asmr_profile":  "Crisp Cherry-Style Click, Heavy Toggle Clunk \u0026 Dial Tick",
-    "haptic_ms":  25,
-    "avg_session_sec":  175,
-    "unlock_type":  "FREE",
-    "controls_hint":  "Bấm 4 phím cơ RGB, gạt 3 công tắc kim loại hoặc xoay núm vặn 24 khấc xúc giác.",
-    "admob_test_ids":  {
-                           "banner":  "ca-app-pub-3940256099942544/6300978111",
-                           "interstitial":  "ca-app-pub-3940256099942544/1033173712",
-                           "rewarded":  "ca-app-pub-3940256099942544/5224354917",
-                           "native_advanced":  "ca-app-pub-3940256099942544/2247696110",
-                           "app_open":  "ca-app-pub-3940256099942544/9257395921"
-                       }
+{
+  "toyId": 7,
+  "folder": "07_zen_mech_switch",
+  "toyCode": "zen_mech_switch",
+  "titleVi": "Công Tắc Cơ Học Thư Giãn",
+  "titleEn": "Mechanical Zen Switch",
+  "categoryCode": "FIDGET",
+  "assetPack": "nextai_pack_v1",
+  "applicationId": "com.nextai.technology.calmrelax",
+  "physicsMode": "HingeJoint_Rigidbody",
+  "asmrSoundBank": "mech_switch_click.bank",
+  "wavFile": "mech_switch_click.wav",
+  "thumbFile": "thumb.png",
+  "iconFile": "icon.svg",
+  "unlockType": "FREE",
+  "avgSessionSec": 92
 }

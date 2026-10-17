@@ -1,27 +1,17 @@
-﻿{
-    "schema_version":  "2.1.2",
-    "package_name":  "com.nextai.technology.calmrelax",
-    "asset_pack":  "nextai_pack_v1",
-    "brand":  "NextAI Technology (nextai.technology | nextai.solution | nextai.global)",
-    "index":  9,
-    "folder":  "09_fidget_spinner_neon",
-    "id":  "fidget_spinner_neon",
-    "title_vi":  "Con Quay Fidget Neon",
-    "title_en":  "Cyber Neon Fidget Spinner Pro",
-    "category":  "FIDGET",
-    "icon":  "🌀",
-    "accent_color":  "#9B59B6",
-    "physics_mode":  "Angular Momentum Bearing Physics + Strobe Trails",
-    "asmr_profile":  "RPM-Modulated Metallic Bearing Whirr \u0026 Gyro Hum",
-    "haptic_ms":  16,
-    "avg_session_sec":  190,
-    "unlock_type":  "FREE",
-    "controls_hint":  "Vuốt mạnh quanh cánh quạt hoặc nhấn liên tiếp để tăng tốc độ quay lên trên 3.000 RPM.",
-    "admob_test_ids":  {
-                           "banner":  "ca-app-pub-3940256099942544/6300978111",
-                           "interstitial":  "ca-app-pub-3940256099942544/1033173712",
-                           "rewarded":  "ca-app-pub-3940256099942544/5224354917",
-                           "native_advanced":  "ca-app-pub-3940256099942544/2247696110",
-                           "app_open":  "ca-app-pub-3940256099942544/9257395921"
-                       }
+{
+  "toyId": 9,
+  "folder": "09_fidget_spinner_neon",
+  "toyCode": "fidget_spinner_neon",
+  "titleVi": "Con Quay Fidget Neon",
+  "titleEn": "Neon Glow Fidget Spinner",
+  "categoryCode": "FIDGET",
+  "assetPack": "nextai_pack_v1",
+  "applicationId": "com.nextai.technology.calmrelax",
+  "physicsMode": "Angular_Velocity_Torque",
+  "asmrSoundBank": "spinner_whir.bank",
+  "wavFile": "spinner_whir.wav",
+  "thumbFile": "thumb.png",
+  "iconFile": "icon.svg",
+  "unlockType": "FREE",
+  "avgSessionSec": 104.7
 }

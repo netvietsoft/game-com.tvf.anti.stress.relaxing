@@ -1,0 +1,17 @@
+{
+  "toyId": 41,
+  "folder": "41_chalkboard_neon_draw",
+  "toyCode": "chalkboard_neon_draw",
+  "titleVi": "Vẽ Phấn Phát Sáng Bảng Đen",
+  "titleEn": "ASMR Dusty Chalkboard & Sponge",
+  "categoryCode": "ZEN",
+  "assetPack": "nextai_pack_v1",
+  "applicationId": "com.nextai.technology.calmrelax",
+  "physicsMode": "Granular_Chalk_Stroke_Eraser",
+  "asmrSoundBank": "chalk_stroke.bank",
+  "wavFile": "chalk_stroke.wav",
+  "thumbFile": "thumb.png",
+  "iconFile": "icon.svg",
+  "unlockType": "FREE",
+  "avgSessionSec": 172
+}

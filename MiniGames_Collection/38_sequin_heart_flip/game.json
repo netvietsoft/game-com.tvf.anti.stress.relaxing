@@ -1,0 +1,17 @@
+{
+  "toyId": 38,
+  "folder": "38_sequin_heart_flip",
+  "toyCode": "sequin_heart_flip",
+  "titleVi": "Vuốt Kim Sa Trái Tim Cầu Vồng",
+  "titleEn": "Reversible Sequin Heart Pillow",
+  "categoryCode": "FIDGET",
+  "assetPack": "nextai_pack_v1",
+  "applicationId": "com.nextai.technology.calmrelax",
+  "physicsMode": "Directional_Scale_Matrix_Flip",
+  "asmrSoundBank": "sequin_shimmer.bank",
+  "wavFile": "sequin_shimmer.wav",
+  "thumbFile": "thumb.png",
+  "iconFile": "icon.svg",
+  "unlockType": "FREE",
+  "avgSessionSec": 168
+}

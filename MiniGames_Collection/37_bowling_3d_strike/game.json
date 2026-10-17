@@ -1,0 +1,17 @@
+{
+  "toyId": 37,
+  "folder": "37_bowling_3d_strike",
+  "toyCode": "bowling_3d_strike",
+  "titleVi": "Ném Bóng Bowling 3D",
+  "titleEn": "10-Pin Bowling Alley Strike",
+  "categoryCode": "MINI_2P",
+  "assetPack": "nextai_pack_v1",
+  "applicationId": "com.nextai.technology.calmrelax",
+  "physicsMode": "RigidPin_Cascade_Knockdown",
+  "asmrSoundBank": "bowling_strike.bank",
+  "wavFile": "bowling_strike.wav",
+  "thumbFile": "thumb.png",
+  "iconFile": "icon.svg",
+  "unlockType": "FREE",
+  "avgSessionSec": 158
+}

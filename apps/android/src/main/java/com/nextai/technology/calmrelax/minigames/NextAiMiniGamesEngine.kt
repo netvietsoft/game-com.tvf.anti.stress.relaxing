@@ -1,6 +1,8 @@
 package com.nextai.technology.calmrelax.minigames
 
+import android.graphics.BitmapFactory
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -14,13 +16,16 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -30,13 +35,12 @@ import com.nextai.technology.calmrelax.ui.theme.*
 import kotlinx.coroutines.delay
 import kotlin.math.PI
 import kotlin.math.cos
-import kotlin.math.hypot
 import kotlin.math.sin
 import kotlin.random.Random
 
 /**
- * Pure algorithmic helper for Minimax Tic-Tac-Toe AI & Crocodile Dentist probabilities
- * (also verified by JUnit tests).
+ * Pure algorithmic helper for Minimax Tic-Tac-Toe AI, Crocodile Dentist probabilities,
+ * 2048 Cube Merge row compression, and Dalgona Candy carving progress (verified by JUnit tests).
  */
 object NextAiMiniGameAlgorithms {
     private val winLines = arrayOf(
@@ -50,7 +54,7 @@ object NextAiMiniGameAlgorithms {
             val a = board[line[0]]
             if (a != 0 && a == board[line[1]] && a == board[line[2]]) return a
         }
-        return if (board.none { it == 0 }) 3 else 0 // 3 = Draw
+        return if (board.none { it == 0 }) 3 else 0
     }
 
     fun computeBestMinimaxMove(board: IntArray, aiPlayer: Int = 2): Int {
@@ -104,6 +108,42 @@ object NextAiMiniGameAlgorithms {
         val remaining = (totalTeeth - pressedSafeTeeth).coerceAtLeast(1)
         return 1.0 / remaining.toDouble()
     }
+
+    fun merge2048Row(row: IntArray): IntArray {
+        val nonZero = row.filter { it != 0 }.toMutableList()
+        val merged = mutableListOf<Int>()
+        var i = 0
+        while (i < nonZero.size) {
+            if (i + 1 < nonZero.size && nonZero[i] == nonZero[i + 1]) {
+                merged.add(nonZero[i] * 2)
+                i += 2
+            } else {
+                merged.add(nonZero[i])
+                i += 1
+            }
+        }
+        while (merged.size < row.size) merged.add(0)
+        return merged.toIntArray()
+    }
+
+    fun dalgonaCarveCompletionPercent(carvedNodes: Int, totalContourNodes: Int): Int {
+        if (totalContourNodes <= 0) return 100
+        return ((carvedNodes.coerceIn(0, totalContourNodes) * 100.0) / totalContourNodes).toInt()
+    }
+}
+
+@Composable
+fun rememberAssetImageBitmap(assetPath: String): ImageBitmap? {
+    val context = LocalContext.current
+    return remember(assetPath) {
+        try {
+            context.assets.open(assetPath).use { stream ->
+                BitmapFactory.decodeStream(stream)?.asImageBitmap()
+            }
+        } catch (_: Exception) {
+            null
+        }
+    }
 }
 
 @Composable
@@ -114,32 +154,108 @@ fun NextAiInteractiveToyStage(
     hapticEnabled: Boolean,
     onInteractionPoints: (Int) -> Unit
 ) {
+    val thumbBitmap = rememberAssetImageBitmap(toy.thumbAsset)
+    val woodWoodBg = Brush.verticalGradient(
+        colors = listOf(Color(0xFF7B4A22), Color(0xFF5A3314), Color(0xFF42240C))
+    )
+
     Column(
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(20.dp))
-            .background(NextAiBgSurfaceCard)
-            .border(1.dp, Color.White.copy(alpha = 0.08f), RoundedCornerShape(20.dp))
-            .padding(16.dp),
+            .background(woodWoodBg)
+            .border(3.dp, Color(0xFFC88A4B), RoundedCornerShape(20.dp))
+            .padding(14.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
+        // Wooden Stage Top Bar with 3D Toy Thumbnail Preview & Audio Bank Status
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(14.dp))
+                .background(Color(0xFF3A1F0B).copy(alpha = 0.85f))
+                .border(1.dp, Color(0xFFD99B52).copy(alpha = 0.5f), RoundedCornerShape(14.dp))
+                .padding(10.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            if (thumbBitmap != null) {
+                Image(
+                    bitmap = thumbBitmap,
+                    contentDescription = toy.titleVi,
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier
+                        .size(56.dp)
+                        .clip(RoundedCornerShape(12.dp))
+                        .border(2.dp, Color(0xFFFFD54F), RoundedCornerShape(12.dp))
+                )
+            }
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = "Game #${toy.toyId} • ${toy.titleVi}",
+                    color = Color(0xFFFFF8E7),
+                    fontWeight = FontWeight.ExtraBold,
+                    fontSize = 15.sp
+                )
+                Text(
+                    text = "${toy.titleEn} • ${toy.physicsMode}",
+                    color = Color(0xFFE6C29F),
+                    fontSize = 11.sp
+                )
+                Text(
+                    text = "🔊 Bank: ${toy.asmrSoundBank} (44.1kHz PCM)",
+                    color = Color(0xFFFFD54F),
+                    fontSize = 11.sp,
+                    fontWeight = FontWeight.SemiBold
+                )
+            }
+        }
+
+        Spacer(modifier = Modifier.height(12.dp))
+
         when (toy.toyCode) {
-            "popit_rainbow_3d", "bubble_wrap_pop", "simple_dimple_keychain", "bean_squeeze_toy" ->
+            // 1. Tactile Fidget & Pop-It family (9 toys)
+            "popit_rainbow_3d", "bubble_wrap_pop", "simple_dimple_keychain", "bean_squeeze_toy", "sequin_heart_flip" ->
                 PopItAndFidgetStage(toy, audioEngine, soundEnabled, hapticEnabled, onInteractionPoints)
-            "soap_cutting_asmr", "kinetic_sand_slice", "hydraulic_press_3d", "shredder_machine_asmr", "glass_bulb_smash" ->
-                SlicingAndCrushingStage(toy, audioEngine, soundEnabled, hapticEnabled, onInteractionPoints)
-            "super_slime_galaxy", "magic_fluid_pond" ->
-                SlimeAndFluidStage(toy, audioEngine, soundEnabled, hapticEnabled, onInteractionPoints)
-            "kalimba_zen_bowl", "bamboo_xylophone", "rain_thunder_soundboard" ->
-                ZenInstrumentStage(toy, audioEngine, soundEnabled, hapticEnabled, onInteractionPoints)
-            "tic_tac_toe_wooden" ->
-                WoodenTicTacToeStage(audioEngine, soundEnabled, hapticEnabled, onInteractionPoints)
-            "crocodile_dentist" ->
-                CrocodileDentistStage(audioEngine, soundEnabled, hapticEnabled, onInteractionPoints)
-            "air_hockey_glow" ->
-                GlowAirHockeyStage(audioEngine, soundEnabled, hapticEnabled, onInteractionPoints)
+            "money_gun_shooter" ->
+                MoneyGunShooterStage(toy, audioEngine, soundEnabled, hapticEnabled, onInteractionPoints)
+            "time_bomb_defuse" ->
+                TimeBombDefuseStage(toy, audioEngine, soundEnabled, hapticEnabled, onInteractionPoints)
             "fidget_spinner_neon", "zen_mech_switch", "claw_machine_plush" ->
                 MechanicalAndSpinnerStage(toy, audioEngine, soundEnabled, hapticEnabled, onInteractionPoints)
+
+            // 2. ASMR Slicing, Carving & Crushing family (10 toys)
+            "dalgona_cookie_carve" ->
+                DalgonaCookieCarveStage(toy, audioEngine, soundEnabled, hapticEnabled, onInteractionPoints)
+            "soap_cutting_asmr", "kinetic_sand_slice", "hydraulic_press_3d", "shredder_machine_asmr",
+            "glass_bulb_smash", "wood_bark_peeler", "watermelon_sword_slice", "carrot_veggie_chop", "broken_screen_crack" ->
+                SlicingAndCrushingStage(toy, audioEngine, soundEnabled, hapticEnabled, onInteractionPoints)
+
+            // 3. Slime, Fluid & DIY Sculpting family (5 toys)
+            "water_sort_tubes" ->
+                WaterSortTubesStage(toy, audioEngine, soundEnabled, hapticEnabled, onInteractionPoints)
+            "super_slime_galaxy", "magic_fluid_pond", "ice_cream_swirl_diy", "pottery_clay_wheel" ->
+                SlimeAndFluidStage(toy, audioEngine, soundEnabled, hapticEnabled, onInteractionPoints)
+
+            // 4. Musical Zen & Glow Drawing family (8 toys)
+            "kalimba_zen_bowl", "bamboo_xylophone", "rain_thunder_soundboard", "mini_piano_keyboard", "newtons_cradle_balls" ->
+                ZenInstrumentStage(toy, audioEngine, soundEnabled, hapticEnabled, onInteractionPoints)
+            "one_line_glow_puzzle", "draw_one_part_puzzle", "chalkboard_neon_draw", "draw_save_stickman" ->
+                GlowAndChalkDrawingStage(toy, audioEngine, soundEnabled, hapticEnabled, onInteractionPoints)
+
+            // 5. 2P & Arcade Physics family (13 toys)
+            "tic_tac_toe_wooden" ->
+                WoodenTicTacToeStage(toy, audioEngine, soundEnabled, hapticEnabled, onInteractionPoints)
+            "crocodile_dentist" ->
+                CrocodileDentistStage(toy, audioEngine, soundEnabled, hapticEnabled, onInteractionPoints)
+            "merge_2048_cubes", "block_puzzle_jewel" ->
+                Merge2048AndBlockStage(toy, audioEngine, soundEnabled, hapticEnabled, onInteractionPoints)
+            "knife_hit_wood_target" ->
+                KnifeHitWoodTargetStage(toy, audioEngine, soundEnabled, hapticEnabled, onInteractionPoints)
+            "air_hockey_glow", "mr_bullet_ricochet", "cup_pong_trickshot", "bowling_3d_strike",
+            "billiards_8ball_pool", "dunk_basketball_shot" ->
+                GlowAirHockeyAndArcadeStage(toy, audioEngine, soundEnabled, hapticEnabled, onInteractionPoints)
+
             else ->
                 PopItAndFidgetStage(toy, audioEngine, soundEnabled, hapticEnabled, onInteractionPoints)
         }
@@ -165,11 +281,11 @@ private fun PopItAndFidgetStage(
 
     Text(
         text = "${toy.titleVi} — Đã bấm: ${popped.count { it }}/$total (Lật bàn: $flipCount)",
-        color = NextAiSecondaryTeal,
+        color = Color(0xFFFFE082),
         fontWeight = FontWeight.Bold,
-        fontSize = 14.sp
+        fontSize = 13.sp
     )
-    Spacer(modifier = Modifier.height(12.dp))
+    Spacer(modifier = Modifier.height(10.dp))
 
     for (r in 0 until gridSize) {
         val rowColor = PopItRainbowColors[r % PopItRainbowColors.size]
@@ -182,14 +298,14 @@ private fun PopItAndFidgetStage(
                 val isPopped = popped[idx]
                 Box(
                     modifier = Modifier
-                        .size(if (gridSize <= 4) 68.dp else 46.dp)
-                        .padding(4.dp)
+                        .size(if (gridSize <= 4) 64.dp else 44.dp)
+                        .padding(3.dp)
                         .clip(CircleShape)
                         .background(if (isPopped) rowColor.copy(alpha = 0.28f) else rowColor)
-                        .border(2.dp, Color.White.copy(alpha = if (isPopped) 0.2f else 0.65f), CircleShape)
+                        .border(2.dp, Color.White.copy(alpha = if (isPopped) 0.25f else 0.75f), CircleShape)
                         .clickable {
                             popped[idx] = !popped[idx]
-                            audio.playAsmrPop(220f + r * 28f, sound, haptic)
+                            audio.playToyAssetSound(toy.wavAsset, 240f + r * 28f, sound, haptic)
                             onPoints(2)
                             if (popped.all { it }) {
                                 flipCount++
@@ -212,6 +328,325 @@ private fun PopItAndFidgetStage(
 }
 
 @Composable
+private fun DalgonaCookieCarveStage(
+    toy: RelaxingToy,
+    audio: NextAiAsmrAudioEngine,
+    sound: Boolean,
+    haptic: Boolean,
+    onPoints: (Int) -> Unit
+) {
+    val totalPins = 16
+    val carved = remember(toy.toyCode) { mutableStateListOf<Boolean>().apply { repeat(totalPins) { add(false) } } }
+    var cookiesCompleted by remember { mutableIntStateOf(0) }
+    val pct = NextAiMiniGameAlgorithms.dalgonaCarveCompletionPercent(carved.count { it }, totalPins)
+
+    Text(
+        text = "🍪 Tách Kẹo Đường Dalgona — Đã khắc kim: $pct% (Hoàn thành: $cookiesCompleted)",
+        color = Color(0xFFFFD54F),
+        fontWeight = FontWeight.Bold,
+        fontSize = 13.sp
+    )
+    Spacer(modifier = Modifier.height(10.dp))
+
+    Box(
+        modifier = Modifier
+            .size(210.dp)
+            .clip(CircleShape)
+            .background(Brush.radialGradient(listOf(Color(0xFFFFCA28), Color(0xFFE68A00))))
+            .border(5.dp, Color(0xFFB0BEC5), CircleShape),
+        contentAlignment = Alignment.Center
+    ) {
+        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            for (r in 0..3) {
+                Row {
+                    for (c in 0..3) {
+                        val idx = r * 4 + c
+                        val done = carved[idx]
+                        Box(
+                            modifier = Modifier
+                                .size(36.dp)
+                                .padding(3.dp)
+                                .clip(CircleShape)
+                                .background(if (done) Color(0xFF4E342E) else Color(0xFFFFE082))
+                                .border(1.5.dp, Color(0xFF8D4E00), CircleShape)
+                                .clickable {
+                                    if (!carved[idx]) {
+                                        carved[idx] = true
+                                        audio.playToyAssetSound(toy.wavAsset, 680f, sound, haptic)
+                                        onPoints(4)
+                                        if (carved.all { it }) {
+                                            cookiesCompleted++
+                                            for (k in 0 until totalPins) carved[k] = false
+                                            audio.playSingingBowl432Hz(sound, haptic)
+                                        }
+                                    }
+                                },
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Text(if (done) "✨" else "🪡", fontSize = 12.sp)
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun MoneyGunShooterStage(
+    toy: RelaxingToy,
+    audio: NextAiAsmrAudioEngine,
+    sound: Boolean,
+    haptic: Boolean,
+    onPoints: (Int) -> Unit
+) {
+    var billsFired by remember { mutableIntStateOf(0) }
+    Text(
+        text = "💵 Súng Bắn Tiền Đô La ASMR — Đã bắn: \$${billsFired}00",
+        color = Color(0xFF69F0AE),
+        fontWeight = FontWeight.Bold,
+        fontSize = 14.sp
+    )
+    Spacer(modifier = Modifier.height(10.dp))
+    Button(
+        onClick = {
+            billsFired += 5
+            audio.playToyAssetSound(toy.wavAsset, 610f, sound, haptic)
+            onPoints(5)
+        },
+        colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF00C853)),
+        modifier = Modifier.fillMaxWidth(0.85f).height(56.dp)
+    ) {
+        Text("🔫 Bóp Cò Phun Mưa Tiền Đô La (+ $500)", fontWeight = FontWeight.ExtraBold, fontSize = 15.sp)
+    }
+}
+
+@Composable
+private fun TimeBombDefuseStage(
+    toy: RelaxingToy,
+    audio: NextAiAsmrAudioEngine,
+    sound: Boolean,
+    haptic: Boolean,
+    onPoints: (Int) -> Unit
+) {
+    val wires = listOf("Dây Đỏ 🔴" to Color(0xFFFF1744), "Dây Xanh 🔵" to Color(0xFF00B0FF), "Dây Vàng 🟡" to Color(0xFFFFD600), "Dây Lục 🟢" to Color(0xFF00E676))
+    var safeWire by remember { mutableIntStateOf(Random.nextInt(wires.size)) }
+    var status by remember { mutableStateOf("💣 Chọn cắt đúng dây nguồn để gỡ bom hẹn giờ!") }
+
+    Text(status, color = Color(0xFFFFE082), fontWeight = FontWeight.Bold, fontSize = 13.sp)
+    Spacer(modifier = Modifier.height(10.dp))
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        wires.forEachIndexed { idx, (name, col) ->
+            Button(
+                onClick = {
+                    audio.playToyAssetSound(toy.wavAsset, 740f, sound, haptic)
+                    if (idx == safeWire) {
+                        status = "✅ Gỡ bom thành công! +10 Điểm Thiền"
+                        onPoints(10)
+                    } else {
+                        status = "💥 BÙM ASMR! Đã tạo lại mạch bom mới!"
+                        onPoints(3)
+                    }
+                    safeWire = Random.nextInt(wires.size)
+                },
+                colors = ButtonDefaults.buttonColors(containerColor = col)
+            ) {
+                Text(name, color = Color.Black, fontWeight = FontWeight.Bold, fontSize = 11.sp)
+            }
+        }
+    }
+}
+
+@Composable
+private fun WaterSortTubesStage(
+    toy: RelaxingToy,
+    audio: NextAiAsmrAudioEngine,
+    sound: Boolean,
+    haptic: Boolean,
+    onPoints: (Int) -> Unit
+) {
+    var pours by remember { mutableIntStateOf(0) }
+    val tubeColors = listOf(Color(0xFFFF4081), Color(0xFF00E5FF), Color(0xFFFFD740), Color(0xFF69F0AE))
+    Text(
+        text = "🧪 Rót Nước Phân Màu Ống Nghiệm — Lượt rót: $pours",
+        color = Color(0xFF80D8FF),
+        fontWeight = FontWeight.Bold,
+        fontSize = 13.sp
+    )
+    Spacer(modifier = Modifier.height(10.dp))
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceEvenly
+    ) {
+        tubeColors.forEachIndexed { idx, col ->
+            Box(
+                modifier = Modifier
+                    .width(52.dp)
+                    .height(130.dp)
+                    .clip(RoundedCornerShape(bottomStart = 24.dp, bottomEnd = 24.dp, topStart = 6.dp, topEnd = 6.dp))
+                    .background(Color(0xFF1E293B))
+                    .border(2.dp, Color.White.copy(alpha = 0.7f), RoundedCornerShape(bottomStart = 24.dp, bottomEnd = 24.dp, topStart = 6.dp, topEnd = 6.dp))
+                    .clickable {
+                        pours++
+                        audio.playToyAssetSound(toy.wavAsset, 360f + idx * 45f, sound, haptic)
+                        onPoints(4)
+                    },
+                contentAlignment = Alignment.BottomCenter
+            ) {
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height((40 + ((pours + idx) % 3) * 32).dp)
+                        .background(col)
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun GlowAndChalkDrawingStage(
+    toy: RelaxingToy,
+    audio: NextAiAsmrAudioEngine,
+    sound: Boolean,
+    haptic: Boolean,
+    onPoints: (Int) -> Unit
+) {
+    val points = remember(toy.toyCode) { mutableStateListOf<Offset>() }
+    Text(
+        text = "✨ ${toy.titleVi} — Vẽ đường phát sáng trên bảng (${points.size} điểm)",
+        color = Color(0xFFFFF59D),
+        fontWeight = FontWeight.Bold,
+        fontSize = 13.sp
+    )
+    Spacer(modifier = Modifier.height(8.dp))
+    Canvas(
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(190.dp)
+            .clip(RoundedCornerShape(14.dp))
+            .background(Color(0xFF1A2E26))
+            .border(2.dp, Color(0xFFD7CCC8), RoundedCornerShape(14.dp))
+            .pointerInput(toy.toyCode) {
+                detectDragGestures(
+                    onDragStart = { pos ->
+                        points.add(pos)
+                        audio.playToyAssetSound(toy.wavAsset, 470f, sound, haptic)
+                        onPoints(3)
+                    },
+                    onDrag = { change, _ ->
+                        points.add(change.position)
+                        if (points.size > 120) points.removeAt(0)
+                    }
+                )
+            }
+            .pointerInput(Unit) {
+                detectTapGestures { pos ->
+                    points.add(pos)
+                    audio.playToyAssetSound(toy.wavAsset, 520f, sound, haptic)
+                    onPoints(2)
+                }
+            }
+    ) {
+        if (points.size > 1) {
+            val path = Path().apply {
+                moveTo(points.first().x, points.first().y)
+                for (i in 1 until points.size) {
+                    lineTo(points[i].x, points[i].y)
+                }
+            }
+            drawPath(path, color = Color(toy.accentHex), style = Stroke(width = 9f))
+        }
+    }
+    Spacer(modifier = Modifier.height(6.dp))
+    TextButton(onClick = { points.clear() }) {
+        Text("🧽 Lau Bảng / Vẽ Lại", color = Color(0xFFFFE082))
+    }
+}
+
+@Composable
+private fun Merge2048AndBlockStage(
+    toy: RelaxingToy,
+    audio: NextAiAsmrAudioEngine,
+    sound: Boolean,
+    haptic: Boolean,
+    onPoints: (Int) -> Unit
+) {
+    val grid = remember(toy.toyCode) {
+        mutableStateListOf(2, 2, 4, 8, 4, 8, 16, 32, 2, 4, 64, 128, 2, 2, 256, 512)
+    }
+    Text(
+        text = "🎲 ${toy.titleVi} — Chạm ô để nhân đôi khối 2048 (Max: ${grid.maxOrNull() ?: 2})",
+        color = Color(0xFFFFE082),
+        fontWeight = FontWeight.Bold,
+        fontSize = 13.sp
+    )
+    Spacer(modifier = Modifier.height(8.dp))
+    for (r in 0..3) {
+        Row(horizontalArrangement = Arrangement.Center) {
+            for (c in 0..3) {
+                val idx = r * 4 + c
+                val v = grid[idx]
+                Box(
+                    modifier = Modifier
+                        .size(56.dp)
+                        .padding(3.dp)
+                        .clip(RoundedCornerShape(10.dp))
+                        .background(PopItRainbowColors[(r + c) % PopItRainbowColors.size])
+                        .clickable {
+                            grid[idx] = if (v >= 2048) 2 else v * 2
+                            audio.playToyAssetSound(toy.wavAsset, 520f, sound, haptic)
+                            onPoints(4)
+                        },
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text("$v", color = Color.White, fontWeight = FontWeight.ExtraBold, fontSize = 14.sp)
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun KnifeHitWoodTargetStage(
+    toy: RelaxingToy,
+    audio: NextAiAsmrAudioEngine,
+    sound: Boolean,
+    haptic: Boolean,
+    onPoints: (Int) -> Unit
+) {
+    var knivesStuck by remember { mutableIntStateOf(0) }
+    var logBroken by remember { mutableIntStateOf(0) }
+    Text(
+        text = "🔪 Phóng Dao Gỗ — Dao cắm: $knivesStuck/7 (Khúc gỗ vỡ: $logBroken)",
+        color = Color(0xFFFFD54F),
+        fontWeight = FontWeight.Bold,
+        fontSize = 13.sp
+    )
+    Spacer(modifier = Modifier.height(10.dp))
+    Box(
+        modifier = Modifier
+            .size(160.dp)
+            .clip(CircleShape)
+            .background(Color(0xFFA1887F))
+            .border(8.dp, Color(0xFF5D4037), CircleShape)
+            .clickable {
+                knivesStuck++
+                audio.playToyAssetSound(toy.wavAsset, 280f, sound, haptic)
+                onPoints(4)
+                if (knivesStuck >= 7) {
+                    knivesStuck = 0
+                    logBroken++
+                    audio.playSingingBowl432Hz(sound, haptic)
+                }
+            },
+        contentAlignment = Alignment.Center
+    ) {
+        Text("🪵 x$knivesStuck 🔪", color = Color.White, fontWeight = FontWeight.ExtraBold, fontSize = 18.sp)
+    }
+}
+
+@Composable
 private fun SlicingAndCrushingStage(
     toy: RelaxingToy,
     audio: NextAiAsmrAudioEngine,
@@ -223,8 +658,8 @@ private fun SlicingAndCrushingStage(
     var sliceCombo by remember { mutableIntStateOf(0) }
 
     Text(
-        text = "${toy.titleVi} — Kéo thanh dao/máy ép để cắt từng lớp (${cubes.count { !it }}/48)",
-        color = NextAiAccentAmber,
+        text = "${toy.titleVi} — Chạm hoặc nhấn nút để cắt/nghiền từng lớp (${cubes.count { !it }}/48)",
+        color = Color(0xFFFFE082),
         fontWeight = FontWeight.Bold,
         fontSize = 13.sp
     )
@@ -233,7 +668,7 @@ private fun SlicingAndCrushingStage(
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .background(NextAiBgDeepZen, RoundedCornerShape(14.dp))
+            .background(Color(0xFF3A1F0B), RoundedCornerShape(14.dp))
             .padding(12.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
@@ -244,17 +679,17 @@ private fun SlicingAndCrushingStage(
                     val intact = cubes[idx]
                     Box(
                         modifier = Modifier
-                            .size(34.dp)
+                            .size(32.dp)
                             .padding(2.dp)
                             .clip(RoundedCornerShape(6.dp))
                             .background(
-                                if (intact) Color(toy.accentHex) else Color.White.copy(alpha = 0.06f)
+                                if (intact) Color(toy.accentHex) else Color.White.copy(alpha = 0.08f)
                             )
                             .clickable {
                                 if (cubes[idx]) {
                                     cubes[idx] = false
                                     sliceCombo++
-                                    audio.playSoapCrunch(sound, haptic)
+                                    audio.playToyAssetSound(toy.wavAsset, 340f, sound, haptic)
                                     onPoints(3)
                                     if (cubes.none { it }) {
                                         for (k in 0 until 48) cubes[k] = true
@@ -279,12 +714,13 @@ private fun SlicingAndCrushingStage(
                 if (!cutAny) {
                     for (k in 0 until 48) cubes[k] = true
                 }
-                audio.playSoapCrunch(sound, haptic)
+                sliceCombo++
+                audio.playToyAssetSound(toy.wavAsset, 360f, sound, haptic)
                 onPoints(10)
             },
-            colors = ButtonDefaults.buttonColors(containerColor = NextAiPrimaryIndigo)
+            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFD97706))
         ) {
-            Text("Cắt / Nghiền Lớp Tiếp Theo (Combo: $sliceCombo)")
+            Text("🔪 Cắt / Nghiền Lớp Tiếp Theo (Combo: $sliceCombo)")
         }
     }
 }
@@ -297,11 +733,11 @@ private fun SlimeAndFluidStage(
     haptic: Boolean,
     onPoints: (Int) -> Unit
 ) {
-    val ripples = remember { mutableStateListOf<Offset>() }
+    val ripples = remember(toy.toyCode) { mutableStateListOf<Offset>() }
 
     Text(
-        text = "${toy.titleVi} — Chạm & Kéo để tạo sóng Slime / Chất lỏng phản quang",
-        color = NextAiSecondaryTeal,
+        text = "${toy.titleVi} — Chạm & Kéo để nhào Slime / Kem / Gốm 3D",
+        color = Color(0xFFFFE082),
         fontWeight = FontWeight.Bold,
         fontSize = 13.sp
     )
@@ -310,11 +746,11 @@ private fun SlimeAndFluidStage(
     Canvas(
         modifier = Modifier
             .fillMaxWidth()
-            .height(220.dp)
+            .height(200.dp)
             .clip(RoundedCornerShape(16.dp))
             .background(
                 Brush.radialGradient(
-                    colors = listOf(Color(toy.accentHex).copy(alpha = 0.65f), NextAiBgDeepZen)
+                    colors = listOf(Color(toy.accentHex).copy(alpha = 0.75f), Color(0xFF2B1608))
                 )
             )
             .pointerInput(toy.toyCode) {
@@ -322,7 +758,7 @@ private fun SlimeAndFluidStage(
                     onDragStart = { pos ->
                         ripples.add(pos)
                         if (ripples.size > 25) ripples.removeAt(0)
-                        audio.playAsmrPop(180f, sound, haptic)
+                        audio.playToyAssetSound(toy.wavAsset, 220f, sound, haptic)
                         onPoints(2)
                     },
                     onDrag = { change, _ ->
@@ -335,7 +771,7 @@ private fun SlimeAndFluidStage(
                 detectTapGestures { pos ->
                     ripples.add(pos)
                     if (ripples.size > 25) ripples.removeAt(0)
-                    audio.playAsmrPop(210f, sound, haptic)
+                    audio.playToyAssetSound(toy.wavAsset, 250f, sound, haptic)
                     onPoints(3)
                 }
             }
@@ -344,13 +780,13 @@ private fun SlimeAndFluidStage(
             val radius = 18f + (ripples.size - idx) * 6f
             val color = PopItRainbowColors[idx % PopItRainbowColors.size]
             drawCircle(
-                color = color.copy(alpha = 0.45f),
+                color = color.copy(alpha = 0.55f),
                 radius = radius,
                 center = center,
                 style = Stroke(width = 5f)
             )
             drawCircle(
-                color = Color.White.copy(alpha = 0.35f),
+                color = Color.White.copy(alpha = 0.4f),
                 radius = 8f,
                 center = center
             )
@@ -373,12 +809,12 @@ private fun ZenInstrumentStage(
     var resonanceCount by remember { mutableIntStateOf(0) }
 
     Text(
-        text = "${toy.titleVi} — Gõ phím Ngũ Cung & Chuông Xoay Tây Tạng 432Hz",
-        color = NextAiAccentAmber,
+        text = "${toy.titleVi} — Gõ phím nhạc cụ & Chuông Xoay 432Hz",
+        color = Color(0xFFFFE082),
         fontWeight = FontWeight.Bold,
         fontSize = 13.sp
     )
-    Spacer(modifier = Modifier.height(12.dp))
+    Spacer(modifier = Modifier.height(10.dp))
 
     Row(
         modifier = Modifier.fillMaxWidth(),
@@ -386,7 +822,7 @@ private fun ZenInstrumentStage(
         verticalAlignment = Alignment.Top
     ) {
         notes.forEachIndexed { idx, (label, freq) ->
-            val barHeight = (135 - idx * 8).dp
+            val barHeight = (130 - idx * 7).dp
             Box(
                 modifier = Modifier
                     .width(34.dp)
@@ -410,17 +846,17 @@ private fun ZenInstrumentStage(
             }
         }
     }
-    Spacer(modifier = Modifier.height(14.dp))
+    Spacer(modifier = Modifier.height(12.dp))
     Button(
         onClick = {
             resonanceCount++
-            audio.playSingingBowl432Hz(sound, haptic)
+            audio.playToyAssetSound(toy.wavAsset, 432f, sound, haptic)
             onPoints(8)
         },
         colors = ButtonDefaults.buttonColors(containerColor = NextAiSecondaryTeal)
     ) {
         Text(
-            text = "🔔 Thỉnh Chuông Xoay Tây Tạng 432 Hz (Vang: $resonanceCount)",
+            text = "🔔 Phát Hợp Âm Chuông Thiền 432 Hz (Vang: $resonanceCount)",
             color = NextAiBgDeepZen,
             fontWeight = FontWeight.Bold
         )
@@ -429,6 +865,7 @@ private fun ZenInstrumentStage(
 
 @Composable
 private fun WoodenTicTacToeStage(
+    toy: RelaxingToy,
     audio: NextAiAsmrAudioEngine,
     sound: Boolean,
     haptic: Boolean,
@@ -440,7 +877,7 @@ private fun WoodenTicTacToeStage(
     var statusText by remember { mutableStateOf("Lượt của bạn (X) — Đấu với Minimax AI") }
 
     Row(verticalAlignment = Alignment.CenterVertically) {
-        Text(statusText, color = NextAiAccentAmber, fontWeight = FontWeight.Bold, fontSize = 13.sp)
+        Text(statusText, color = Color(0xFFFFE082), fontWeight = FontWeight.Bold, fontSize = 13.sp)
         Spacer(modifier = Modifier.width(8.dp))
         TextButton(onClick = {
             vsAi = !vsAi
@@ -459,15 +896,15 @@ private fun WoodenTicTacToeStage(
                 val cell = board[idx]
                 Box(
                     modifier = Modifier
-                        .size(72.dp)
+                        .size(68.dp)
                         .padding(4.dp)
                         .clip(RoundedCornerShape(12.dp))
-                        .background(NextAiBgSurfaceElevated)
-                        .border(1.dp, NextAiAccentAmber.copy(alpha = 0.4f), RoundedCornerShape(12.dp))
+                        .background(Color(0xFF4E2A10))
+                        .border(2.dp, Color(0xFFD99B52), RoundedCornerShape(12.dp))
                         .clickable {
                             if (board[idx] == 0 && NextAiMiniGameAlgorithms.checkWinner(board.toIntArray()) == 0) {
                                 board[idx] = currentTurn
-                                audio.playAsmrPop(310f, sound, haptic)
+                                audio.playToyAssetSound(toy.wavAsset, 310f, sound, haptic)
                                 onPoints(5)
                                 val win = NextAiMiniGameAlgorithms.checkWinner(board.toIntArray())
                                 if (win != 0) {
@@ -509,18 +946,11 @@ private fun WoodenTicTacToeStage(
             }
         }
     }
-    Spacer(modifier = Modifier.height(8.dp))
-    OutlinedButton(onClick = {
-        for (i in 0..8) board[i] = 0
-        currentTurn = 1
-        statusText = "Ván mới — Lượt của X"
-    }) {
-        Text("Chơi Ván Mới", color = NextAiTextPrimary)
-    }
 }
 
 @Composable
 private fun CrocodileDentistStage(
+    toy: RelaxingToy,
     audio: NextAiAsmrAudioEngine,
     sound: Boolean,
     haptic: Boolean,
@@ -535,9 +965,9 @@ private fun CrocodileDentistStage(
     val prob = (NextAiMiniGameAlgorithms.crocodileSnapProbability(teethCount, safePressed) * 100).toInt()
 
     Text(
-        text = if (snapped) "🐊 PHẬP! Chạm trúng răng đau! (Nhấn Đặt Lại)"
+        text = if (snapped) "🐊 PHẬP! Chạm trúng răng đau!"
         else "🐊 Khám Răng Cá Sấu — Xác suất sập hàm: $prob%",
-        color = if (snapped) NextAiDangerCoral else NextAiSuccessEmerald,
+        color = if (snapped) NextAiDangerCoral else Color(0xFF69F0AE),
         fontWeight = FontWeight.Bold,
         fontSize = 13.sp
     )
@@ -550,13 +980,13 @@ private fun CrocodileDentistStage(
                 val isDown = pressed[idx]
                 Box(
                     modifier = Modifier
-                        .size(48.dp)
-                        .padding(4.dp)
+                        .size(46.dp)
+                        .padding(3.dp)
                         .clip(RoundedCornerShape(10.dp))
                         .background(
                             when {
                                 snapped && idx == soreTooth -> NextAiDangerCoral
-                                isDown -> NextAiBgDeepZen
+                                isDown -> Color(0xFF3A1F0B)
                                 else -> Color.White
                             }
                         )
@@ -567,7 +997,7 @@ private fun CrocodileDentistStage(
                                     snapped = true
                                     audio.playSingingBowl432Hz(sound, haptic)
                                 } else {
-                                    audio.playAsmrPop(340f, sound, haptic)
+                                    audio.playToyAssetSound(toy.wavAsset, 340f, sound, haptic)
                                     onPoints(4)
                                 }
                             }
@@ -593,7 +1023,8 @@ private fun CrocodileDentistStage(
 }
 
 @Composable
-private fun GlowAirHockeyStage(
+private fun GlowAirHockeyAndArcadeStage(
+    toy: RelaxingToy,
     audio: NextAiAsmrAudioEngine,
     sound: Boolean,
     haptic: Boolean,
@@ -604,7 +1035,7 @@ private fun GlowAirHockeyStage(
     var playerScore by remember { mutableIntStateOf(0) }
     var aiScore by remember { mutableIntStateOf(0) }
 
-    LaunchedEffect(Unit) {
+    LaunchedEffect(toy.toyCode) {
         while (true) {
             delay(16L)
             var nx = puckPos.x + puckVel.x
@@ -627,8 +1058,8 @@ private fun GlowAirHockeyStage(
     }
 
     Text(
-        text = "🏒 Khúc Côn Cầu Neon — Bạn: $playerScore | AI Bot: $aiScore (Chạm để đánh Puck)",
-        color = NextAiSecondaryTeal,
+        text = "🎯 ${toy.titleVi} — Điểm: $playerScore | Mục tiêu: $aiScore (Chạm bàn để bắn/đánh)",
+        color = Color(0xFFFFE082),
         fontWeight = FontWeight.Bold,
         fontSize = 13.sp
     )
@@ -636,21 +1067,21 @@ private fun GlowAirHockeyStage(
     Canvas(
         modifier = Modifier
             .fillMaxWidth()
-            .height(200.dp)
+            .height(185.dp)
             .clip(RoundedCornerShape(14.dp))
-            .background(NextAiBgDeepZen)
-            .border(2.dp, NextAiSecondaryTeal, RoundedCornerShape(14.dp))
-            .pointerInput(Unit) {
+            .background(Color(0xFF1B3B2B))
+            .border(2.dp, Color(0xFFFFD54F), RoundedCornerShape(14.dp))
+            .pointerInput(toy.toyCode) {
                 detectTapGestures { tap ->
                     puckVel = Offset((tap.x - puckPos.x).coerceIn(-14f, 14f), -11f)
-                    audio.playAsmrPop(420f, sound, haptic)
+                    audio.playToyAssetSound(toy.wavAsset, 420f, sound, haptic)
                     onPoints(5)
                 }
             }
     ) {
         drawCircle(
-            color = NextAiAccentAmber,
-            radius = 22f,
+            color = Color(toy.accentHex),
+            radius = 24f,
             center = Offset(
                 (puckPos.x / 600f) * size.width,
                 (puckPos.y / 400f) * size.height
@@ -680,8 +1111,8 @@ private fun MechanicalAndSpinnerStage(
     }
 
     Text(
-        text = "${toy.titleVi} — Tốc độ quay: $rpm RPM | Trạng thái: ${if (switchOn) "ACTIVE" else "STANDBY"}",
-        color = NextAiSuccessEmerald,
+        text = "${toy.titleVi} — Tốc độ: $rpm RPM | Trạng thái: ${if (switchOn) "ON" else "OFF"}",
+        color = Color(0xFF69F0AE),
         fontWeight = FontWeight.Bold,
         fontSize = 13.sp
     )
@@ -689,13 +1120,13 @@ private fun MechanicalAndSpinnerStage(
 
     Canvas(
         modifier = Modifier
-            .size(170.dp)
+            .size(160.dp)
             .clip(CircleShape)
-            .background(NextAiBgDeepZen)
+            .background(Color(0xFF3A1F0B))
             .clickable {
                 rpm = (rpm + 450).coerceAtMost(2400)
                 switchOn = !switchOn
-                audio.playAsmrPop(360f, sound, haptic)
+                audio.playToyAssetSound(toy.wavAsset, 360f, sound, haptic)
                 onPoints(6)
             }
     ) {
@@ -703,22 +1134,10 @@ private fun MechanicalAndSpinnerStage(
         val cy = size.height / 2f
         for (i in 0..2) {
             val rad = (angle + i * 120f) * (PI / 180.0)
-            val lx = cx + (cos(rad) * 52f).toFloat()
-            val ly = cy + (sin(rad) * 52f).toFloat()
-            drawCircle(color = PopItRainbowColors[i * 2], radius = 26f, center = Offset(lx, ly))
+            val lx = cx + (cos(rad) * 48f).toFloat()
+            val ly = cy + (sin(rad) * 48f).toFloat()
+            drawCircle(color = PopItRainbowColors[i * 2], radius = 24f, center = Offset(lx, ly))
         }
-        drawCircle(color = Color.White, radius = 18f, center = Offset(cx, cy))
-    }
-    Spacer(modifier = Modifier.height(8.dp))
-    Button(
-        onClick = {
-            rpm = (rpm + 600).coerceAtMost(3000)
-            switchOn = !switchOn
-            audio.playAsmrPop(400f, sound, haptic)
-            onPoints(8)
-        },
-        colors = ButtonDefaults.buttonColors(containerColor = NextAiPrimaryIndigo)
-    ) {
-        Text("Quay Mạnh / Bật Công Tắc Cơ Học (+600 RPM)")
+        drawCircle(color = Color.White, radius = 16f, center = Offset(cx, cy))
     }
 }

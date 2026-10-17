@@ -1,0 +1,17 @@
+{
+  "toyId": 42,
+  "folder": "42_billiards_8ball_pool",
+  "toyCode": "billiards_8ball_pool",
+  "titleVi": "Bi-a Lỗ 8 Bóng Snooker",
+  "titleEn": "8-Ball Pool Table Physics",
+  "categoryCode": "MINI_2P",
+  "assetPack": "nextai_pack_v1",
+  "applicationId": "com.nextai.technology.calmrelax",
+  "physicsMode": "MultiBall_Cue_Pocket_Physics",
+  "asmrSoundBank": "billiard_clack.bank",
+  "wavFile": "billiard_clack.wav",
+  "thumbFile": "thumb.png",
+  "iconFile": "icon.svg",
+  "unlockType": "FREE",
+  "avgSessionSec": 196
+}

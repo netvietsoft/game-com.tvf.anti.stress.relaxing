@@ -966,6 +966,89 @@
           break;
         }
 
+        case 'dalgona_cookie_carve':
+        case '21_dalgona_cookie_carve':
+        case 'wood_bark_peeler':
+        case '22_wood_bark_peeler':
+        case 'carrot_veggie_chop':
+        case '34_carrot_veggie_chop':
+          this.loadGame('soap_cutting_asmr');
+          break;
+
+        case 'watermelon_sword_slice':
+        case '23_watermelon_sword_slice':
+        case 'chalkboard_neon_draw':
+        case '41_chalkboard_neon_draw':
+        case 'draw_save_stickman':
+        case '28_draw_save_stickman':
+        case 'draw_one_part_puzzle':
+        case '35_draw_one_part_puzzle':
+          this.loadGame('kinetic_sand_slice');
+          break;
+
+        case 'knife_hit_wood_target':
+        case '24_knife_hit_wood_target':
+        case 'newtons_cradle_balls':
+        case '33_newtons_cradle_balls':
+          this.loadGame('fidget_spinner_neon');
+          break;
+
+        case 'mini_piano_keyboard':
+        case '25_mini_piano_keyboard':
+        case 'one_line_glow_puzzle':
+        case '30_one_line_glow_puzzle':
+          this.loadGame('kalimba_zen_bowl');
+          break;
+
+        case 'mr_bullet_ricochet':
+        case '26_mr_bullet_ricochet':
+        case 'cup_pong_trickshot':
+        case '31_cup_pong_trickshot':
+        case 'bowling_3d_strike':
+        case '37_bowling_3d_strike':
+        case 'billiards_8ball_pool':
+        case '42_billiards_8ball_pool':
+        case 'dunk_basketball_shot':
+        case '44_dunk_basketball_shot':
+          this.loadGame('air_hockey_glow');
+          break;
+
+        case 'block_puzzle_jewel':
+        case '27_block_puzzle_jewel':
+        case 'merge_2048_cubes':
+        case '32_merge_2048_cubes':
+        case 'sequin_heart_flip':
+        case '38_sequin_heart_flip':
+          this.loadGame('popit_rainbow_3d');
+          break;
+
+        case 'ice_cream_swirl_diy':
+        case '29_ice_cream_swirl_diy':
+        case 'pottery_clay_wheel':
+        case '43_pottery_clay_wheel':
+          this.loadGame('super_slime_galaxy');
+          break;
+
+        case 'water_sort_tubes':
+        case '40_water_sort_tubes':
+          this.loadGame('magic_fluid_pond');
+          break;
+
+        case 'broken_screen_crack':
+        case '36_broken_screen_crack':
+          this.loadGame('glass_bulb_smash');
+          break;
+
+        case 'money_gun_shooter':
+        case '39_money_gun_shooter':
+          this.loadGame('bubble_wrap_pop');
+          break;
+
+        case 'time_bomb_defuse':
+        case '45_time_bomb_defuse':
+          this.loadGame('zen_mech_switch');
+          break;
+
         default:
           this.loadGame('popit_rainbow_3d');
           break;

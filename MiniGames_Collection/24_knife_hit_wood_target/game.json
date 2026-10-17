@@ -1,0 +1,17 @@
+{
+  "toyId": 24,
+  "folder": "24_knife_hit_wood_target",
+  "toyCode": "knife_hit_wood_target",
+  "titleVi": "Phóng Dao Gỗ",
+  "titleEn": "Spinning Wood Log Knife Hit",
+  "categoryCode": "MINI_2P",
+  "assetPack": "nextai_pack_v1",
+  "applicationId": "com.nextai.technology.calmrelax",
+  "physicsMode": "Angular_Target_Pin_Collision",
+  "asmrSoundBank": "knife_thud.bank",
+  "wavFile": "knife_thud.wav",
+  "thumbFile": "thumb.png",
+  "iconFile": "icon.svg",
+  "unlockType": "FREE",
+  "avgSessionSec": 144.6
+}

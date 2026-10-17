@@ -35,7 +35,14 @@ export class NextAiDatabase {
     if (!fs.existsSync(dataDir)) {
       fs.mkdirSync(dataDir, { recursive: true });
     }
-    if (!fs.existsSync(this.dbPath) && fs.existsSync(CONFIG.schemaFilePath)) {
+    let needsInit = !fs.existsSync(this.dbPath);
+    if (!needsInit) {
+      const rows = this.queryJson<{ cnt: number }>('SELECT COUNT(*) AS cnt FROM relaxing_toys;');
+      if (!rows.length || Number(rows[0].cnt) < 45) {
+        needsInit = true;
+      }
+    }
+    if (needsInit && fs.existsSync(CONFIG.schemaFilePath)) {
       const schemaSql = fs.readFileSync(CONFIG.schemaFilePath, 'utf-8');
       execFileSync(this.sqliteBin, [this.dbPath], {
         input: schemaSql,

@@ -1,27 +1,17 @@
-﻿{
-    "schema_version":  "2.1.2",
-    "package_name":  "com.nextai.technology.calmrelax",
-    "asset_pack":  "nextai_pack_v1",
-    "brand":  "NextAI Technology (nextai.technology | nextai.solution | nextai.global)",
-    "index":  16,
-    "folder":  "16_air_hockey_glow",
-    "id":  "air_hockey_glow",
-    "title_vi":  "Khúc Côn Cầu Trên Không 2P / AI",
-    "title_en":  "Neon Glow Air Hockey (2P \u0026 AI)",
-    "category":  "MINI_2P",
-    "icon":  "🏒",
-    "accent_color":  "#48DBFB",
-    "physics_mode":  "60FPS Elastic Puck Collision + AI Defense/Attack",
-    "asmr_profile":  "Crisp Acrylic Puck Bounce \u0026 Neon Goal Horn",
-    "haptic_ms":  24,
-    "avg_session_sec":  270,
-    "unlock_type":  "FREE",
-    "controls_hint":  "Di chuyển tay cầm phát sáng phía dưới để đỡ và đánh đĩa Puck vào khung thành đối phương.",
-    "admob_test_ids":  {
-                           "banner":  "ca-app-pub-3940256099942544/6300978111",
-                           "interstitial":  "ca-app-pub-3940256099942544/1033173712",
-                           "rewarded":  "ca-app-pub-3940256099942544/5224354917",
-                           "native_advanced":  "ca-app-pub-3940256099942544/2247696110",
-                           "app_open":  "ca-app-pub-3940256099942544/9257395921"
-                       }
+{
+  "toyId": 16,
+  "folder": "16_air_hockey_glow",
+  "toyCode": "air_hockey_glow",
+  "titleVi": "Khúc Côn Cầu Trên Không",
+  "titleEn": "Glow Air Hockey 2P",
+  "categoryCode": "MINI_2P",
+  "assetPack": "nextai_pack_v1",
+  "applicationId": "com.nextai.technology.calmrelax",
+  "physicsMode": "2D_Circle_Elastic_Physics",
+  "asmrSoundBank": "puck_hit.bank",
+  "wavFile": "puck_hit.wav",
+  "thumbFile": "thumb.png",
+  "iconFile": "icon.svg",
+  "unlockType": "FREE",
+  "avgSessionSec": 188.4
 }

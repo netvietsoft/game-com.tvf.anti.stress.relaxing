@@ -1,27 +1,17 @@
-﻿{
-    "schema_version":  "2.1.2",
-    "package_name":  "com.nextai.technology.calmrelax",
-    "asset_pack":  "nextai_pack_v1",
-    "brand":  "NextAI Technology (nextai.technology | nextai.solution | nextai.global)",
-    "index":  14,
-    "folder":  "14_shredder_machine_asmr",
-    "id":  "shredder_machine_asmr",
-    "title_vi":  "Máy Nghiền Tài Liệu \u0026 Đồ Vật",
-    "title_en":  "Industrial ASMR Twin-Roller Shredder",
-    "category":  "SLICING",
-    "icon":  "🗑️",
-    "accent_color":  "#FECA57",
-    "physics_mode":  "Dual Counter-Rotating Gear Teeth + Strip Particle Emitter",
-    "asmr_profile":  "Rhythmic Mechanical Crunch \u0026 Paper/Can Tearing",
-    "haptic_ms":  20,
-    "avg_session_sec":  215,
-    "unlock_type":  "REWARDED",
-    "controls_hint":  "Nhấn giữ hoặc kéo vật phẩm vào khe trục xoay để máy nghiền cắt nhỏ thành hàng chục mảnh vụn.",
-    "admob_test_ids":  {
-                           "banner":  "ca-app-pub-3940256099942544/6300978111",
-                           "interstitial":  "ca-app-pub-3940256099942544/1033173712",
-                           "rewarded":  "ca-app-pub-3940256099942544/5224354917",
-                           "native_advanced":  "ca-app-pub-3940256099942544/2247696110",
-                           "app_open":  "ca-app-pub-3940256099942544/9257395921"
-                       }
+{
+  "toyId": 14,
+  "folder": "14_shredder_machine_asmr",
+  "toyCode": "shredder_machine_asmr",
+  "titleVi": "Máy Nghiền Tài Liệu & Đồ Vật",
+  "titleEn": "ASMR Industrial Shredder",
+  "categoryCode": "SLICING",
+  "assetPack": "nextai_pack_v1",
+  "applicationId": "com.nextai.technology.calmrelax",
+  "physicsMode": "Strip_Mesh_Generator",
+  "asmrSoundBank": "shredder_grind.bank",
+  "wavFile": "shredder_grind.wav",
+  "thumbFile": "thumb.png",
+  "iconFile": "icon.svg",
+  "unlockType": "REWARDED_AD",
+  "avgSessionSec": 148.9
 }

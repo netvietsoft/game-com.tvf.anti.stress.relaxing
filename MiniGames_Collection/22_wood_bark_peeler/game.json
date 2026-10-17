@@ -1,0 +1,17 @@
+{
+  "toyId": 22,
+  "folder": "22_wood_bark_peeler",
+  "toyCode": "wood_bark_peeler",
+  "titleVi": "Bào Vỏ Gỗ Tròn ASMR",
+  "titleEn": "ASMR Wood Turning & Bark Peeler",
+  "categoryCode": "SLICING",
+  "assetPack": "nextai_pack_v1",
+  "applicationId": "com.nextai.technology.calmrelax",
+  "physicsMode": "Cylindrical_Lathe_Shaving",
+  "asmrSoundBank": "wood_scrape.bank",
+  "wavFile": "wood_scrape.wav",
+  "thumbFile": "thumb.png",
+  "iconFile": "icon.svg",
+  "unlockType": "FREE",
+  "avgSessionSec": 165.4
+}

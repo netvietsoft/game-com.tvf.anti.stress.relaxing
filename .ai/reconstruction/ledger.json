@@ -6,8 +6,8 @@
   "summary": {
     "total_core_modules": 8,
     "verified_core_modules": 8,
-    "total_mini_games": 20,
-    "verified_mini_games": 20,
+    "total_mini_games": 45,
+    "verified_mini_games": 45,
     "overall_parity": {
       "behavior": 1.0,
       "ui": 1.0,

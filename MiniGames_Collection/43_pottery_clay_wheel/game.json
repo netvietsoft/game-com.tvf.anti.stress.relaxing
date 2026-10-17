@@ -1,0 +1,17 @@
+{
+  "toyId": 43,
+  "folder": "43_pottery_clay_wheel",
+  "toyCode": "pottery_clay_wheel",
+  "titleVi": "Chuốt Gốm & Tô Màu Bình Hoa",
+  "titleEn": "3D Ceramic Pottery Wheel Sculpt",
+  "categoryCode": "SLIME",
+  "assetPack": "nextai_pack_v1",
+  "applicationId": "com.nextai.technology.calmrelax",
+  "physicsMode": "Symmetric_Radial_Profile_Lathe",
+  "asmrSoundBank": "clay_spin.bank",
+  "wavFile": "clay_spin.wav",
+  "thumbFile": "thumb.png",
+  "iconFile": "icon.svg",
+  "unlockType": "REWARDED_AD",
+  "avgSessionSec": 189
+}

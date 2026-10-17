@@ -1,27 +1,17 @@
-﻿{
-    "schema_version":  "2.1.2",
-    "package_name":  "com.nextai.technology.calmrelax",
-    "asset_pack":  "nextai_pack_v1",
-    "brand":  "NextAI Technology (nextai.technology | nextai.solution | nextai.global)",
-    "index":  3,
-    "folder":  "03_super_slime_galaxy",
-    "id":  "super_slime_galaxy",
-    "title_vi":  "Super Slime Ngân Hà",
-    "title_en":  "Galaxy Glitter Slime Simulator",
-    "category":  "SLIME",
-    "icon":  "🌌",
-    "accent_color":  "#6952F5",
-    "physics_mode":  "2D Hooke Spring-Mesh Deformation + Starlight Particles",
-    "asmr_profile":  "Bandpass Resonant Squish \u0026 Viscous Bubble Stretch",
-    "haptic_ms":  15,
-    "avg_session_sec":  240,
-    "unlock_type":  "FREE",
-    "controls_hint":  "Nhấn giữ và kéo tay trên bề mặt Slime ngân hà để nhào nặn, kéo giãn lưới đàn hồi và tạo hạt kim tuyến.",
-    "admob_test_ids":  {
-                           "banner":  "ca-app-pub-3940256099942544/6300978111",
-                           "interstitial":  "ca-app-pub-3940256099942544/1033173712",
-                           "rewarded":  "ca-app-pub-3940256099942544/5224354917",
-                           "native_advanced":  "ca-app-pub-3940256099942544/2247696110",
-                           "app_open":  "ca-app-pub-3940256099942544/9257395921"
-                       }
+{
+  "toyId": 3,
+  "folder": "03_super_slime_galaxy",
+  "toyCode": "super_slime_galaxy",
+  "titleVi": "Super Slime Ngân Hà",
+  "titleEn": "Galaxy Super Slime Simulator",
+  "categoryCode": "SLIME",
+  "assetPack": "nextai_pack_v1",
+  "applicationId": "com.nextai.technology.calmrelax",
+  "physicsMode": "Fluid_RenderTexture_Shader",
+  "asmrSoundBank": "slime_stretch.bank",
+  "wavFile": "slime_stretch.wav",
+  "thumbFile": "thumb.png",
+  "iconFile": "icon.svg",
+  "unlockType": "FREE",
+  "avgSessionSec": 210.4
 }

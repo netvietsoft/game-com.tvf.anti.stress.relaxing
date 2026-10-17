@@ -1,0 +1,17 @@
+{
+  "toyId": 40,
+  "folder": "40_water_sort_tubes",
+  "toyCode": "water_sort_tubes",
+  "titleVi": "Rót Nước Phân Màu Ống Nghiệm",
+  "titleEn": "Color Water Sort Test Tubes",
+  "categoryCode": "SLIME",
+  "assetPack": "nextai_pack_v1",
+  "applicationId": "com.nextai.technology.calmrelax",
+  "physicsMode": "LIFO_Liquid_Column_Transfer",
+  "asmrSoundBank": "water_pour.bank",
+  "wavFile": "water_pour.wav",
+  "thumbFile": "thumb.png",
+  "iconFile": "icon.svg",
+  "unlockType": "FREE",
+  "avgSessionSec": 224
+}

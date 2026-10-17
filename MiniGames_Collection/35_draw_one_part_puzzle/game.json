@@ -1,0 +1,17 @@
+{
+  "toyId": 35,
+  "folder": "35_draw_one_part_puzzle",
+  "toyCode": "draw_one_part_puzzle",
+  "titleVi": "Vẽ Thêm Một Phần DOP",
+  "titleEn": "Draw One Part Missing Shape",
+  "categoryCode": "ZEN",
+  "assetPack": "nextai_pack_v1",
+  "applicationId": "com.nextai.technology.calmrelax",
+  "physicsMode": "Waypoint_Contour_Recognition",
+  "asmrSoundBank": "magic_chime.bank",
+  "wavFile": "magic_chime.wav",
+  "thumbFile": "thumb.png",
+  "iconFile": "icon.svg",
+  "unlockType": "FREE",
+  "avgSessionSec": 141.2
+}

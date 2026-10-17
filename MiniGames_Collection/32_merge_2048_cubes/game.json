@@ -1,0 +1,17 @@
+{
+  "toyId": 32,
+  "folder": "32_merge_2048_cubes",
+  "toyCode": "merge_2048_cubes",
+  "titleVi": "Ghép Số 2048 Phát Sáng",
+  "titleEn": "Neon 2048 Number Cube Merge",
+  "categoryCode": "MINI_2P",
+  "assetPack": "nextai_pack_v1",
+  "applicationId": "com.nextai.technology.calmrelax",
+  "physicsMode": "Matrix_Slide_PowerOfTwo_Merge",
+  "asmrSoundBank": "cube_merge.bank",
+  "wavFile": "cube_merge.wav",
+  "thumbFile": "thumb.png",
+  "iconFile": "icon.svg",
+  "unlockType": "FREE",
+  "avgSessionSec": 215
+}

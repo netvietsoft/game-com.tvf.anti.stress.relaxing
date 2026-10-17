@@ -1,0 +1,17 @@
+{
+  "toyId": 34,
+  "folder": "34_carrot_veggie_chop",
+  "toyCode": "carrot_veggie_chop",
+  "titleVi": "Thái Cà Rốt & Rau Củ ASMR",
+  "titleEn": "Rapid Veggie Cleaver Chopping",
+  "categoryCode": "SLICING",
+  "assetPack": "nextai_pack_v1",
+  "applicationId": "com.nextai.technology.calmrelax",
+  "physicsMode": "Conveyor_CrossSection_Slice",
+  "asmrSoundBank": "veggie_chop.bank",
+  "wavFile": "veggie_chop.wav",
+  "thumbFile": "thumb.png",
+  "iconFile": "icon.svg",
+  "unlockType": "FREE",
+  "avgSessionSec": 136.8
+}

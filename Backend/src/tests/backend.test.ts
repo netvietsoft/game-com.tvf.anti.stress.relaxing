@@ -61,11 +61,11 @@ async function runTests() {
     assert.strictEqual(cfg.data.configs.ads_configuration.value.adFormats.interstitial.firstShowDelay, 30);
     console.log('[PASS] Test 2: /configs/v1/apps/:appId Dynamic Waterfall & Sliding Window AdRules verified');
 
-    // Test 3: 20 Relaxing Toys & 5 Categories
+    // Test 3: 45 Relaxing Toys & 5 Categories
     const toys = await requestJson(port, 'GET', '/api/v1/toys');
     assert.strictEqual(toys.status, 200);
-    assert.strictEqual(toys.data.toys.length, 20);
-    console.log('[PASS] Test 3: /api/v1/toys returned all 20 ASMR toys in nextai_pack_v1');
+    assert.strictEqual(toys.data.toys.length, 45);
+    console.log('[PASS] Test 3: /api/v1/toys returned all 45 ASMR toys in nextai_pack_v1');
 
     // Test 4: Telemetry Event Ingestion
     const ingest = await requestJson(port, 'POST', '/ingest/v1/events', {

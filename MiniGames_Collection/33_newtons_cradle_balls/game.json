@@ -1,0 +1,17 @@
+{
+  "toyId": 33,
+  "folder": "33_newtons_cradle_balls",
+  "toyCode": "newtons_cradle_balls",
+  "titleVi": "Con Lắc Newton 5 Bi Thép",
+  "titleEn": "Newton Cradle Momentum Pendulum",
+  "categoryCode": "ZEN",
+  "assetPack": "nextai_pack_v1",
+  "applicationId": "com.nextai.technology.calmrelax",
+  "physicsMode": "Conservation_Momentum_Chain",
+  "asmrSoundBank": "steel_clack.bank",
+  "wavFile": "steel_clack.wav",
+  "thumbFile": "thumb.png",
+  "iconFile": "icon.svg",
+  "unlockType": "FREE",
+  "avgSessionSec": 142
+}

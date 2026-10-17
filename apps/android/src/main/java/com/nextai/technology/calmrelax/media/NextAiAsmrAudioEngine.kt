@@ -17,8 +17,8 @@ import kotlin.math.sin
 import kotlin.random.Random
 
 /**
- * Low-latency PCM AudioTrack ASMR Synthesizer & Haptic Feedback Controller.
- * Implements pitch modulation in [0.94f, 1.08f] and harmonic synthesis.
+ * Low-latency PCM AudioTrack ASMR Synthesizer & WAV/BANK Asset Player.
+ * Implements pitch modulation in [0.94f, 1.08f], asset-packed PCM16 WAV playback, and harmonic synthesis.
  */
 class NextAiAsmrAudioEngine(private val context: Context) {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
@@ -39,6 +39,51 @@ class NextAiAsmrAudioEngine(private val context: Context) {
                 vib.vibrate(durationMs)
             }
         } catch (_: Exception) {
+        }
+    }
+
+    fun playToyAssetSound(
+        wavAssetPath: String,
+        fallbackFreqHz: Float = 280f,
+        soundEnabled: Boolean = true,
+        hapticEnabled: Boolean = true
+    ) {
+        if (hapticEnabled) triggerHapticPulse(16L)
+        if (!soundEnabled) return
+        val pitch = computeRandomPitchMultiplier()
+        scope.launch {
+            try {
+                val bytes = context.assets.open(wavAssetPath).use { it.readBytes() }
+                if (bytes.size > 44) {
+                    val pcmPayloadSize = bytes.size - 44
+                    val targetPlaySize = pcmPayloadSize.coerceAtMost(44100) // cap to ~0.5s for snappy ASMR response
+                    val sampleRate = (44100 * pitch).toInt().coerceIn(16000, 48000)
+                    val track = AudioTrack.Builder()
+                        .setAudioAttributes(
+                            AudioAttributes.Builder()
+                                .setUsage(AudioAttributes.USAGE_GAME)
+                                .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
+                                .build()
+                        )
+                        .setAudioFormat(
+                            AudioFormat.Builder()
+                                .setEncoding(AudioFormat.ENCODING_PCM_16BIT)
+                                .setSampleRate(sampleRate)
+                                .setChannelMask(AudioFormat.CHANNEL_OUT_MONO)
+                                .build()
+                        )
+                        .setBufferSizeInBytes(targetPlaySize)
+                        .setTransferMode(AudioTrack.MODE_STATIC)
+                        .build()
+                    track.write(bytes, 44, targetPlaySize)
+                    track.play()
+                    Thread.sleep(320L)
+                    track.release()
+                    return@launch
+                }
+            } catch (_: Exception) {
+            }
+            playAsmrPop(fallbackFreqHz, soundEnabled = true, hapticEnabled = false)
         }
     }
 

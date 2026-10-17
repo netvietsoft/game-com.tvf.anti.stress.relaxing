@@ -1,0 +1,17 @@
+{
+  "toyId": 25,
+  "folder": "25_mini_piano_keyboard",
+  "toyCode": "mini_piano_keyboard",
+  "titleVi": "Đàn Piano Mini Đa Sắc",
+  "titleEn": "Rainbow Mini Piano Synthesizer",
+  "categoryCode": "ZEN",
+  "assetPack": "nextai_pack_v1",
+  "applicationId": "com.nextai.technology.calmrelax",
+  "physicsMode": "Polyphonic_Envelope_Synth",
+  "asmrSoundBank": "piano_chord.bank",
+  "wavFile": "piano_chord.wav",
+  "thumbFile": "thumb.png",
+  "iconFile": "icon.svg",
+  "unlockType": "FREE",
+  "avgSessionSec": 208
+}
