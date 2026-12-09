@@ -1,37 +1,62 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>NextAI Calm & Relax — Kệ Gỗ 45 Mini-Games ASMR (1:1 Original Wooden Shelf & Stage Edition)</title>
+  <link rel="icon" type="image/png" href="assets/thumbs/ui_btn_home.png" />
+  <title>Mini Games: Calm &amp; Relax</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; }
     html, body {
       width: 100%;
       height: 100%;
-      background: #3A1F0B;
+      background: #1C0D04;
       color: #FFF8E7;
       font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-      overflow-x: hidden;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
     /* ============================================================================
-       MODE 1: 100% FULL-SCREEN EDGE-TO-EDGE WOODEN BOOKCASE (play_cdn_08.jpg)
-       Zero headers, zero search bars, zero category pills, zero card borders!
+       STRICT 9:16 MOBILE PORTRAIT FRAME
+       ============================================================================ */
+    #mobilePortraitFrame {
+      position: relative;
+      width: min(100vw, calc(100vh * 9 / 16));
+      max-width: 450px;
+      height: 100vh;
+      background: #5D3415;
+      overflow: hidden;
+      box-shadow: 0 0 64px rgba(0,0,0,0.92);
+    }
+    @media (max-width: 500px) {
+      #mobilePortraitFrame {
+        width: 100vw;
+        max-width: 100vw;
+        height: 100vh;
+        box-shadow: none;
+      }
+    }
+
+    /* ============================================================================
+       MODE 1: ORIGINAL WOODEN SHELF (play_cdn_08 + utd_cdn_07 + utd_cdn_15)
        ============================================================================ */
     #homeShelfView {
       width: 100%;
-      max-width: 720px;
-      margin: 0 auto;
-      min-height: 100vh;
-      background: #4A2810;
-      position: relative;
-      box-shadow: 0 0 60px rgba(0,0,0,0.85);
+      height: 100%;
+      overflow-y: auto;
+      overflow-x: hidden;
+      background: #5D3415;
+      scrollbar-width: none;
+    }
+    #homeShelfView::-webkit-scrollbar {
+      display: none;
     }
     .shelf-row-strip {
       position: relative;
       width: 100%;
-      aspect-ratio: 1242 / 368;
       display: block;
       overflow: hidden;
       background: #5D3415;
@@ -52,130 +77,38 @@
       flex: 1;
       height: 100%;
       cursor: pointer;
-      transition: background 0.12s;
     }
     .shelf-hitbox:active {
-      background: rgba(255, 224, 130, 0.18);
-    }
-    .floating-shelf-gear {
-      position: fixed;
-      top: 14px;
-      left: max(14px, calc(50% - 346px));
-      width: 48px;
-      height: 48px;
-      border-radius: 12px;
-      border: none;
-      background: transparent;
-      cursor: pointer;
-      z-index: 40;
-      opacity: 0.9;
-      padding: 0;
-    }
-    .floating-shelf-gear img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      border-radius: 12px;
+      background: rgba(255, 236, 179, 0.14);
     }
 
     /* ============================================================================
-       MODE 2: 100% FULL-SCREEN IN-GAME STAGE (play_cdn_02..07 & utd_cdn_01..14)
+       MODE 2: ORIGINAL FULL-SCREEN 9:16 IN-GAME STAGE
        ============================================================================ */
     #inGameStageView {
       display: none;
-      position: fixed;
+      position: absolute;
       inset: 0;
       width: 100%;
-      max-width: 720px;
-      margin: 0 auto;
-      height: 100vh;
-      background: #5D3415 url('assets/thumbs/bg_wood_plank.jpg') center/cover no-repeat;
+      height: 100%;
+      background: #5D3415;
       z-index: 50;
       overflow: hidden;
-      box-shadow: 0 0 60px rgba(0,0,0,0.9);
     }
-    /* Top HUD Overlay: Left Gear, Center Score/Level Pill + Orange Bar, Right Home */
-    .stage-hud-top {
-      position: absolute;
-      top: 18px;
-      left: 18px;
-      right: 18px;
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      z-index: 70;
-      pointer-events: none;
-    }
-    .hud-wood-btn {
-      width: 56px;
-      height: 56px;
-      border-radius: 12px;
-      border: none;
-      background: transparent;
-      cursor: pointer;
-      pointer-events: auto;
-      padding: 0;
-      transition: transform 0.12s;
-    }
-    .hud-wood-btn:active { transform: scale(0.92); }
-    .hud-wood-btn img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      border-radius: 12px;
-    }
-    .hud-center-box {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      margin-top: 4px;
-    }
-    .hud-score-pill {
-      min-width: 104px;
-      height: 38px;
-      padding: 0 18px;
-      border-radius: 10px;
-      background: rgba(43, 22, 8, 0.78);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #FFFFFF;
-      font-size: 1.2rem;
-      font-weight: 900;
-    }
-    .hud-progress-track {
-      margin-top: 10px;
-      width: 196px;
-      height: 13px;
-      border-radius: 7px;
-      background: #5D5650;
-      border: 1px solid #3A2210;
-      overflow: hidden;
-    }
-    .hud-progress-fill {
-      height: 100%;
-      width: 32%;
-      border-radius: 7px;
-      background: linear-gradient(90deg, #F59E0B, #FBBF24);
-      transition: width 0.2s ease;
-    }
-
-    /* Center Stitched 3D Stage & Interactive Canvas Overlay */
     .stage-center-area {
       position: absolute;
       inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      width: 100%;
+      height: 100%;
       z-index: 55;
     }
     #stageBackdropImg {
-      max-width: 94%;
-      max-height: 76vh;
-      object-fit: contain;
-      border-radius: 18px;
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: fill;
       pointer-events: none;
-      transition: transform 0.15s ease;
     }
     #hubCanvas {
       position: absolute;
@@ -187,22 +120,38 @@
       z-index: 60;
     }
 
-    /* Bottom Wooden Selector Tray (Pop-It 3 Shapes, Soap 4 Bars, Dalgona 4 Tins, Chalk Ledge, Weapons) */
+    /* Transparent Hitboxes over Native Top-Left Gear and Top-Right Home Icons */
+    .stage-hud-top {
+      position: absolute;
+      top: 1.4%;
+      left: 2.5%;
+      right: 2.5%;
+      height: 8.8%;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      z-index: 75;
+      pointer-events: none;
+    }
+    .hud-wood-btn {
+      width: 16%;
+      height: 100%;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      pointer-events: auto;
+      padding: 0;
+    }
+
+    /* Transparent Hitboxes over Native Bottom Variant Tray */
     .stage-bottom-tray {
       position: absolute;
       left: 0;
       right: 0;
       bottom: 0;
-      aspect-ratio: 900 / 280;
-      z-index: 68;
+      height: 17%;
+      z-index: 70;
       display: none;
-    }
-    .stage-bottom-tray img {
-      width: 100%;
-      height: 100%;
-      object-fit: fill;
-      display: block;
-      pointer-events: none;
     }
     .tray-hitboxes {
       position: absolute;
@@ -214,228 +163,237 @@
       height: 100%;
       cursor: pointer;
     }
-    .stage-calligraphy-title {
-      position: absolute;
-      bottom: 36px;
-      left: 16px;
-      right: 16px;
-      text-align: center;
-      font-family: Georgia, 'Times New Roman', serif;
-      font-size: 2rem;
-      font-weight: 900;
-      color: #FFE4B5;
-      text-shadow: 0 4px 12px rgba(0,0,0,0.65);
-      z-index: 65;
-      pointer-events: none;
-    }
 
-    /* Settings & Quick 45-Game Modal */
+    /* Clean Original Wooden Settings Dialog */
     #settingsModal {
       display: none;
-      position: fixed;
+      position: absolute;
       inset: 0;
-      background: rgba(0,0,0,0.75);
+      background: rgba(0,0,0,0.65);
       z-index: 100;
       align-items: center;
       justify-content: center;
-      padding: 16px;
+      padding: 24px;
     }
     .modal-card {
-      width: 100%;
-      max-width: 540px;
-      max-height: 86vh;
-      overflow-y: auto;
-      background: linear-gradient(180deg, #6B3E1C, #3E220D);
-      border: 3px solid #D99B52;
+      width: 84%;
+      max-width: 310px;
+      background: linear-gradient(180deg, #8D5524, #5D3415);
+      border: 4px solid #C68642;
       border-radius: 22px;
-      padding: 18px;
-    }
-    .quick-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      margin-top: 10px;
-      max-height: 320px;
-      overflow-y: auto;
-      background: #2A1507;
-      padding: 8px;
-      border-radius: 12px;
-    }
-    .quick-item {
-      background: #4E2A10;
-      color: #FFF8E7;
-      border: 1px solid #A96E34;
-      border-radius: 8px;
-      padding: 7px 6px;
-      font-size: 0.75rem;
-      font-weight: 700;
-      cursor: pointer;
+      padding: 20px 18px;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.65);
       text-align: center;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
     }
-    .quick-item:hover { background: #D97706; }
+    .modal-title {
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: #FFF8E7;
+      letter-spacing: 0.05em;
+      margin-bottom: 16px;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+    }
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(45, 22, 8, 0.55);
+      padding: 11px 14px;
+      border-radius: 12px;
+      margin-bottom: 10px;
+      font-weight: 800;
+      font-size: 1rem;
+    }
+    .toggle-btn {
+      min-width: 68px;
+      padding: 6px 14px;
+      border-radius: 8px;
+      border: 2px solid #FFE082;
+      background: #2E7D32;
+      color: #FFFFFF;
+      font-weight: 900;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .btn-ok {
+      margin-top: 8px;
+      width: 100%;
+      padding: 10px;
+      border-radius: 12px;
+      border: 2px solid #FFE082;
+      background: #D97706;
+      color: #FFFFFF;
+      font-weight: 900;
+      font-size: 1.05rem;
+      cursor: pointer;
+    }
   </style>
 </head>
 <body>
 
-  <!-- MODE 1: 100% FULL-SCREEN SEAMLESS WOODEN BOOKCASE -->
-  <div id="homeShelfView">
-    <div id="shelfRowsContainer"></div>
-  </div>
+  <div id="mobilePortraitFrame">
+    <!-- MODE 1: ORIGINAL WOODEN SHELF -->
+    <div id="homeShelfView">
+      <div id="shelfRowsContainer"></div>
+    </div>
 
-  <!-- MODE 2: 100% FULL-SCREEN IN-GAME STAGE -->
-  <div id="inGameStageView">
-    <div class="stage-hud-top">
-      <button class="hud-wood-btn" id="btnStageSettings" title="Cài đặt">
-        <img src="assets/thumbs/ui_btn_settings.png" alt="Settings" />
-      </button>
-      <div class="hud-center-box">
-        <div class="hud-score-pill" id="hudScoreText">12</div>
-        <div class="hud-progress-track">
-          <div class="hud-progress-fill" id="hudProgressBar"></div>
+    <!-- MODE 2: ORIGINAL FULL-SCREEN 9:16 IN-GAME STAGE -->
+    <div id="inGameStageView">
+      <div class="stage-hud-top">
+        <button class="hud-wood-btn" id="btnStageSettings" aria-label="Settings"></button>
+        <button class="hud-wood-btn" id="btnReturnHome" aria-label="Home"></button>
+      </div>
+
+      <div class="stage-center-area">
+        <img id="stageBackdropImg" src="assets/stages/toy_stage_01.jpg" alt="Game Stage" />
+        <canvas id="hubCanvas" width="720" height="1280"></canvas>
+      </div>
+
+      <div class="stage-bottom-tray" id="stageBottomTray">
+        <div class="tray-hitboxes" id="trayHitboxes"></div>
+      </div>
+
+      <audio id="hubWavPlayer" src="assets/audio/popit_pop.wav" preload="auto"></audio>
+    </div>
+
+    <!-- CLEAN WOODEN SETTINGS POPUP -->
+    <div id="settingsModal">
+      <div class="modal-card">
+        <div class="modal-title">SETTINGS</div>
+        <div class="setting-row">
+          <span>Sound</span>
+          <button class="toggle-btn" id="btnToggleSound">ON</button>
         </div>
+        <div class="setting-row">
+          <span>Music</span>
+          <button class="toggle-btn" id="btnToggleMusic">ON</button>
+        </div>
+        <div class="setting-row">
+          <span>Vibration</span>
+          <button class="toggle-btn" id="btnToggleHaptic">ON</button>
+        </div>
+        <button class="btn-ok" id="btnCloseModal">OK</button>
       </div>
-      <button class="hud-wood-btn" id="btnReturnHome" title="Về Kệ Gỗ">
-        <img src="assets/thumbs/ui_btn_home.png" alt="Home" />
-      </button>
-    </div>
-
-    <div class="stage-center-area">
-      <img id="stageBackdropImg" src="assets/stages/stage_popit_octagon.jpg" alt="3D Game Stage" />
-      <canvas id="hubCanvas" width="720" height="1280"></canvas>
-    </div>
-
-    <div class="stage-calligraphy-title" id="stageCalligraphy"></div>
-
-    <div class="stage-bottom-tray" id="stageBottomTray">
-      <img id="trayImg" src="assets/stages/tray_popit_3shapes.jpg" alt="Variant Tray" />
-      <div class="tray-hitboxes" id="trayHitboxes"></div>
-    </div>
-
-    <audio id="hubWavPlayer" src="assets/audio/popit_pop.wav" preload="auto"></audio>
-  </div>
-
-  <!-- SETTINGS & 45-GAME QUICK JUMP MODAL -->
-  <div id="settingsModal">
-    <div class="modal-card">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-        <h3 style="font-size:1.1rem;">⚙️ Cài Đặt & Danh Mục 45 Game</h3>
-        <button id="btnCloseModal" style="background:none;border:none;color:#FFD54F;font-size:1.3rem;cursor:pointer;font-weight:bold;">✖</button>
-      </div>
-      <div style="display:flex;gap:8px;margin-bottom:12px;">
-        <button id="btnToggleSound" style="flex:1;padding:10px;border-radius:10px;border:none;background:#2E7D32;color:#fff;font-weight:bold;cursor:pointer;">🔊 Âm ASMR: BẬT</button>
-        <a id="btnOpenStandalone" href="../MiniGames_Collection/01_popit_rainbow_3d/index.html" style="flex:1;padding:10px;border-radius:10px;background:#D97706;color:#fff;font-weight:bold;text-align:center;text-decoration:none;font-size:0.85rem;">🔗 Mở Bản Riêng</a>
-      </div>
-      <p style="font-size:0.82rem;color:#FFE082;font-weight:bold;">Chọn nhanh 1 trong 45 Mini-Game trên Kệ Gỗ:</p>
-      <div class="quick-grid" id="quickGrid"></div>
     </div>
   </div>
 
   <script src="engine/nextai-asmr-engine.js"></script>
   <script>
-    const GAMES = [{"id":1,"folder":"01_popit_rainbow_3d","code":"popit_rainbow_3d","titleVi":"Pop It Fidget 3D Cầu Vồng","titleEn":"Rainbow Pop It Fidget 3D","cat":"FIDGET","physics":"Mesh_BlendShape_Raycast","bank":"popit_pop"},{"id":2,"folder":"02_soap_cutting_asmr","code":"soap_cutting_asmr","titleVi":"Cắt Xà Phòng ASMR","titleEn":"ASMR Soap Cutting 3D","cat":"SLICING","physics":"Voxel_Cube_Fracture","bank":"soap_slice"},{"id":3,"folder":"03_super_slime_galaxy","code":"super_slime_galaxy","titleVi":"Super Slime Ngân Hà","titleEn":"Slime ASMR","cat":"SLIME","physics":"Fluid_RenderTexture_Shader","bank":"slime_stretch"},{"id":4,"folder":"04_kalimba_zen_bowl","code":"kalimba_zen_bowl","titleVi":"Đàn Kalimba & Chuông Xoay","titleEn":"Zen Kalimba & Piano","cat":"ZEN","physics":"Harmonic_Pentatonic_Synth","bank":"kalimba_chime"},{"id":5,"folder":"05_bubble_wrap_pop","code":"bubble_wrap_pop","titleVi":"Bóp Màng Xốp Nổ","titleEn":"Soap Bubble Pop","cat":"FIDGET","physics":"Tactile_Grid_Collider","bank":"bubble_wrap_pop"},{"id":6,"folder":"06_kinetic_sand_slice","code":"kinetic_sand_slice","titleVi":"Cắt Cát Động Lực","titleEn":"Rainbow Vase Carving","cat":"SLICING","physics":"Procedural_Mesh_Slicer","bank":"sand_crunch"},{"id":7,"folder":"07_zen_mech_switch","code":"zen_mech_switch","titleVi":"Công Tắc Cơ Học Thư Giãn","titleEn":"Mechanical Zen Switch","cat":"FIDGET","physics":"HingeJoint_Rigidbody","bank":"mech_switch_click"},{"id":8,"folder":"08_hydraulic_press_3d","code":"hydraulic_press_3d","titleVi":"Máy Ép Thủy Lực","titleEn":"Hydraulic Press 3D","cat":"SLICING","physics":"SoftBody_Deform_Mesh","bank":"hydraulic_crush"},{"id":9,"folder":"09_fidget_spinner_neon","code":"fidget_spinner_neon","titleVi":"Con Quay Fidget Neon","titleEn":"Fidget Spinner 3D","cat":"FIDGET","physics":"Angular_Velocity_Torque","bank":"spinner_whir"},{"id":10,"folder":"10_magic_fluid_pond","code":"magic_fluid_pond","titleVi":"Hồ Chất Lỏng Phản Quang","titleEn":"Magic Fluid Pond","cat":"SLIME","physics":"Navier_Stokes_2D_Shader","bank":"water_ripple"},{"id":11,"folder":"11_bamboo_xylophone","code":"bamboo_xylophone","titleVi":"Đàn Gỗ & Ống Tre Nước","titleEn":"Bamboo Xylophone","cat":"ZEN","physics":"MultiTrack_Acoustic_Stream","bank":"bamboo_clack"},{"id":12,"folder":"12_crocodile_dentist","code":"crocodile_dentist","titleVi":"Khám Răng Cá Sấu","titleEn":"Tooth Relief ASMR","cat":"MINI_2P","physics":"Random_Index_Trigger","bank":"croc_snap"},{"id":13,"folder":"13_simple_dimple_keychain","code":"simple_dimple_keychain","titleVi":"Móc Khóa Simple Dimple","titleEn":"Simple Dimple Pop","cat":"FIDGET","physics":"Dual_Membrane_Flip","bank":"dimple_pop"},{"id":14,"folder":"14_shredder_machine_asmr","code":"shredder_machine_asmr","titleVi":"Máy Nghiền Tài Liệu","titleEn":"Paper Shredder ASMR","cat":"SLICING","physics":"Strip_Mesh_Generator","bank":"shredder_grind"},{"id":15,"folder":"15_tic_tac_toe_wooden","code":"tic_tac_toe_wooden","titleVi":"Cờ Caro Bảng Phấn","titleEn":"Chalkboard Tic Tac Toe","cat":"MINI_2P","physics":"Minimax_AI_Or_2P","bank":"wood_tap"},{"id":16,"folder":"16_air_hockey_glow","code":"air_hockey_glow","titleVi":"Khúc Côn Cầu 2P","titleEn":"Air Hockey 2P","cat":"MINI_2P","physics":"2D_Circle_Elastic_Physics","bank":"puck_hit"},{"id":17,"folder":"17_rain_thunder_soundboard","code":"rain_thunder_soundboard","titleVi":"Bàn Trộn Mưa & Sấm Thiền","titleEn":"Rain & Thunder Zen","cat":"ZEN","physics":"Ambient_4Track_Loop_Mixer","bank":"rain_thunder_loop"},{"id":18,"folder":"18_bean_squeeze_toy","code":"bean_squeeze_toy","titleVi":"Bóp Hạt Đậu Edamame","titleEn":"Bean Squeeze Toy","cat":"FIDGET","physics":"SpringJoint_Extrusion","bank":"bean_pop"},{"id":19,"folder":"19_glass_bulb_smash","code":"glass_bulb_smash","titleVi":"Đập Bóng Đèn Thủy Tinh","titleEn":"Glass Bulb Smash","cat":"SLICING","physics":"PreFractured_Voronoi_Cells","bank":"glass_shatter"},{"id":20,"folder":"20_claw_machine_plush","code":"claw_machine_plush","titleVi":"Máy Gắp Thú Bông 3D","titleEn":"Plush Claw Machine","cat":"MINI_2P","physics":"ArticulationBody_Claw","bank":"claw_servo"},{"id":21,"folder":"21_dalgona_cookie_carve","code":"dalgona_cookie_carve","titleVi":"Tách Kẹo Đường Dalgona","titleEn":"Dalgona Cookie","cat":"SLICING","physics":"Contour_Fracture_Needle","bank":"dalgona_crack"},{"id":22,"folder":"22_wood_bark_peeler","code":"wood_bark_peeler","titleVi":"Bào Vỏ Gỗ Tròn ASMR","titleEn":"Peel away your stress!","cat":"SLICING","physics":"Cylindrical_Lathe_Shaving","bank":"wood_scrape"},{"id":23,"folder":"23_watermelon_sword_slice","code":"watermelon_sword_slice","titleVi":"Chém Dưa Hấu Ninja","titleEn":"Watermelon Sword Slice","cat":"SLICING","physics":"Ballistic_Arc_Blade_Cut","bank":"fruit_slash"},{"id":24,"folder":"24_knife_hit_wood_target","code":"knife_hit_wood_target","titleVi":"Phóng Dao Khúc Gỗ","titleEn":"Knife Hit Wood Log","cat":"MINI_2P","physics":"Angular_Target_Pin_Collision","bank":"knife_thud"},{"id":25,"folder":"25_mini_piano_keyboard","code":"mini_piano_keyboard","titleVi":"Đàn Piano Cơ Mini","titleEn":"Mini Piano Keyboard","cat":"ZEN","physics":"Polyphonic_Envelope_Synth","bank":"piano_chord"},{"id":26,"folder":"26_mr_bullet_ricochet","code":"mr_bullet_ricochet","titleVi":"Điệp Viên Bắn Đạn Phản Xạ","titleEn":"Mr Bullet Ricochet","cat":"MINI_2P","physics":"Ray_Reflection_Bounce_2D","bank":"laser_ricochet"},{"id":27,"folder":"27_block_puzzle_jewel","code":"block_puzzle_jewel","titleVi":"Xếp Gạch Gỗ Khối Màu","titleEn":"Block Puzzle Blast","cat":"MINI_2P","physics":"Grid_Tetromino_Clear_8x8","bank":"block_snap"},{"id":28,"folder":"28_draw_save_stickman","code":"draw_save_stickman","titleVi":"Vẽ Nét Cứu Người Que","titleEn":"Draw Save Stickman","cat":"MINI_2P","physics":"Ink_Barrier_Particle_Shield","bank":"pencil_sketch"},{"id":29,"folder":"29_ice_cream_swirl_diy","code":"ice_cream_swirl_diy","titleVi":"Làm Kem Xoắn Cầu Vồng","titleEn":"Rainbow Swirl Ice Cream","cat":"SLIME","physics":"Helical_Ribbon_Extrusion","bank":"cream_swirl"},{"id":30,"folder":"30_one_line_glow_puzzle","code":"one_line_glow_puzzle","titleVi":"Nối Dòng Phát Sáng","titleEn":"One-Line Glow Puzzle","cat":"ZEN","physics":"Graph_Edge_Traversal_Check","bank":"glow_node"},{"id":31,"folder":"31_cup_pong_trickshot","code":"cup_pong_trickshot","titleVi":"Ném Bóng Vào Cốc","titleEn":"Cup Pong Trickshot","cat":"MINI_2P","physics":"Parabolic_Projectile_Cup_Rim","bank":"pingpong_bounce"},{"id":32,"folder":"32_merge_2048_cubes","code":"merge_2048_cubes","titleVi":"Ghép Khối Số 2048","titleEn":"2048 Merge Cubes","cat":"MINI_2P","physics":"Matrix_Slide_PowerOfTwo_Merge","bank":"cube_merge"},{"id":33,"folder":"33_newtons_cradle_balls","code":"newtons_cradle_balls","titleVi":"Con Lắc Bi Thép Newton","titleEn":"Newton's Cradle ASMR","cat":"ZEN","physics":"Conservation_Momentum_Chain","bank":"steel_clack"},{"id":34,"folder":"34_carrot_veggie_chop","code":"carrot_veggie_chop","titleVi":"Thái Cà Rốt & Rau Củ","titleEn":"Carrot & Cucumber Chop","cat":"SLICING","physics":"Conveyor_CrossSection_Slice","bank":"veggie_chop"},{"id":35,"folder":"35_draw_one_part_puzzle","code":"draw_one_part_puzzle","titleVi":"Vẽ Thêm Một Phần DOP","titleEn":"Draw One Part Puzzle","cat":"ZEN","physics":"Waypoint_Contour_Recognition","bank":"magic_chime"},{"id":36,"folder":"36_broken_screen_crack","code":"broken_screen_crack","titleVi":"Đập Vỡ Màn Hình Kính","titleEn":"Broken Screen Prank","cat":"SLICING","physics":"Radial_Spiderweb_Glass_Crack","bank":"screen_zap"},{"id":37,"folder":"37_bowling_3d_strike","code":"bowling_3d_strike","titleVi":"Ném Bóng Bowling 3D","titleEn":"Bowling Strike 3D","cat":"MINI_2P","physics":"RigidPin_Cascade_Knockdown","bank":"bowling_strike"},{"id":38,"folder":"38_sequin_heart_flip","code":"sequin_heart_flip","titleVi":"Vuốt Kim Sa Đổi Màu","titleEn":"Sequin Heart Flip","cat":"FIDGET","physics":"Directional_Scale_Matrix_Flip","bank":"sequin_shimmer"},{"id":39,"folder":"39_money_gun_shooter","code":"money_gun_shooter","titleVi":"Súng Bắn Tiền Đô La","titleEn":"Money Gun Shooter","cat":"FIDGET","physics":"Aerodynamic_Bill_Flutter_Emitter","bank":"cash_flutter"},{"id":40,"folder":"40_water_sort_tubes","code":"water_sort_tubes","titleVi":"Rót Nước Phân Màu","titleEn":"Water Sort Puzzle","cat":"SLIME","physics":"LIFO_Liquid_Column_Transfer","bank":"water_pour"},{"id":41,"folder":"41_chalkboard_neon_draw","code":"chalkboard_neon_draw","titleVi":"Vẽ Phấn Màu Bảng Đen","titleEn":"Chalkboard Neon Draw","cat":"ZEN","physics":"Granular_Chalk_Stroke_Eraser","bank":"chalk_stroke"},{"id":42,"folder":"42_billiards_8ball_pool","code":"billiards_8ball_pool","titleVi":"Bi-a Lỗ 8 Bóng","titleEn":"8-Ball Pool Table","cat":"MINI_2P","physics":"MultiBall_Cue_Pocket_Physics","bank":"billiard_clack"},{"id":43,"folder":"43_pottery_clay_wheel","code":"pottery_clay_wheel","titleVi":"Bàn Xoay Gốm Đất Sét","titleEn":"Pottery Clay Wheel","cat":"SLIME","physics":"Symmetric_Radial_Profile_Lathe","bank":"clay_spin"},{"id":44,"folder":"44_dunk_basketball_shot","code":"dunk_basketball_shot","titleVi":"Úp Rổ Bóng Rổ Lửa","titleEn":"Basketball Dunk Shoot","cat":"MINI_2P","physics":"Slingshot_Rim_Backboard_Physics","bank":"net_swish"},{"id":45,"folder":"45_time_bomb_defuse","code":"time_bomb_defuse","titleVi":"Gỡ Bom Hẹn Giờ","titleEn":"Time Bomb Defuse","cat":"FIDGET","physics":"Logic_Wire_Circuit_Countdown","bank":"bomb_tick"}];
-
-    const SHELF_ROWS = [
-      { img: 'assets/shelf_cells/shelf_row_01.jpg', ids: [1, 9, 21, 3] },
-      { img: 'assets/shelf_cells/shelf_row_02.jpg', ids: [27, 29, 13, 45] },
-      { img: 'assets/shelf_cells/shelf_row_03.jpg', ids: [43, 12, 30, 31] },
-      { img: 'assets/shelf_cells/shelf_row_04.jpg', ids: [14, 26, 15, 17] },
-      { img: 'assets/shelf_cells/shelf_row_05.jpg', ids: [22, 40, 2, 16] },
-      { img: 'assets/shelf_cells/shelf_row_06.jpg', ids: [41, 23, 31, 20] },
-      { img: 'assets/shelf_cells/shelf_row_07.jpg', ids: [23, 25, 13, 24] },
-      { img: 'assets/shelf_cells/shelf_row_08.jpg', ids: [27, 28, 29, 30] },
-      { img: 'assets/shelf_cells/shelf_row_09.jpg', ids: [31, 22, 5, 32] },
-      { img: 'assets/shelf_cells/shelf_row_10.jpg', ids: [33, 34, 12, 2] },
-      { img: 'assets/shelf_cells/shelf_row_11.jpg', ids: [35, 9, 36, 37] },
-      { img: 'assets/shelf_cells/shelf_row_12.jpg', ids: [38, 39, 7, 40] },
-      { img: 'assets/shelf_cells/shelf_row_13.jpg', ids: [41, 42, 43, 15] },
-      { img: 'assets/shelf_cells/shelf_row_14.jpg', ids: [4, 6, 11] },
-      { img: 'assets/shelf_cells/shelf_row_15.jpg', ids: [15, 18, 44] },
-      { img: 'assets/shelf_cells/shelf_row_16.jpg', ids: [36, 5, 19] },
-      { img: 'assets/shelf_cells/shelf_row_17.jpg', ids: [34, 13, 8] }
+    const GAMES = [
+      {"id":1,"folder":"01_popit_rainbow_3d","code":"popit_rainbow_3d","bank":"popit_pop","slots":3,"variants":["toy_stage_01.jpg","toy_stage_08.jpg","prop_popit_fries.jpg","prop_popit_unicorn.jpg","prop_popit_sodacan.jpg"]},
+      {"id":2,"folder":"02_soap_cutting_asmr","code":"soap_cutting_asmr","bank":"soap_slice","slots":4},
+      {"id":3,"folder":"03_super_slime_galaxy","code":"super_slime_galaxy","bank":"slime_stretch","slots":2,"variants":["toy_stage_03.jpg","toy_stage_10.jpg"]},
+      {"id":4,"folder":"04_kalimba_zen_bowl","code":"kalimba_zen_bowl","bank":"kalimba_chime"},
+      {"id":5,"folder":"05_bubble_wrap_pop","code":"bubble_wrap_pop","bank":"bubble_wrap_pop"},
+      {"id":6,"folder":"06_kinetic_sand_slice","code":"kinetic_sand_slice","bank":"sand_crunch"},
+      {"id":7,"folder":"07_zen_mech_switch","code":"zen_mech_switch","bank":"mech_switch_click"},
+      {"id":8,"folder":"08_hydraulic_press_3d","code":"hydraulic_press_3d","bank":"popit_pop","slots":3,"variants":["toy_stage_08.jpg","toy_stage_01.jpg","prop_popit_fries.jpg","prop_popit_unicorn.jpg","prop_popit_sodacan.jpg"]},
+      {"id":9,"folder":"09_fidget_spinner_neon","code":"fidget_spinner_neon","bank":"spinner_whir"},
+      {"id":10,"folder":"10_magic_fluid_pond","code":"magic_fluid_pond","bank":"water_ripple","slots":2,"variants":["toy_stage_10.jpg","toy_stage_03.jpg"]},
+      {"id":11,"folder":"11_bamboo_xylophone","code":"bamboo_xylophone","bank":"bamboo_clack"},
+      {"id":12,"folder":"12_crocodile_dentist","code":"crocodile_dentist","bank":"croc_snap"},
+      {"id":13,"folder":"13_simple_dimple_keychain","code":"simple_dimple_keychain","bank":"dimple_pop"},
+      {"id":14,"folder":"14_shredder_machine_asmr","code":"shredder_machine_asmr","bank":"shredder_grind"},
+      {"id":15,"folder":"15_tic_tac_toe_wooden","code":"tic_tac_toe_wooden","bank":"wood_tap","slots":4},
+      {"id":16,"folder":"16_air_hockey_glow","code":"air_hockey_glow","bank":"puck_hit"},
+      {"id":17,"folder":"17_rain_thunder_soundboard","code":"rain_thunder_soundboard","bank":"rain_thunder_loop"},
+      {"id":18,"folder":"18_bean_squeeze_toy","code":"bean_squeeze_toy","bank":"pingpong_bounce"},
+      {"id":19,"folder":"19_glass_bulb_smash","code":"glass_bulb_smash","bank":"glass_shatter"},
+      {"id":20,"folder":"20_claw_machine_plush","code":"claw_machine_plush","bank":"claw_servo"},
+      {"id":21,"folder":"21_dalgona_cookie_carve","code":"dalgona_cookie_carve","bank":"dalgona_crack","slots":4,"variants":["toy_stage_21.jpg","toy_stage_38.jpg","toy_stage_43.jpg"]},
+      {"id":22,"folder":"22_wood_bark_peeler","code":"wood_bark_peeler","bank":"wood_scrape"},
+      {"id":23,"folder":"23_watermelon_sword_slice","code":"watermelon_sword_slice","bank":"fruit_slash","slots":3},
+      {"id":24,"folder":"24_knife_hit_wood_target","code":"knife_hit_wood_target","bank":"knife_thud"},
+      {"id":25,"folder":"25_mini_piano_keyboard","code":"mini_piano_keyboard","bank":"piano_chord"},
+      {"id":26,"folder":"26_mr_bullet_ricochet","code":"mr_bullet_ricochet","bank":"laser_ricochet"},
+      {"id":27,"folder":"27_block_puzzle_jewel","code":"block_puzzle_jewel","bank":"block_snap"},
+      {"id":28,"folder":"28_draw_save_stickman","code":"draw_save_stickman","bank":"pencil_sketch"},
+      {"id":29,"folder":"29_ice_cream_swirl_diy","code":"ice_cream_swirl_diy","bank":"cream_swirl"},
+      {"id":30,"folder":"30_one_line_glow_puzzle","code":"one_line_glow_puzzle","bank":"glow_node"},
+      {"id":31,"folder":"31_cup_pong_trickshot","code":"cup_pong_trickshot","bank":"pingpong_bounce"},
+      {"id":32,"folder":"32_merge_2048_cubes","code":"merge_2048_cubes","bank":"cube_merge"},
+      {"id":33,"folder":"33_newtons_cradle_balls","code":"newtons_cradle_balls","bank":"steel_clack"},
+      {"id":34,"folder":"34_carrot_veggie_chop","code":"carrot_veggie_chop","bank":"veggie_chop"},
+      {"id":35,"folder":"35_draw_one_part_puzzle","code":"draw_one_part_puzzle","bank":"spinner_whir"},
+      {"id":36,"folder":"36_broken_screen_crack","code":"broken_screen_crack","bank":"screen_zap"},
+      {"id":37,"folder":"37_bowling_3d_strike","code":"bowling_3d_strike","bank":"cream_swirl"},
+      {"id":38,"folder":"38_sequin_heart_flip","code":"sequin_heart_flip","bank":"dalgona_crack","slots":4,"variants":["toy_stage_38.jpg","toy_stage_21.jpg","toy_stage_43.jpg"]},
+      {"id":39,"folder":"39_money_gun_shooter","code":"money_gun_shooter","bank":"cash_flutter"},
+      {"id":40,"folder":"40_water_sort_tubes","code":"water_sort_tubes","bank":"water_pour"},
+      {"id":41,"folder":"41_chalkboard_neon_draw","code":"chalkboard_neon_draw","bank":"chalk_stroke"},
+      {"id":42,"folder":"42_billiards_8ball_pool","code":"billiards_8ball_pool","bank":"billiard_clack"},
+      {"id":43,"folder":"43_pottery_clay_wheel","code":"pottery_clay_wheel","bank":"dalgona_crack"},
+      {"id":44,"folder":"44_dunk_basketball_shot","code":"dunk_basketball_shot","bank":"net_swish"},
+      {"id":45,"folder":"45_time_bomb_defuse","code":"time_bomb_defuse","bank":"bomb_tick"}
     ];
 
-    const STAGE_CONFIG = {
-      1:  { stage: 'assets/stages/stage_popit_octagon.jpg', tray: 'assets/stages/tray_popit_3shapes.jpg', slots: 3, variants: ['assets/stages/stage_popit_octagon.jpg','assets/stages/prop_popit_fries.jpg','assets/stages/prop_popit_unicorn.jpg','assets/stages/prop_popit_sodacan.jpg'] },
-      2:  { stage: 'assets/stages/stage_soap_rainbow.jpg', tray: 'assets/stages/tray_soap_4bars.jpg', slots: 4, levelMode: true },
-      3:  { stage: 'assets/stages/stage_slime_phone.jpg', variants: ['assets/stages/stage_slime_phone.jpg','assets/stages/stage_slime_purple.jpg'] },
-      12: { stage: 'assets/stages/stage_crocodile_3d.jpg', title: 'Tooth Relief ASMR' },
-      13: { stage: 'assets/stages/stage_popit_square.jpg', tray: 'assets/stages/tray_popit_3shapes.jpg', slots: 3 },
-      15: { stage: 'assets/stages/stage_tictactoe_chalkboard.jpg', tray: 'assets/stages/tray_chalk_eraser.jpg', slots: 4, bg: '#1B3B2B' },
-      21: { stage: 'assets/stages/stage_dalgona_umbrella.jpg', tray: 'assets/stages/tray_dalgona_4tins.jpg', slots: 4, variants: ['assets/stages/stage_dalgona_umbrella.jpg','assets/stages/stage_dalgona_heart.jpg'], title: 'Dalgona Cookie' },
-      22: { stage: 'assets/stages/stage_wood_peeler.jpg', title: 'Peel away your stress!' },
-      23: { stage: 'assets/stages/stage_watermelon_swords.jpg', tray: 'assets/stages/tray_weapons_3.jpg', slots: 3 },
-      25: { stage: 'assets/stages/stage_laptop_keyboard.jpg' },
-      34: { stage: 'assets/stages/stage_cucumber_slice.jpg', tray: 'assets/stages/tray_soap_4bars.jpg', slots: 4 },
-      40: { stage: 'assets/stages/stage_water_sort_tubes.jpg', levelMode: true },
-      41: { stage: 'assets/stages/stage_tictactoe_chalkboard.jpg', tray: 'assets/stages/tray_chalk_eraser.jpg', slots: 4, bg: '#1B3B2B' },
-      42: { stage: 'assets/stages/stage_billiards_table.jpg' },
-      44: { stage: 'assets/stages/stage_basketball_dunk.jpg', bg: '#1E1E1E' }
-    };
+    /* 14 Authentic Untouched 4-Column HD Shelf Rows (1242x368 each):
+       - Rows 01..06: play_cdn_08.jpg (6 rows x 4 cols = 24 toys, exact 1242x2208 9:16 screen)
+       - Rows 07..14: play_cdn_01.jpg (8 rows x 4 cols = 32 toys, exact same light-oak 4-col shelf) */
+    const SHELF_ROWS = [
+      {"img":"assets/shelf/shelf_row_01.jpg","aspect":"1242 / 368","ids":[1, 9, 21, 3]},
+      {"img":"assets/shelf/shelf_row_02.jpg","aspect":"1242 / 368","ids":[27, 29, 13, 45]},
+      {"img":"assets/shelf/shelf_row_03.jpg","aspect":"1242 / 368","ids":[6, 12, 11, 31]},
+      {"img":"assets/shelf/shelf_row_04.jpg","aspect":"1242 / 368","ids":[14, 26, 15, 17]},
+      {"img":"assets/shelf/shelf_row_05.jpg","aspect":"1242 / 368","ids":[22, 40, 2, 16]},
+      {"img":"assets/shelf/shelf_row_06.jpg","aspect":"1242 / 368","ids":[41, 23, 18, 20]},
+      {"img":"assets/shelf/shelf_row_13.jpg","aspect":"1242 / 368","ids":[38, 39, 7, 40]},
+      {"img":"assets/shelf/shelf_row_12.jpg","aspect":"1242 / 368","ids":[35, 9, 36, 37]},
+      {"img":"assets/shelf/shelf_row_09.jpg","aspect":"1242 / 368","ids":[27, 28, 29, 30]},
+      {"img":"assets/shelf/shelf_row_10.jpg","aspect":"1242 / 368","ids":[31, 22, 5, 32]},
+      {"img":"assets/shelf/shelf_row_11.jpg","aspect":"1242 / 368","ids":[33, 34, 12, 2]},
+      {"img":"assets/shelf/shelf_row_08.jpg","aspect":"1242 / 368","ids":[23, 4, 13, 24]},
+      {"img":"assets/shelf/shelf_row_14.jpg","aspect":"1242 / 368","ids":[41, 42, 19, 15]},
+      {"img":"assets/shelf/shelf_row_07.jpg","aspect":"1242 / 368","ids":[8, 3, 26, 43]}
+    ];
 
     const audio = new NextAiAsmrAudio();
     const wavPlayer = document.getElementById('hubWavPlayer');
     const canvas = document.getElementById('hubCanvas');
-    const ctx = canvas.getContext('2d');
+    const backdropImg = document.getElementById('stageBackdropImg');
 
     let activeGame = GAMES[0];
-    let stageScore = 12;
-    let stageLevel = 1;
-    let progressPct = 28;
-    let ripples = [];
 
     function playToyWav(g) {
       if (!audio.enabled) return;
-      audio.playPop(280);
       if (wavPlayer) {
         wavPlayer.src = 'assets/audio/' + g.bank + '.wav';
         wavPlayer.currentTime = 0;
-        wavPlayer.playbackRate = 0.94 + Math.random() * 0.14;
+        wavPlayer.playbackRate = 0.95 + Math.random() * 0.1;
         wavPlayer.play().catch(() => {});
       }
     }
 
+    const engine = new NextAiMiniGameEngine(canvas, audio, {
+      transparentStage: true,
+      initialGameId: activeGame.code,
+      onStatsUpdate: () => {
+        playToyWav(activeGame);
+      }
+    });
+
     function openGameStage(gameId) {
       const g = GAMES.find((x) => x.id === gameId) || GAMES[0];
       activeGame = g;
-      stageScore = 12;
-      stageLevel = 1;
-      progressPct = 28;
-      ripples = [];
-
       const num = String(g.id).padStart(2, '0');
-      const cfg = STAGE_CONFIG[g.id] || { stage: 'assets/stages/toy_stage_' + num + '.jpg', title: g.titleEn };
-
-      const stageView = document.getElementById('inGameStageView');
-      stageView.style.backgroundImage = cfg.bg ? 'none' : "url('assets/thumbs/bg_wood_plank.jpg')";
-      stageView.style.backgroundColor = cfg.bg || '#5D3415';
-
-      const backdropImg = document.getElementById('stageBackdropImg');
-      backdropImg.src = cfg.stage;
-      backdropImg.style.transform = 'scale(1) rotate(0deg)';
-
-      const callig = document.getElementById('stageCalligraphy');
-      callig.textContent = cfg.title || '';
+      backdropImg.src = 'assets/stages/toy_stage_' + num + '.jpg';
 
       const trayEl = document.getElementById('stageBottomTray');
-      const trayImg = document.getElementById('trayImg');
       const trayHits = document.getElementById('trayHitboxes');
       trayHits.innerHTML = '';
 
-      if (cfg.tray) {
+      if (g.slots && g.slots > 0) {
         trayEl.style.display = 'block';
-        trayImg.src = cfg.tray;
-        const count = cfg.slots || 3;
-        for (let i = 0; i < count; i++) {
+        for (let i = 0; i < g.slots; i++) {
           const hb = document.createElement('div');
           hb.className = 'tray-hitbox';
-          hb.addEventListener('click', () => {
-            if (cfg.variants && cfg.variants.length > 0) {
-              backdropImg.src = cfg.variants[(i + 1) % cfg.variants.length];
+          hb.addEventListener('click', (ev) => {
+            ev.stopPropagation();
+            if (g.variants && g.variants.length > 0) {
+              const nextSt = g.variants[(i + 1) % g.variants.length];
+              backdropImg.src = 'assets/stages/' + nextSt;
             }
-            recordStageHit();
+            engine.selectVariant(i);
           });
           trayHits.appendChild(hb);
         }
@@ -443,106 +401,32 @@
         trayEl.style.display = 'none';
       }
 
-      document.getElementById('btnOpenStandalone').href = '../MiniGames_Collection/' + g.folder + '/index.html';
-      updateHud(cfg);
-
+      engine.loadGame(g.code);
       document.getElementById('homeShelfView').style.display = 'none';
-      stageView.style.display = 'block';
+      document.getElementById('inGameStageView').style.display = 'block';
       playToyWav(g);
     }
 
-    function updateHud(cfg) {
-      const c = cfg || STAGE_CONFIG[activeGame.id] || {};
-      document.getElementById('hudScoreText').textContent = c.levelMode ? ('Level 0' + stageLevel) : String(stageScore);
-      document.getElementById('hudProgressBar').style.width = progressPct + '%';
-    }
-
-    function recordStageHit(x, y) {
-      stageScore += 1;
-      progressPct += 8;
-      if (progressPct >= 100) {
-        progressPct = 14;
-        stageLevel += 1;
-      }
-      updateHud();
-      playToyWav(activeGame);
-
-      const backdropImg = document.getElementById('stageBackdropImg');
-      if (activeGame.id === 9) {
-        const rot = (stageScore * 65) % 360;
-        backdropImg.style.transform = `rotate(${rot}deg)`;
-      } else {
-        backdropImg.style.transform = 'scale(1.04)';
-        setTimeout(() => { backdropImg.style.transform = 'scale(1)'; }, 120);
-      }
-
-      if (typeof x === 'number' && typeof y === 'number') {
-        ripples.push({ x, y, r: 10, alpha: 0.9, color: ['#FFD54F','#38BDF8','#F472B6','#4ADE80'][stageScore % 4] });
-      }
-    }
-
-    canvas.addEventListener('pointerdown', (e) => {
-      const rect = canvas.getBoundingClientRect();
-      const sx = ((e.clientX - rect.left) / rect.width) * canvas.width;
-      const sy = ((e.clientY - rect.top) / rect.height) * canvas.height;
-      recordStageHit(sx, sy);
-    });
-
-    function animateStageOverlay() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      for (let i = ripples.length - 1; i >= 0; i--) {
-        const rp = ripples[i];
-        rp.r += 3.5;
-        rp.alpha -= 0.03;
-        if (rp.alpha <= 0) {
-          ripples.splice(i, 1);
-        } else {
-          ctx.save();
-          ctx.strokeStyle = rp.color;
-          ctx.globalAlpha = rp.alpha;
-          ctx.lineWidth = 5;
-          ctx.beginPath();
-          ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
-          ctx.stroke();
-          ctx.restore();
-        }
-      }
-      requestAnimationFrame(animateStageOverlay);
-    }
-    animateStageOverlay();
-
-    // Render 17 Full-Width Seamless Wooden Bookcase Rows
     const shelfContainer = document.getElementById('shelfRowsContainer');
     SHELF_ROWS.forEach((row) => {
       const strip = document.createElement('div');
       strip.className = 'shelf-row-strip';
+      strip.style.aspectRatio = row.aspect;
       const img = document.createElement('img');
       img.src = row.img;
-      img.alt = 'Wooden Shelf Row';
+      img.alt = 'Shelf Row';
       const hbs = document.createElement('div');
       hbs.className = 'shelf-hitboxes';
       row.ids.forEach((id) => {
         const hb = document.createElement('div');
         hb.className = 'shelf-hitbox';
+        hb.dataset.gameId = String(id);
         hb.addEventListener('click', () => openGameStage(id));
         hbs.appendChild(hb);
       });
       strip.appendChild(img);
       strip.appendChild(hbs);
       shelfContainer.appendChild(strip);
-    });
-
-    // Populate Quick 45-Game Modal
-    const qGrid = document.getElementById('quickGrid');
-    GAMES.forEach((g) => {
-      const btn = document.createElement('button');
-      btn.className = 'quick-item';
-      btn.textContent = '#' + g.id + ' ' + g.titleVi;
-      btn.addEventListener('click', () => {
-        document.getElementById('settingsModal').style.display = 'none';
-        openGameStage(g.id);
-      });
-      qGrid.appendChild(btn);
     });
 
     document.getElementById('btnReturnHome').addEventListener('click', () => {
@@ -557,9 +441,24 @@
     });
     document.getElementById('btnToggleSound').addEventListener('click', (e) => {
       audio.enabled = !audio.enabled;
-      e.target.textContent = audio.enabled ? '🔊 Âm ASMR: BẬT' : '🔇 Âm ASMR: TẮT';
+      e.target.textContent = audio.enabled ? 'ON' : 'OFF';
       e.target.style.background = audio.enabled ? '#2E7D32' : '#5D4037';
     });
+    document.getElementById('btnToggleMusic').addEventListener('click', (e) => {
+      audio.musicEnabled = !audio.musicEnabled;
+      e.target.textContent = audio.musicEnabled ? 'ON' : 'OFF';
+      e.target.style.background = audio.musicEnabled ? '#2E7D32' : '#5D4037';
+    });
+    document.getElementById('btnToggleHaptic').addEventListener('click', (e) => {
+      audio.hapticEnabled = !audio.hapticEnabled;
+      e.target.textContent = audio.hapticEnabled ? 'ON' : 'OFF';
+      e.target.style.background = audio.hapticEnabled ? '#2E7D32' : '#5D4037';
+    });
+
+    window.openGame = openGameStage;
+    window.openGameStage = openGameStage;
+    window.engine = engine;
+    window.activeEngine = engine;
   </script>
 </body>
 </html>

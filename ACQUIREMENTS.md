@@ -12,6 +12,7 @@
 | `ACQ-20261016-002` | `STANDARD` | `API_INTEGRATION` | `NextAiDynamicAdEngine` | Sliding-Window Multi-Unit Ad Rate Limiter (`SECOND`/`MINUTE`/`HOUR`) & 3s Calm Break UX | 2026-10-16 | Agent 5 (Payment/Ads) & Agent 11 (Designer) |
 | `ACQ-20261016-003` | `STANDARD` | `GAME` | `NextAiAsmrAudioEngine` & `WebGames_Hub` | Procedural Multi-Track PCM ASMR Synthesis in Kotlin (`AudioTrack`) & HTML5 WebAudio | 2026-10-16 | Agent 3 (Frontend) & Agent 1 (Architect) |
 | `ACQ-20261016-004` | `STANDARD` | `BACKEND` | `EventsRepository` & `NextAiBackendClient` | Cubic Exponential Backoff Telemetry Queue (`min(60000, max(100, n^3 * 1000))`) | 2026-10-16 | Agent 4 (Integration/API) |
+| `ACQ-20261104-005` | `STANDARD` | `DESIGN_ASSETS` | `FlawlessToyExtractor` & `SOURCE/Redesign` | Flawless 45-Toy RGBA Extraction, Seamless Vertical Wood Stage & Designer Drop-In XML Kit | 2026-11-04 | Agent 11 (Designer) & Agent 7 (Fixer) |
 
 ---
 
@@ -280,3 +281,31 @@ giúp thử lại nhanh ở lần lỗi mạng thoáng qua đầu tiên ($1\text
 |---|---|---|
 | 2026-10-16T10:15:00Z | Agent 4 (Integration/API) | Triển khai thuật toán hàng đợi sự kiện Cubic Backoff |
 | 2026-10-16T12:45:00Z | Agent 6 (Tester) | Xác minh bằng Unit Test và phê duyệt chuẩn `STANDARD` |
+
+---
+
+## ACQ-20261104-005 — Flawless 45-Toy RGBA Extraction, Seamless Vertical Wood Stage & Designer Drop-In XML Kit
+
+- **Status**: `STANDARD`
+- **Category**: `DESIGN_ASSETS`
+- **Component/Module**: `SOURCE/Redesign/` & `CONVERT/apps/android/src/main/res/`
+- **Created at**: 2026-11-04T10:00:00Z
+- **Updated at**: 2026-11-04T12:45:00Z
+- **Owner/Agent**: Agent 11 (Designer) & Agent 7 (Fixer)
+- **Tags**: `rgba-extraction`, `wood-shelf`, `xml-layouts`, `design-tokens`, `designer-handoff`
+
+### Context / Problem
+Để Designer có thể thiết kế lại (reskin/redesign) ứng dụng một cách nhanh chóng chỉ bằng thao tác chỉnh sửa và ốp tài nguyên vào (`drop-in swap`), toàn bộ giao diện gốc phải sử dụng chuẩn 100% XML layout, bảng màu `colors.xml`, kích thước `dimens.xml` và bộ Sprite/Stage/Thumbnail tách nền trong suốt (`RGBA`) sạch tuyệt đối, không bị dính nền kệ gỗ hay bóng đổ lem nhem.
+
+### Current optimal solution
+1. **Row-Median Wood Profile + 8-Connected Unblocked Flood-Fill (`FlawlessToyExtractor`)**:
+   - Tính trung vị màu gỗ theo từng dòng `dy` kết hợp hệ số ánh sáng cột `colScaleRGB[dx]` để mô hình hóa chính xác màu tường gỗ và tấm ván ngang.
+   - Giới hạn chiều cao cắt `cellH` ngay phía trên mép sáng ngang của kệ (`cellH = 300` với `play_cdn_08.jpg`, `cellH = 218` với `play_cdn_01.jpg`).
+   - Sử dụng mặt nạ hình học thuôn nhọn (`Add-ProtectedTaperedCapsule`, `Add-ProtectedTiltedBox`) có lọc loại trừ bóng đổ sẫm (`!isDarkCastShadow`), sau đó khử màu gỗ viền bán trong suốt (Color Unmixing) và tạo bóng đổ mềm `CreateDropShadow`.
+2. **Cấu trúc XML & Token Chuẩn Hóa 1:1**:
+   - Tách biệt hoàn toàn 4 lớp: Nền (`bg_wood_stage.jpg`, `bg_shelf_row_4col.jpg`), Đồ chơi (`toy_sprite_01..45.png` `512×512` RGBA), Khung nút UI (`ui_btn_settings.png`, `ui_btn_home.png`, `ui_modal_settings_wood.png`, `ui_bottom_variant_tray.png`) và Bố cục XML (`activity_main_shelf.xml`, `item_shelf_row_4col.xml`, `screen_interactive_stage.xml`, `dialog_wooden_settings.xml`).
+
+### Links
+- **Related ERR-ID**: `ERR-20261104-006`
+- **Task/ADR**: `TASK-015`, `TASK-016`, `TASK-017`, `TASK-018`
+- **Files**: `SOURCE/Redesign/UI_Screen_Specs.md`, `SOURCE/Redesign/design_tokens.json`, `SOURCE/Redesign/colors.xml`

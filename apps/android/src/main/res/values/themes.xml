@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <style name="Theme.NextAiCalmRelax" parent="android:Theme.Material.NoActionBar">
-        <item name="android:statusBarColor">#FF0F142C</item>
-        <item name="android:navigationBarColor">#FF0F142C</item>
-        <item name="android:windowBackground">#FF0F142C</item>
+        <item name="android:statusBarColor">@color/shelf_wood_frame_outer</item>
+        <item name="android:navigationBarColor">@color/shelf_wood_frame_outer</item>
+        <item name="android:windowBackground">@color/shelf_wood_wall_dark</item>
     </style>
 </resources>

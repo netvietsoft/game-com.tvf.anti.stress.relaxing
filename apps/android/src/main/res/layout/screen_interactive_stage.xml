@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    100% Authentic Full-Screen 9:16 Vertical Wood Interactive Stage
+    Designer Reskin Guide:
+    - Backdrop: @drawable/bg_wood_stage (720x1280 seamless vertical wood grain)
+    - Top-Left HUD Button: @drawable/ui_btn_settings (46dp x 46dp wooden gear button)
+    - Top-Right HUD Button: @drawable/ui_btn_home (46dp x 46dp wooden home button)
+    - Bottom Variant Tray (optional per game): @drawable/ui_bottom_variant_tray
+-->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/stage_root_container"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/stage_wood_backdrop">
+
+    <!-- Seamless Vertical Wood Table Backdrop -->
+    <ImageView
+        android:id="@+id/img_stage_wood_backdrop"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:scaleType="centerCrop"
+        android:src="@drawable/bg_wood_stage"
+        android:contentDescription="@null" />
+
+    <!-- Interactive Toy Canvas / Stage Container -->
+    <FrameLayout
+        android:id="@+id/stage_interactive_canvas_holder"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <!-- Optional Bottom 3-Slot Wooden Variant Selector Tray -->
+    <FrameLayout
+        android:id="@+id/stage_bottom_variant_tray_container"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/stage_bottom_tray_height"
+        android:layout_gravity="bottom"
+        android:visibility="gone">
+
+        <ImageView
+            android:id="@+id/img_bottom_variant_tray_bg"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="fitXY"
+            android:src="@drawable/ui_bottom_variant_tray"
+            android:contentDescription="@null" />
+    </FrameLayout>
+
+    <!-- Top-Left Wooden Settings Button -->
+    <ImageButton
+        android:id="@+id/btn_stage_settings"
+        android:layout_width="@dimen/stage_hud_button_size"
+        android:layout_height="@dimen/stage_hud_button_size"
+        android:layout_gravity="top|start"
+        android:layout_marginTop="@dimen/stage_hud_margin_top"
+        android:layout_marginStart="@dimen/stage_hud_margin_horizontal"
+        android:background="@android:color/transparent"
+        android:scaleType="fitCenter"
+        android:src="@drawable/ui_btn_settings"
+        android:contentDescription="Settings" />
+
+    <!-- Top-Right Wooden Home Button -->
+    <ImageButton
+        android:id="@+id/btn_stage_home"
+        android:layout_width="@dimen/stage_hud_button_size"
+        android:layout_height="@dimen/stage_hud_button_size"
+        android:layout_gravity="top|end"
+        android:layout_marginTop="@dimen/stage_hud_margin_top"
+        android:layout_marginEnd="@dimen/stage_hud_margin_horizontal"
+        android:background="@android:color/transparent"
+        android:scaleType="fitCenter"
+        android:src="@drawable/ui_btn_home"
+        android:contentDescription="Home" />
+
+</FrameLayout>

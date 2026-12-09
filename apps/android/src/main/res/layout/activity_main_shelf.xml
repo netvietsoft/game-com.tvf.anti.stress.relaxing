@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    100% Authentic Headerless 4-Column Light-Oak Wooden Bookcase Shelf Layout
+    Designer Reskin Guide:
+    - No top header bar, no search bar, no category tabs, no text labels.
+    - Each row uses @layout/item_shelf_row_4col with @drawable/bg_shelf_row_4col and 4 transparent toy sprites.
+-->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/shelf_root_container"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/shelf_wood_frame_outer">
+
+    <ScrollView
+        android:id="@+id/shelf_scroll_view"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true"
+        android:overScrollMode="never"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:id="@+id/shelf_rows_container"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@color/shelf_wood_wall_dark" />
+    </ScrollView>
+
+</FrameLayout>

@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Modular 4-Column Wooden Shelf Row (1242:368 Aspect Ratio)
+    Designer Reskin Guide:
+    - Replace @drawable/bg_shelf_row_4col to reskin the wooden shelf row background.
+    - Replace assets/sprites/toy_sprite_01..45.png (512x512 RGBA PNG) to swap individual 3D toy icons.
+-->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/shelf_row_root"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@color/shelf_wood_wall_mid">
+
+    <!-- Empty 4-Column Wooden Shelf Row Background (1242x368) -->
+    <ImageView
+        android:id="@+id/img_shelf_row_bg"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:adjustViewBounds="true"
+        android:scaleType="fitXY"
+        android:src="@drawable/bg_shelf_row_4col"
+        android:contentDescription="@null" />
+
+    <!-- 4 Equal-Width Toy Slots Sitting on the Wooden Plank -->
+    <LinearLayout
+        android:id="@+id/shelf_row_slots"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/shelf_cabinet_side_rail"
+        android:paddingEnd="@dimen/shelf_cabinet_side_rail"
+        android:paddingBottom="@dimen/shelf_plank_front_lip_height"
+        android:weightSum="4">
+
+        <ImageButton
+            android:id="@+id/btn_toy_slot_1"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="@android:color/transparent"
+            android:padding="@dimen/shelf_slot_padding"
+            android:scaleType="fitCenter"
+            android:contentDescription="@null" />
+
+        <ImageButton
+            android:id="@+id/btn_toy_slot_2"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="@android:color/transparent"
+            android:padding="@dimen/shelf_slot_padding"
+            android:scaleType="fitCenter"
+            android:contentDescription="@null" />
+
+        <ImageButton
+            android:id="@+id/btn_toy_slot_3"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="@android:color/transparent"
+            android:padding="@dimen/shelf_slot_padding"
+            android:scaleType="fitCenter"
+            android:contentDescription="@null" />
+
+        <ImageButton
+            android:id="@+id/btn_toy_slot_4"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="@android:color/transparent"
+            android:padding="@dimen/shelf_slot_padding"
+            android:scaleType="fitCenter"
+            android:contentDescription="@null" />
+    </LinearLayout>
+
+</FrameLayout>

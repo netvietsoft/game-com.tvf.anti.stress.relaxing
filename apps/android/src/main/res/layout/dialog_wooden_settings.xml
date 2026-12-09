@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    100% Authentic Wooden Settings Dialog Modal
+    Matches the wooden modal style (SOUND / MUSIC / VIBRATION + OK button)
+-->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/dialog_settings_scrim"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/dialog_scrim_overlay">
+
+    <LinearLayout
+        android:id="@+id/dialog_settings_card"
+        android:layout_width="@dimen/dialog_settings_width"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:orientation="vertical"
+        android:padding="@dimen/dialog_settings_padding"
+        android:background="@color/dialog_wood_bg_bottom">
+
+        <TextView
+            android:id="@+id/tv_settings_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:text="SETTINGS"
+            android:textColor="@color/dialog_accent_gold"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:fontFamily="@font/roboto_medium_numbers" />
+
+        <Button
+            android:id="@+id/btn_settings_ok"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/dialog_ok_button_height"
+            android:layout_marginTop="16dp"
+            android:backgroundTint="@color/dialog_btn_ok_bg"
+            android:text="OK"
+            android:textColor="@color/dialog_text_cream"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+</FrameLayout>

@@ -1,19 +1,89 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="nextai_bg_deep_zen">#FF0F142C</color>
-    <color name="nextai_bg_surface_card">#FF1A2142</color>
-    <color name="nextai_bg_surface_elevated">#FF242D57</color>
-    <color name="nextai_primary_indigo">#FF6952F5</color>
-    <color name="nextai_secondary_teal">#FF00D2B8</color>
-    <color name="nextai_accent_amber">#FFFFCC00</color>
-    <color name="nextai_success_emerald">#FF24CA62</color>
-    <color name="nextai_danger_coral">#FFFF4D6D</color>
-    <color name="nextai_text_primary">#FFF8FAFC</color>
-    <color name="nextai_text_secondary">#FF94A3B8</color>
-    <color name="nextai_popit_pink">#FFFF5E97</color>
-    <color name="nextai_popit_orange">#FFFF9F43</color>
-    <color name="nextai_popit_yellow">#FFFECA57</color>
-    <color name="nextai_popit_green">#FF1DD1A1</color>
-    <color name="nextai_popit_cyan">#FF48DBFB</color>
-    <color name="nextai_popit_purple">#FF9B59B6</color>
+    <!-- ============================================================================
+         1. ORIGINAL APK NATIVE SPLASH & CORE SYSTEM COLORS (com.tvf.anti.stress.relaxing.mini.games)
+         ============================================================================ -->
+    <color name="staticSplashScreenBackgroundColor">#FF231F20</color>
+    <color name="black">#FF000000</color>
+    <color name="white">#E6FFFFFF</color>
+    <color name="pink">#FFFF00FF</color>
+    <color name="red">#FFFF0000</color>
+
+    <!-- ============================================================================
+         2. AUTHENTIC WOODEN BOOKCASE SHELF & STAGE PALETTE (100% 1:1 ORIGINAL)
+         ============================================================================ -->
+    <color name="shelf_wood_frame_outer">#FF3B1E08</color>
+    <color name="shelf_wood_wall_shadow">#FF43230C</color>
+    <color name="shelf_wood_wall_dark">#FF5D3415</color>
+    <color name="shelf_wood_wall_mid">#FF7A4720</color>
+    <color name="shelf_wood_wall_light">#FF8E5528</color>
+    <color name="shelf_wood_plank_top">#FFA3632C</color>
+    <color name="shelf_wood_plank_front">#FFC68642</color>
+    <color name="shelf_wood_plank_highlight">#FFE2A76F</color>
+    <color name="shelf_slot_pressed_overlay">#24FFECB3</color>
+
+    <!-- ============================================================================
+         3. IN-GAME STAGE, TOP WOODEN HUD BUTTONS & BOTTOM VARIANT TRAY
+         ============================================================================ -->
+    <color name="stage_wood_backdrop">#FF5D3415</color>
+    <color name="stage_wood_grain_dark">#FF4A280F</color>
+    <color name="stage_wood_grain_light">#FF78451E</color>
+    <color name="hud_wood_btn_fill">#FF6E3F19</color>
+    <color name="hud_wood_btn_stroke">#FFFFF8E7</color>
+    <color name="hud_wood_btn_icon">#FFFFF8E7</color>
+    <color name="hud_score_pill_bg">#8C2D1608</color>
+    <color name="hud_score_progress_fill">#FFF59E0B</color>
+    <color name="hud_score_progress_track">#FF6E6E6E</color>
+    <color name="stage_tray_wood_top">#FFA3632C</color>
+    <color name="stage_tray_wood_lip">#FF7A4720</color>
+
+    <!-- ============================================================================
+         4. WOODEN SETTINGS DIALOG PALETTE
+         ============================================================================ -->
+    <color name="dialog_scrim_overlay">#A6000000</color>
+    <color name="dialog_wood_bg_top">#FF8D5524</color>
+    <color name="dialog_wood_bg_bottom">#FF5D3415</color>
+    <color name="dialog_wood_border">#FFC68642</color>
+    <color name="dialog_row_bg">#8C2D1608</color>
+    <color name="dialog_text_cream">#FFFFF8E7</color>
+    <color name="dialog_accent_gold">#FFFFE082</color>
+    <color name="dialog_toggle_on_bg">#FF2E7D32</color>
+    <color name="dialog_toggle_off_bg">#FF5D4037</color>
+    <color name="dialog_btn_ok_bg">#FFD97706</color>
+
+    <!-- ============================================================================
+         5. ORIGINAL TOY & RAINBOW POP-IT SURFACE SWATCHES
+         ============================================================================ -->
+    <color name="toy_popit_red">#FFFF2A2A</color>
+    <color name="toy_popit_orange">#FFFF8C1A</color>
+    <color name="toy_popit_yellow">#FFFFE119</color>
+    <color name="toy_popit_green">#FF2ECC40</color>
+    <color name="toy_popit_cyan">#FF00B4D8</color>
+    <color name="toy_popit_blue">#FF1D4ED8</color>
+    <color name="toy_popit_purple">#FF9333EA</color>
+    <color name="toy_popit_pink">#FFEC4899</color>
+    <color name="toy_dalgona_honey">#FFE09F3E</color>
+    <color name="toy_dalgona_tin">#FF8D99AE</color>
+    <color name="toy_chalkboard_surface">#FF141619</color>
+    <color name="toy_billiards_felt">#FF0A8F3D</color>
+
+    <!-- ============================================================================
+         6. LEGACY ALIASES (MAPPED TO AUTHENTIC WOODEN PALETTE FOR BACKWARD COMPAT)
+         ============================================================================ -->
+    <color name="nextai_bg_deep_zen">@color/shelf_wood_frame_outer</color>
+    <color name="nextai_bg_surface_card">@color/shelf_wood_wall_dark</color>
+    <color name="nextai_bg_surface_elevated">@color/shelf_wood_plank_top</color>
+    <color name="nextai_primary_indigo">@color/dialog_btn_ok_bg</color>
+    <color name="nextai_secondary_teal">@color/dialog_toggle_on_bg</color>
+    <color name="nextai_accent_amber">@color/dialog_accent_gold</color>
+    <color name="nextai_success_emerald">@color/dialog_toggle_on_bg</color>
+    <color name="nextai_danger_coral">@color/toy_popit_red</color>
+    <color name="nextai_text_primary">@color/dialog_text_cream</color>
+    <color name="nextai_text_secondary">@color/shelf_wood_plank_highlight</color>
+    <color name="nextai_popit_pink">@color/toy_popit_pink</color>
+    <color name="nextai_popit_orange">@color/toy_popit_orange</color>
+    <color name="nextai_popit_yellow">@color/toy_popit_yellow</color>
+    <color name="nextai_popit_green">@color/toy_popit_green</color>
+    <color name="nextai_popit_cyan">@color/toy_popit_cyan</color>
+    <color name="nextai_popit_purple">@color/toy_popit_purple</color>
 </resources>

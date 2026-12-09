@@ -1,150 +1,128 @@
-<!DOCTYPE html>
-<html lang="vi">
+﻿<!DOCTYPE html>
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Game #22: Bào Vỏ Gỗ Tròn ASMR — NextAI Calm & Relax (Wooden Stage)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <link rel="icon" type="image/png" href="../assets/thumbs/ui_btn_home.png" />
+  <title>Mini Games: Calm &amp; Relax â€” #22</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: 'Segoe UI', system-ui, sans-serif;
-      background: #4A2810 url('../assets/thumbs/bg_wood_plank.jpg') center/cover fixed;
+    * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: #1C0D04;
       color: #FFF8E7;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 16px;
-    }
-    .wood-header {
-      width: 100%;
-      max-width: 900px;
-      background: linear-gradient(180deg, #8C5327 0%, #5D3415 100%);
-      border: 3px solid #D99B52;
-      border-radius: 18px;
-      padding: 10px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.45);
-      margin-bottom: 14px;
-    }
-    .wood-btn {
-      width: 48px;
-      height: 48px;
-      border-radius: 12px;
-      cursor: pointer;
-      border: 2px solid #FFE082;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
       overflow: hidden;
-      background: #3A1F0B;
-    }
-    .wood-btn img { width: 100%; height: 100%; object-fit: cover; }
-    .title-box { text-align: center; flex: 1; padding: 0 12px; }
-    .title-box h1 { font-size: 1.2rem; color: #FFF8E7; }
-    .title-box p { font-size: 0.8rem; color: #FFE082; }
-    .stage-card {
-      width: 100%;
-      max-width: 900px;
-      background: linear-gradient(180deg, #7B4A22 0%, #4E2A10 100%);
-      border: 4px solid #C88A4B;
-      border-radius: 22px;
-      padding: 16px;
-      box-shadow: 0 14px 36px rgba(0,0,0,0.55);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
-    }
-    .meta-bar {
-      width: 100%;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      background: rgba(42, 21, 7, 0.82);
-      border: 1px solid #D99B52;
-      border-radius: 14px;
-      padding: 10px 14px;
-      gap: 12px;
+      justify-content: center;
     }
-    .meta-left { display: flex; align-items: center; gap: 12px; }
-    .meta-left img { width: 58px; height: 58px; border-radius: 12px; border: 2px solid #FFD54F; object-fit: cover; }
-    canvas {
+    #mobilePortraitFrame {
+      position: relative;
+      width: min(100vw, calc(100vh * 9 / 16));
+      max-width: 450px;
+      height: 100vh;
+      background: #5D3415;
+      overflow: hidden;
+      box-shadow: 0 0 64px rgba(0,0,0,0.92);
+    }
+    @media (max-width: 500px) {
+      #mobilePortraitFrame {
+        width: 100vw;
+        max-width: 100vw;
+        height: 100vh;
+        box-shadow: none;
+      }
+    }
+    .stage-center-area {
+      position: absolute;
+      inset: 0;
       width: 100%;
-      max-width: 840px;
-      height: 460px;
-      border-radius: 16px;
-      background: #1A120B;
-      border: 3px solid #D99B52;
+      height: 100%;
+      z-index: 10;
+    }
+    #stageBackdropImg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: fill;
+      pointer-events: none;
+    }
+    #gameCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
       cursor: pointer;
       touch-action: none;
+      z-index: 20;
     }
-    .btn-action {
-      background: linear-gradient(180deg, #F59E0B 0%, #B45309 100%);
-      color: #FFF8E7;
-      border: 2px solid #FDE68A;
-      border-radius: 12px;
-      padding: 10px 20px;
-      font-weight: 800;
+    .stage-hud-top {
+      position: absolute;
+      top: 1.4%;
+      left: 2.5%;
+      right: 2.5%;
+      height: 8.8%;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      z-index: 40;
+      pointer-events: none;
+    }
+    .hud-wood-btn {
+      width: 16%;
+      height: 100%;
+      border: none;
+      background: transparent;
       cursor: pointer;
-      font-size: 0.92rem;
+      pointer-events: auto;
+      padding: 0;
+      display: block;
     }
   </style>
 </head>
 <body>
-  <header class="wood-header">
-    <button class="wood-btn" id="btnSound" title="Bật/Tắt Âm Thanh ASMR">
-      <img src="../assets/thumbs/ui_btn_settings.png" alt="Settings" />
-    </button>
-    <div class="title-box">
-      <h1>Game #22 • Bào Vỏ Gỗ Tròn ASMR</h1>
-      <p>ASMR Wood Turning & Bark Peeler • Bank: wood_scrape.bank • Điểm Thiền: <span id="scoreVal">0</span> ✨</p>
+  <div id="mobilePortraitFrame">
+    <div class="stage-hud-top">
+      <button class="hud-wood-btn" id="btnSound" aria-label="Settings"></button>
+      <a class="hud-wood-btn" href="../../WebGames_Hub/index.html" aria-label="Home"></a>
     </div>
-    <a class="wood-btn" href="../../WebGames_Hub/index.html" title="Về Kệ Gỗ 45 Games">
-      <img src="../assets/thumbs/ui_btn_home.png" alt="Home" />
-    </a>
-  </header>
 
-  <main class="stage-card">
-    <div class="meta-bar">
-      <div class="meta-left">
-        <img src="thumb.png" alt="Bào Vỏ Gỗ Tròn ASMR" />
-        <div>
-          <div style="font-weight:800;color:#FFE082;">Bào Vỏ Gỗ Tròn ASMR (SLICING)</div>
-          <div style="font-size:0.78rem;color:#E6C29F;">Physics: Cylindrical_Lathe_Shaving | Audio: wood_scrape.wav</div>
-        </div>
-      </div>
-      <button class="btn-action" id="btnPrimary">⚡ Kích Hoạt Hiệu Ứng / Đặt Lại Bàn</button>
+    <div class="stage-center-area">
+      <img id="stageBackdropImg" src="../assets/stages/toy_stage_22.jpg" alt="Game Stage #22" />
+      <canvas id="gameCanvas" width="720" height="1280"></canvas>
     </div>
-    <canvas id="gameCanvas" width="840" height="460"></canvas>
+
     <audio id="wavPlayer" src="wood_scrape.wav" preload="auto"></audio>
-  </main>
+  </div>
 
   <script src="../engine/nextai-asmr-engine.js"></script>
   <script>
     const audio = new NextAiAsmrAudio();
     const wavEl = document.getElementById('wavPlayer');
-    const scoreEl = document.getElementById('scoreVal');
     const canvas = document.getElementById('gameCanvas');
-    const engine = new NextAiMiniGameEngine(canvas, audio, (stats) => {
-      scoreEl.textContent = stats.score;
-      if (audio.enabled && wavEl) {
-        try {
-          wavEl.currentTime = 0;
-          wavEl.playbackRate = 0.94 + Math.random() * 0.14;
-          wavEl.play().catch(() => {});
-        } catch (_) {}
+
+    const engine = new NextAiMiniGameEngine(canvas, audio, {
+      transparentStage: true,
+      initialGameId: 'wood_bark_peeler',
+      onStatsUpdate: () => {
+        if (audio.enabled && wavEl) {
+          try {
+            wavEl.currentTime = 0;
+            wavEl.playbackRate = 0.95 + Math.random() * 0.1;
+            wavEl.play().catch(() => {});
+          } catch (_) {}
+        }
       }
     });
-    engine.loadGame('wood_bark_peeler');
-    engine.start();
 
-    document.getElementById('btnPrimary').addEventListener('click', () => {
-      engine.triggerPrimaryAction();
-    });
     document.getElementById('btnSound').addEventListener('click', () => {
       audio.enabled = !audio.enabled;
-      alert(audio.enabled ? '🔊 Đã BẬT âm thanh ASMR' : '🔇 Đã TẮT âm thanh ASMR');
     });
+    window.engine = engine;
+    window.activeEngine = engine;
   </script>
 </body>
 </html>

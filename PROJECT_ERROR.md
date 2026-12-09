@@ -13,6 +13,7 @@
 | `ERR-20261016-003` | `RESOLVED` | `S1 HIGH` | `apps/android/ads/NextAiWebTextureBridge.kt` | Unauthenticated `WebView.evaluateJavascript` bridge injection & weak static XOR obfuscation | 2026-10-16 | Agent 7 (Fixer) & Agent 5 (Payment/Ads) |
 | `ERR-20261016-004` | `RESOLVED` | `S2 MEDIUM` | `apps/android/src/main/AndroidManifest.xml` | `android:exported="true"` on internal Receivers, ContentProviders & DeepLink Activities without permission guards | 2026-10-16 | Agent 7 (Fixer) & Agent 9 (Security) |
 | `ERR-20261016-005` | `RESOLVED` | `S2 MEDIUM` | `apps/android/core/NextAiDeviceProfiler.kt` | Uncached `eglCreatePbufferSurface(1x1)` & `glGetString(GL_RENDERER)` blocking Main UI Thread (15-40ms jank per call) | 2026-10-16 | Agent 7 (Fixer) & Agent 3 (Frontend) |
+| `ERR-20261104-006` | `RESOLVED` | `S1 HIGH` | `SOURCE/Redesign/assets/*` & `nextai_pack_v1/*` | Ragged shelf toy cutouts ("lem nhem"): horizontal wood seams, bottom plank white lip highlights (`dy=303..318`), cast shadow crescents (`R=131..164`), and `protectedFg` mask override over dark wood shadows | 2026-11-04 | Agent 11 (Designer) & Agent 7 (Fixer) |
 
 ---
 
@@ -364,3 +365,48 @@ Khởi tạo lại `EGLDisplay` / `EGLContext` / `EGLSurface` `1x1` ở mọi l�
 |---|---|---|
 | 2026-10-16T09:35:00Z | Agent 1 (Architect) | Phát hiện điểm nghẽn hiệu năng khi tạo EGL Pbuffer không lưu cache |
 | 2026-10-16T12:30:00Z | Agent 7 (Fixer) | Áp dụng bộ nhớ đệm 2 tầng và xác minh tốc độ 60 FPS trên Samsung A50 |
+
+---
+
+## ERR-20261104-006 — Ragged Shelf Toy Cutouts, Wood Seams & Cast Shadow Halos ("Lem Nhem")
+
+- **Status**: `RESOLVED`
+- **Severity**: `S1 HIGH`
+- **Component/Module**: `SOURCE/Redesign/assets/{stages,sprites,thumbs}` & `CONVERT/apps/android/src/main/assets/nextai_pack_v1/{stages,thumbs}`
+- **Environment**: Asset Pipeline & Android/Web UI Rendering
+- **Version/Commit**: `v1.0.0-nextai` (`TASK-016`, `TASK-017`)
+- **First seen**: 2026-11-04T09:00:00Z
+- **Last seen**: 2026-11-04T12:30:00Z
+- **Resolved at**: 2026-11-04T12:37:00Z
+- **Owner/Agent**: Agent 11 (Designer) & Agent 7 (Fixer)
+- **Recurrence count**: 1
+- **Tags**: `assets`, `alpha-matting`, `flood-fill`, `wood-shelf`, `cutout-artifacts`, `redesign-kit`
+
+### Summary
+Khi trích xuất 29 đồ chơi từ ảnh chụp kệ gỗ (`play_cdn_08.jpg` và `play_cdn_01.jpg`) và ghép lên mặt bàn gỗ (`bg_wood_stage.jpg`), phiên bản cắt thô ban đầu gặp 4 lỗi thị giác khiến giao diện nhìn "lem nhem":
+1. Mặt bàn gỗ `bg_wood_stage.jpg` ghép từ 4 dải ngang tạo ra 3 đường cắt ngang rõ rệt.
+2. Vùng cắt ô kệ (`cellH = 318`) chạm vào mép sáng trắng ngang của tấm ván kệ (`dy = 303..318`), để lại vạch gỗ ngang dưới đáy đồ chơi.
+3. Bộ lọc bóng đổ gỗ (`isDeepWoodShadow`) chỉ bắt `c.R <= 130`, bỏ sót vùng bóng đổ trung gian (`c.R = 131..164`), đồng thời giới hạn `step <= maxStep` làm chặn Flood-Fill ở các hốc gỗ hẹp.
+4. Mặt nạ bảo vệ hình học (`protectedFg`) đè cứng lên cả các điểm ảnh bóng đổ nâu sẫm (`isDarkCastShadow`) khi tọa độ hình tròn/capsule lệch 10–15px (như bóng quả bóng bàn ở `id=18, 31`, bóng 3 lưỡi dao ở `id=24`, bóng dưới chân ở `id=28`, viền kem ốc quế ở `id=29` và vệt nâu trên đầu quỷ ở `id=35`).
+
+### Symptoms / Error signature
+- Mặt bàn gỗ có vệt nối ngang; xung quanh đồ chơi còn viền nâu đậm của bóng kệ gỗ hoặc bị lẹm mất chi tiết màu cam/vàng của đồ chơi (viên gạch đáy Rubik `id=11`, đáy quả bóng bàn trắng `id=18, 31`).
+
+### Impact
+Designer không thể sử dụng trực tiếp bộ Sprite/Stage để ốp thiết kế mới vì viền cắt không sạch và thiếu tính mô-đun.
+
+### Resolution / Mitigation
+1. **Mặt bàn gỗ liền mạch (`$baseWood`)**: Phóng dọc một dải thớ gỗ sồi sạch duy nhất (`y=220, h=95` từ `play_cdn_03.jpg` `1242×2208`) lên toàn bộ `720×1280` bằng nội suy `HighQualityBicubic` — triệt tiêu 100% đường ghép ngang.
+2. **Giới hạn `cellH` trên mép kệ**: Đặt `cellH = 300` trên `play_cdn_08.jpg` và `cellH = 218` trên `play_cdn_01.jpg` (dừng ngay trên mép ván trắng `dy = 303`), không cần dùng bộ lọc xóa mép trắng dưới đáy nên bảo toàn 100% đáy quả bóng bàn trắng (`id=18, 31`).
+3. **Nâng cấp `FlawlessToyExtractor` (C#)**:
+   - Mở rộng `isDeepWoodShadow` lên `c.R <= 164`, gỡ bỏ rào cản `step <= maxStep` trong Flood-Fill 8 hướng.
+   - Bổ sung hàm `Add-ProtectedTaperedCapsule` (bán kính thuôn nhọn dần về chóp `r=3..4px` cho 3 cây kem ốc quế `id=29`).
+   - Không cho phép `protectedFg` ghi đè lên điểm ảnh bóng đổ nâu sẫm (`isDarkCastShadow: c.R <= 136 && c.B <= 46 && rg >= 25 && gb >= 15 && rb >= 45`) khi `shadowTol >= 25.0`.
+
+### Verification
+- **Test/command**: Kiểm tra trực quan toàn bộ 45 `toy_stage_01..45.jpg`, 45 `toy_sprite_01..45.png` (RGBA), biên dịch `:apps:android:assembleDebug` và chụp màn hình thực tế trên Samsung A07 (`SM_A075F`) & Samsung A50 (`SM_A507FN`).
+- **Result**: `PASS 100%` — Toàn bộ 45 Stage, Sprite và Thumbnail sạch tuyệt đối, không còn bất kỳ chi tiết lem nhem nào.
+
+### Links
+- **Task/Bug**: `TASK-016`, `TASK-017`, `TASK-018`
+- **Related ACQ-ID**: `ACQ-20261104-005`
